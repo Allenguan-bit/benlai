@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en"><head><title>伪随机的代价：从安大略刮刮乐到 Coldcard 硬件钱包 | 本来</title>
+
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="伪随机的代价：从安大略刮刮乐到 Coldcard 硬件钱包 一、这几天发生的Coldcard比特币硬件钱包事件 7月30日前后，比特币硬件钱包 Coldcard 出了一起严重的资金损失事件。
+攻击者在约41分钟内清空了上千个地址。随后的多波扫荡使累计损失扩大到约1367枚比特币，涉及超过4585个地址，按当时价格接近 …">
+<meta name="author" content="Allen">
+<meta name="renderer" content="webkit">
+<meta name="theme-color" content="#ffffff">
+<meta name="keywords" content="个人博客,灵性成长,荣格心理学,中华传统文化,易经,人工智能,AI观察,读书笔记">
+<meta name="google-site-verification" content="dz28UlbBYSHTV5OMc03lLCIK6rlsVWACzvwYIWaG3h4">
+
+
+<link rel="canonical" href="https://benlai.me/culture/%E4%BC%AA%E9%9A%8F%E6%9C%BA%E7%9A%84%E4%BB%A3%E4%BB%B7/">
+
+
+<meta property="og:url" content="https://benlai.me/culture/%E4%BC%AA%E9%9A%8F%E6%9C%BA%E7%9A%84%E4%BB%A3%E4%BB%B7/">
+  <meta property="og:site_name" content="本来">
+  <meta property="og:title" content="伪随机的代价：从安大略刮刮乐到 Coldcard 硬件钱包">
+  <meta property="og:description" content="伪随机的代价：从安大略刮刮乐到 Coldcard 硬件钱包 一、这几天发生的Coldcard比特币硬件钱包事件 7月30日前后，比特币硬件钱包 Coldcard 出了一起严重的资金损失事件。
+攻击者在约41分钟内清空了上千个地址。随后的多波扫荡使累计损失扩大到约1367枚比特币，涉及超过4585个地址，按当时价格接近8900万美元。攻击者从未接触过任何一台设备，也不需要用户联网或有操作失误。
+问题出在固件。
+Coldcard 的核心安全承诺，建立在第一次开机时生成的那组种子单词之上。这组单词的强度，取决于生成时使用的熵。正常情况下，设备应当调用芯片内置的硬件真随机数生成器（TRNG）——它测量电路热噪声、半导体量子隧穿、振荡器相位抖动这类物理现象，外部无法精确重现当时的物理状态。128位熵意味着穷举在计算上不可行。
+但从2021年3月起（Mk3 的固件 4.0.1 开始），由于一处宏定义与配置判断上的失误，生成种子的代码实际调用的是软件伪随机数生成器。更关键的是，这个 PRNG 的初始状态来自可被推断的信息：芯片唯一 ID、设备启动时的计时器状态等。
+有效熵因此坍缩：Mk3 约40位，后期型号约72位，而应有水平是128位。
+40位意味着可能性空间从天文数字压缩到了普通计算集群可以在合理时间内完整枚举的规模。攻击者只需把所有弱种子算出来，推导出对应地址，再与公开的区块链数据做匹配，就能定位到哪些地址持有资金。
+受影响范围包括 Mk2/Mk3 的固件 4.0.1 至 4.1.9，以及 Mk4/Mk5 和 Coldcard Q 在修复版本之前的固件。TAPSIGNER、OPENDIME、SATSCARD 不受影响。
+Coinkite 已发布安全公告和修复固件（Mk2/Mk3: 4.2.0&#43;，Mk4/Mk5: 5.6.0&#43;，Q: 1.5.0Q&#43;），并承认了问题。但有一点要强调：更新固件不能修复已经生成的旧种子。漏洞发生在生成的那一刻，弱种子一旦产生就永远是弱的。用户必须在修复后的固件上重新生成全新种子，建议小额测试后再迁移资金。
+风险显著较低的只有两类情况：生成种子时额外使用了至少50次独立、私密的骰子补充熵；或者设置了强且唯一的 BIP-39 密码短语。
+二、联想起多年前安大略OLG的刮刮乐事件 网上查了一下是2003年的事情了。Mohan Srivastava 是一名地质统计学家，MIT 和 Stanford 出身，当时在多伦多大学做矿产咨询。他的日常工作是分析矿床和油气储层数据——那些看起来杂乱无章的钻孔样本，背后往往受到沉积、构造、流体运移等地质过程的约束，存在可识别的频率与空间结构。他的职业习惯是：先假设数据并非完全随机，再去寻找约束条件和可观测的痕迹。
+2003年6月，他在等待文件下载时翻出了抽屉里几张别人送的 OLG「井字棋」刮刮乐。随手刮开一张中了三加元后，他开始从专业角度审视这些票，并提出了一个问题：这些票是怎么批量生产出来的？
+Srivastava发现，刮刮乐不可能是真正随机的。
+彩票公司必须精确控制中奖票的数量和奖金总额，否则将面临无法承受的财务风险。因此印刷公司（Pollard Banknote）用计算机程序生成&#34;看起来随机&#34;的数字布局，实质上是严格约束下的受控输出。
+而只要存在约束，就会留下痕迹。
+Srivastava 发现的具体规律是：票面可见区域的数字出现频率——尤其是只出现一次的「singleton」——与乳胶下隐藏的中奖数字之间存在稳定的相关性。已暴露的样本点，泄露了未观测区域的信息。这在地质统计中几乎是标准思路。
+他用这个方法测试，在不刮开的情况下判断一张票是否中奖，准确率约为85%至90%。
+他没有选择大规模挑票获利，他把一包已分类好的票寄给 OLG 安全部门并附上说明。OLG 在两小时内验证了他正确预测了20张中的19张，第二天将这款游戏从全省撤下。
+后来他还在科罗拉多州的同类游戏（约70%准确率）和2007年安大略的 Super Bingo（同样约70%）上发现了程度不同的可预测模式，并再次主动通报。Super Bingo 同样被撤下，不过 OLG 的官方口径是「预防性措施」，并称独立审计未能完全复现他的结果。
+2011年 Wired 的长文让这件事进入公众视野。在后来的访谈中，他的表述很直接：">
+  <meta property="og:locale" content="zh_cn">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="culture">
+    <meta property="article:published_time" content="2026-08-02T21:55:40-04:00">
+    <meta property="article:modified_time" content="2026-08-02T21:55:40-04:00">
+    <meta property="og:image" content="https://benlai.me/images/pseudo-random-cost-cover.jpg">
+
+
+
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://benlai.me/images/pseudo-random-cost-cover.jpg">
+  <meta name="twitter:title" content="伪随机的代价：从安大略刮刮乐到 Coldcard 硬件钱包">
+  <meta name="twitter:description" content="伪随机的代价：从安大略刮刮乐到 Coldcard 硬件钱包 一、这几天发生的Coldcard比特币硬件钱包事件 7月30日前后，比特币硬件钱包 Coldcard 出了一起严重的资金损失事件。
+攻击者在约41分钟内清空了上千个地址。随后的多波扫荡使累计损失扩大到约1367枚比特币，涉及超过4585个地址，按当时价格接近8900万美元。攻击者从未接触过任何一台设备，也不需要用户联网或有操作失误。
+问题出在固件。
+Coldcard 的核心安全承诺，建立在第一次开机时生成的那组种子单词之上。这组单词的强度，取决于生成时使用的熵。正常情况下，设备应当调用芯片内置的硬件真随机数生成器（TRNG）——它测量电路热噪声、半导体量子隧穿、振荡器相位抖动这类物理现象，外部无法精确重现当时的物理状态。128位熵意味着穷举在计算上不可行。
+但从2021年3月起（Mk3 的固件 4.0.1 开始），由于一处宏定义与配置判断上的失误，生成种子的代码实际调用的是软件伪随机数生成器。更关键的是，这个 PRNG 的初始状态来自可被推断的信息：芯片唯一 ID、设备启动时的计时器状态等。
+有效熵因此坍缩：Mk3 约40位，后期型号约72位，而应有水平是128位。
+40位意味着可能性空间从天文数字压缩到了普通计算集群可以在合理时间内完整枚举的规模。攻击者只需把所有弱种子算出来，推导出对应地址，再与公开的区块链数据做匹配，就能定位到哪些地址持有资金。
+受影响范围包括 Mk2/Mk3 的固件 4.0.1 至 4.1.9，以及 Mk4/Mk5 和 Coldcard Q 在修复版本之前的固件。TAPSIGNER、OPENDIME、SATSCARD 不受影响。
+Coinkite 已发布安全公告和修复固件（Mk2/Mk3: 4.2.0&#43;，Mk4/Mk5: 5.6.0&#43;，Q: 1.5.0Q&#43;），并承认了问题。但有一点要强调：更新固件不能修复已经生成的旧种子。漏洞发生在生成的那一刻，弱种子一旦产生就永远是弱的。用户必须在修复后的固件上重新生成全新种子，建议小额测试后再迁移资金。
+风险显著较低的只有两类情况：生成种子时额外使用了至少50次独立、私密的骰子补充熵；或者设置了强且唯一的 BIP-39 密码短语。
+二、联想起多年前安大略OLG的刮刮乐事件 网上查了一下是2003年的事情了。Mohan Srivastava 是一名地质统计学家，MIT 和 Stanford 出身，当时在多伦多大学做矿产咨询。他的日常工作是分析矿床和油气储层数据——那些看起来杂乱无章的钻孔样本，背后往往受到沉积、构造、流体运移等地质过程的约束，存在可识别的频率与空间结构。他的职业习惯是：先假设数据并非完全随机，再去寻找约束条件和可观测的痕迹。
+2003年6月，他在等待文件下载时翻出了抽屉里几张别人送的 OLG「井字棋」刮刮乐。随手刮开一张中了三加元后，他开始从专业角度审视这些票，并提出了一个问题：这些票是怎么批量生产出来的？
+Srivastava发现，刮刮乐不可能是真正随机的。
+彩票公司必须精确控制中奖票的数量和奖金总额，否则将面临无法承受的财务风险。因此印刷公司（Pollard Banknote）用计算机程序生成&#34;看起来随机&#34;的数字布局，实质上是严格约束下的受控输出。
+而只要存在约束，就会留下痕迹。
+Srivastava 发现的具体规律是：票面可见区域的数字出现频率——尤其是只出现一次的「singleton」——与乳胶下隐藏的中奖数字之间存在稳定的相关性。已暴露的样本点，泄露了未观测区域的信息。这在地质统计中几乎是标准思路。
+他用这个方法测试，在不刮开的情况下判断一张票是否中奖，准确率约为85%至90%。
+他没有选择大规模挑票获利，他把一包已分类好的票寄给 OLG 安全部门并附上说明。OLG 在两小时内验证了他正确预测了20张中的19张，第二天将这款游戏从全省撤下。
+后来他还在科罗拉多州的同类游戏（约70%准确率）和2007年安大略的 Super Bingo（同样约70%）上发现了程度不同的可预测模式，并再次主动通报。Super Bingo 同样被撤下，不过 OLG 的官方口径是「预防性措施」，并称独立审计未能完全复现他的结果。
+2011年 Wired 的长文让这件事进入公众视野。在后来的访谈中，他的表述很直接：">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <script src="/js/toc.js"></script>
+    
+    <link type="text/css" rel="stylesheet" href="/vendor/css/bootstrap.min.css">
+
+<link rel="stylesheet" href="/scss/dark-mode.min.6c9b4c2290542df75010d1640eac4339c754ccff3c9b43fc81a23c94e7e12eaf.css" integrity="sha256-bJtMIpBULfdQENFkDqxDOcdUzP88m0P8gaI8lOfhLq8=" media="screen">
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Material+Icons">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+  .post-body img {
+    width: 100%;
+    border-radius: 5px;
+  }
+  .nav-taiji {
+    margin: 0.4rem 0 0.6rem;
+    display: block;
+    opacity: 0.85;
+  }
+  .home-social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .home-social-link {
+    display: flex;
+    align-items: center;
+    color: inherit;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .home-social-link:hover {
+    opacity: 1;
+  }
+  .wechat-qr-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .wechat-icon {
+    display: flex;
+    align-items: center;
+    opacity: 0.6;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .wechat-icon:hover {
+    opacity: 1;
+  }
+  .wechat-qr-popup {
+    display: none;
+    position: absolute;
+    top: 34px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    text-align: center;
+    z-index: 100;
+    white-space: nowrap;
+  }
+  .wechat-qr-wrap:hover .wechat-qr-popup,
+  .wechat-qr-wrap.active .wechat-qr-popup {
+    display: block;
+  }
+</style>
+
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "author": {
+    "@type": "Person",
+    "name": "Allen"
+  },
+  "dateModified": "2026-08-02T21:55:40-04:00",
+  "datePublished": "2026-08-02T21:55:40-04:00",
+  "description": "伪随机的代价：从安大略刮刮乐到 Coldcard 硬件钱包 一、这几天发生的Coldcard比特币硬件钱包事件 7月30日前后，比特币硬件钱包 Coldcard 出了一起严重的资金损失事件。\n攻击者在约41分钟内清空了上千个地址。随后的多波扫荡使累计损失扩大到约1367枚比特币，涉及超过4585个地址，按当时价格接近 …",
+  "headline": "伪随机的代价：从安大略刮刮乐到 Coldcard 硬件钱包",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": {
+    "@id": "https://benlai.me/culture/%E4%BC%AA%E9%9A%8F%E6%9C%BA%E7%9A%84%E4%BB%A3%E4%BB%B7/",
+    "@type": "WebPage"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Allen"
+  },
+  "url": "https://benlai.me/culture/%E4%BC%AA%E9%9A%8F%E6%9C%BA%E7%9A%84%E4%BB%A3%E4%BB%B7/"
+}</script>
+
+</head>
+<body>
+    	<div id="app"><div class="single-column-drawer-container" id="drawer"
+     v-bind:class="{ 'single-column-drawer-container-active': isDrawerOpen }">
+    <div class="drawer-content">
+        <div class="drawer-menu">
+            
+            
+            
+                
+                
+                
+                <a class="a-block drawer-menu-item false" href="/spirit/">
+                    灵境
+                </a>
+                
+            
+                
+                
+                    
+                
+                
+                <a class="a-block drawer-menu-item active" href="/culture/">
+                    文化
+                </a>
+                
+            
+                
+                
+                
+                <a class="a-block drawer-menu-item false" href="/travel/">
+                    行迹
+                </a>
+                
+            
+                
+                
+                
+                <a class="a-block drawer-menu-item false" href="/reading/">
+                    书房
+                </a>
+                
+            
+                
+                
+                
+                <a class="a-block drawer-menu-item false" href="/ai/">
+                    算境
+                </a>
+                
+            
+            
+            <div class="toc">
+
+
+	<div class="toc-content">
+	
+		
+		
+		
+		<center>- CATALOG -</center>
+		
+		
+		<ul>
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%bc%aa%e9%9a%8f%e6%9c%ba%e7%9a%84%e4%bb%a3%e4%bb%b7%e4%bb%8e%e5%ae%89%e5%a4%a7%e7%95%a5%e5%88%ae%e5%88%ae%e4%b9%90%e5%88%b0-coldcard-%e7%a1%ac%e4%bb%b6%e9%92%b1%e5%8c%85" class="nav-伪随机的代价从安大略刮刮乐到-coldcard-硬件钱包">
+									伪随机的代价：从安大略刮刮乐到 Coldcard 硬件钱包
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+							
+								
+									<ul>
+								
+							
+						
+						
+							<li>
+								<a href="#%e4%b8%80%e8%bf%99%e5%87%a0%e5%a4%a9%e5%8f%91%e7%94%9f%e7%9a%84coldcard%e6%af%94%e7%89%b9%e5%b8%81%e7%a1%ac%e4%bb%b6%e9%92%b1%e5%8c%85%e4%ba%8b%e4%bb%b6" class="nav-一这几天发生的coldcard比特币硬件钱包事件">
+									一、这几天发生的Coldcard比特币硬件钱包事件
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%ba%8c%e8%81%94%e6%83%b3%e8%b5%b7%e5%a4%9a%e5%b9%b4%e5%89%8d%e5%ae%89%e5%a4%a7%e7%95%a5olg%e7%9a%84%e5%88%ae%e5%88%ae%e4%b9%90%e4%ba%8b%e4%bb%b6" class="nav-二联想起多年前安大略olg的刮刮乐事件">
+									二、联想起多年前安大略OLG的刮刮乐事件
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%b8%89%e4%b8%a4%e7%a7%8d%e9%9a%8f%e6%9c%ba%e6%80%a7%e5%a4%b1%e6%95%88%e7%9a%84%e8%b7%af%e5%be%84" class="nav-三两种随机性失效的路径">
+									三、两种随机性失效的路径
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e5%9b%9b%e5%87%a0%e7%82%b9%e8%a7%82%e5%af%9f" class="nav-四几点观察">
+									四、几点观察
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%ba%94%e7%bb%93%e8%af%ad" class="nav-五结语">
+									五、结语
+								</a>
+							</li>
+						
+						
+					
+				
+			
+		</ul>
+	</div>
+
+</div>
+            
+        </div>
+    </div>
+</div>
+<transition name="fade">
+    <div id="drawer-mask" v-bind:class="{ 'single-column-drawer-mask': mounted }" v-if="isDrawerOpen" v-on:click="toggleDrawer"></div>
+</transition>
+<nav id="navBar" class="navbar sticky-top navbar-light single-column-nav-container">
+    <div id="navBackground" class="nav-background"></div>
+    <div class="container container-narrow nav-content">
+        <button id="nav_dropdown_btn" class="nav-dropdown-toggle" type="button" v-on:click="toggleDrawer">
+            <i class="material-icons">
+                menu
+            </i>
+        </button>
+        <a id="navTitle" class="navbar-brand" href="https://benlai.me/">
+            本来
+        </a>
+        
+        <button type="button" class="nav-darkmode-toggle" id="darkModeToggleButton2">
+            <i class="material-icons" id="darkModeToggleIcon2">
+                dark_mode
+            </i>
+        </button>
+        
+    </div>
+</nav>
+<div class="single-column-header-container" id="pageHead"
+     v-bind:style="{ transform: 'translateZ(0px) translateY('+.3*scrollY+'px)', opacity: 1-navOpacity }">
+    <a href="https://benlai.me/">
+        <div class="single-column-header-title">本来</div>
+        
+        <div class="nav-taiji" style="margin-top:0.6rem;">
+          <svg width="44" height="44" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="50" fill="#f0f0f0"/>
+            <path d="M50,0 A50,50,0,0,0,50,100 Z" fill="#1a2a4a"/>
+            <circle cx="50" cy="25" r="25" fill="#f0f0f0"/>
+            <circle cx="50" cy="75" r="25" fill="#1a2a4a"/>
+            <circle cx="50" cy="25" r="9" fill="#1a2a4a"/>
+            <circle cx="50" cy="75" r="9" fill="#f0f0f0"/>
+            <circle cx="50" cy="50" r="49" fill="none" stroke="#1a2a4a" stroke-width="1.5"/>
+          </svg>
+        </div>
+    </a>
+</div>
+
+            <div id="content">
+                <div id="streamContainer" class="stream-container">
+
+    <div class="post-list-container post-list-container-shadow">
+        <div class="post">
+            
+            
+            
+
+            <div class="post-head-wrapper-text-only"
+                
+            >
+                <div class="post-title">
+                    伪随机的代价：从安大略刮刮乐到 Coldcard 硬件钱包
+                    
+                    <div class="post-meta">
+                        
+                        <time itemprop="datePublished">
+                            2026-08-02 21:55
+                        </time>
+                        
+
+                        
+
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="post-body-wrapper">
+                
+                <div class="post-body" v-pre>
+                
+                    <h1 id="伪随机的代价从安大略刮刮乐到-coldcard-硬件钱包">伪随机的代价：从安大略刮刮乐到 Coldcard 硬件钱包</h1>
+<p><img src="/images/pseudo-random-cost-cover.jpg" alt=""></p>
+<h2 id="一这几天发生的coldcard比特币硬件钱包事件">一、这几天发生的Coldcard比特币硬件钱包事件</h2>
+<p>7月30日前后，比特币硬件钱包 Coldcard 出了一起严重的资金损失事件。</p>
+<p>攻击者在约41分钟内清空了上千个地址。随后的多波扫荡使累计损失扩大到约1367枚比特币，涉及超过4585个地址，按当时价格接近8900万美元。攻击者从未接触过任何一台设备，也不需要用户联网或有操作失误。</p>
+<p>问题出在固件。</p>
+<p>Coldcard 的核心安全承诺，建立在第一次开机时生成的那组种子单词之上。这组单词的强度，取决于生成时使用的熵。正常情况下，设备应当调用芯片内置的硬件真随机数生成器（TRNG）——它测量电路热噪声、半导体量子隧穿、振荡器相位抖动这类物理现象，外部无法精确重现当时的物理状态。128位熵意味着穷举在计算上不可行。</p>
+<p>但从2021年3月起（Mk3 的固件 4.0.1 开始），由于一处宏定义与配置判断上的失误，生成种子的代码实际调用的是软件伪随机数生成器。更关键的是，这个 PRNG 的初始状态来自可被推断的信息：芯片唯一 ID、设备启动时的计时器状态等。</p>
+<p>有效熵因此坍缩：Mk3 约40位，后期型号约72位，而应有水平是128位。</p>
+<p>40位意味着可能性空间从天文数字压缩到了普通计算集群可以在合理时间内完整枚举的规模。攻击者只需把所有弱种子算出来，推导出对应地址，再与公开的区块链数据做匹配，就能定位到哪些地址持有资金。</p>
+<p>受影响范围包括 Mk2/Mk3 的固件 4.0.1 至 4.1.9，以及 Mk4/Mk5 和 Coldcard Q 在修复版本之前的固件。TAPSIGNER、OPENDIME、SATSCARD 不受影响。</p>
+<p>Coinkite 已发布安全公告和修复固件（Mk2/Mk3: 4.2.0+，Mk4/Mk5: 5.6.0+，Q: 1.5.0Q+），并承认了问题。但有一点要强调：更新固件不能修复已经生成的旧种子。漏洞发生在生成的那一刻，弱种子一旦产生就永远是弱的。用户必须在修复后的固件上重新生成全新种子，建议小额测试后再迁移资金。</p>
+<p>风险显著较低的只有两类情况：生成种子时额外使用了至少50次独立、私密的骰子补充熵；或者设置了强且唯一的 BIP-39 密码短语。</p>
+<h2 id="二联想起多年前安大略olg的刮刮乐事件">二、联想起多年前安大略OLG的刮刮乐事件</h2>
+<p>网上查了一下是2003年的事情了。Mohan Srivastava 是一名地质统计学家，MIT 和 Stanford 出身，当时在多伦多大学做矿产咨询。他的日常工作是分析矿床和油气储层数据——那些看起来杂乱无章的钻孔样本，背后往往受到沉积、构造、流体运移等地质过程的约束，存在可识别的频率与空间结构。他的职业习惯是：先假设数据并非完全随机，再去寻找约束条件和可观测的痕迹。</p>
+<p>2003年6月，他在等待文件下载时翻出了抽屉里几张别人送的 OLG「井字棋」刮刮乐。随手刮开一张中了三加元后，他开始从专业角度审视这些票，并提出了一个问题：这些票是怎么批量生产出来的？</p>
+<p>Srivastava发现，刮刮乐不可能是真正随机的。</p>
+<p>彩票公司必须精确控制中奖票的数量和奖金总额，否则将面临无法承受的财务风险。因此印刷公司（Pollard Banknote）用计算机程序生成&quot;看起来随机&quot;的数字布局，实质上是严格约束下的受控输出。</p>
+<p>而只要存在约束，就会留下痕迹。</p>
+<p>Srivastava 发现的具体规律是：票面可见区域的数字出现频率——尤其是只出现一次的「singleton」——与乳胶下隐藏的中奖数字之间存在稳定的相关性。已暴露的样本点，泄露了未观测区域的信息。这在地质统计中几乎是标准思路。</p>
+<p>他用这个方法测试，在不刮开的情况下判断一张票是否中奖，准确率约为85%至90%。</p>
+<p>他没有选择大规模挑票获利，他把一包已分类好的票寄给 OLG 安全部门并附上说明。OLG 在两小时内验证了他正确预测了20张中的19张，第二天将这款游戏从全省撤下。</p>
+<p>后来他还在科罗拉多州的同类游戏（约70%准确率）和2007年安大略的 Super Bingo（同样约70%）上发现了程度不同的可预测模式，并再次主动通报。Super Bingo 同样被撤下，不过 OLG 的官方口径是「预防性措施」，并称独立审计未能完全复现他的结果。</p>
+<p>2011年 Wired 的长文让这件事进入公众视野。在后来的访谈中，他的表述很直接：</p>
+<blockquote>
+<p>There is nothing random about the lottery. In reality, everything about the game has been carefully designed to control payouts and entice the consumer.</p>
+</blockquote>
+<p>彩票提供的是随机的幻觉，目的是控制派彩、吸引玩家。他特别指出「诱饵式」（baited-hook）玩法的问题：那些需要玩家对照可见数字与隐藏数字的复杂设计，虽然增加了游戏趣味和&quot;差一点就中&quot;的感觉，却也最容易留下统计痕迹。</p>
+<h2 id="三两种随机性失效的路径">三、两种随机性失效的路径</h2>
+<p>把两起事件放在一起，可以看到随机性失效的两种典型路径。</p>
+<p>第一种是设计上的主动妥协。 OLG 刮刮乐必须控制中奖总量，因此主动放弃了真正的随机，转而使用受约束的伪随机。这不是疏忽，而是目标冲突下的必然代价——可控性与不可预测性很难同时满足。留下可被频率分析捕捉的痕迹，是这一选择的直接后果。</p>
+<p>第二种是实现上的意外失败。 Coldcard 本应追求最大熵，硬件真随机数生成器也是正确的技术选择，却因固件层面一处判断错误回退到弱伪随机。这是信任链在最关键环节的断裂。</p>
+<table>
+  <thead>
+      <tr>
+          <th></th>
+          <th>OLG 刮刮乐（2003）</th>
+          <th>Coldcard（2021–2026）</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>性质</td>
+          <td>有意牺牲真随机</td>
+          <td>无意的实现失败</td>
+      </tr>
+      <tr>
+          <td>动机</td>
+          <td>必须控制赔率总额</td>
+          <td>编译宏与配置判断错误</td>
+      </tr>
+      <tr>
+          <td>潜伏期</td>
+          <td>设计之初即存在</td>
+          <td>约五年未被发现</td>
+      </tr>
+      <tr>
+          <td>发现门槛</td>
+          <td>肉眼计数即可</td>
+          <td>逆向固件加算力枚举</td>
+      </tr>
+      <tr>
+          <td>发现者选择</td>
+          <td>报告，未利用</td>
+          <td>直接利用</td>
+      </tr>
+      <tr>
+          <td>结果</td>
+          <td>游戏下架，行业改进设计</td>
+          <td>约8900万美元损失</td>
+      </tr>
+  </tbody>
+</table>
+<p>动机相反，终点一致：熵一旦变薄，安全承诺就在统计或算力面前失效。</p>
+<p>值得一提的是，同一时期安大略还有另一起彩票丑闻，主角是多伦多大学统计系教授 Jeffrey Rosenthal。2006年 CBC (The Fifth Estate) 调查发现，1999至2006年间5700多个五万加元以上的大奖中，约200个落入零售商店员或店主手中。Rosenthal 的统计分析显示，即便按最宽松的假设，这一比例纯靠运气发生的概率也低到难以想象。事件最终导致 OLG 首席执行官被解职、多名零售商定罪入狱、超过2000万加元赔偿，并推动了兑奖审查制度改革（申诉专员报告《A Game of Trust》）。</p>
+<p>三条路径可以并列：设计偏离真随机（Srivastava）、人的行为偏离随机（Rosenthal）、实现偏离真随机（Coldcard）。指向的结论相同 —— 一旦随机被削弱，系统就变得可观察、可利用。</p>
+<h2 id="四几点观察">四、几点观察</h2>
+<p>熵的质量是不可见的。 这是两起事件最重要的共同点。弱种子和强种子打印出来完全一样，受控布局和真随机布局在票面上也难以用肉眼区分。用户可以检查备份是否抄对、地址是否匹配，却无法直接验证生成过程是否真的使用了足够的物理随机。风险的隐蔽性，恰恰在于它不产生任何可感知的异常。</p>
+<p>开源不等于已审计。 Coldcard 固件是开源的，这个错误仍然存在了五年。随机数生成、嵌入式配置这类底层且冷门的路径，往往是最少被逐行审读的地方。开源提供了审计的可能性，但不等于审计已经发生。</p>
+<p>可控性与随机性存在结构性冲突。 只要系统需要&quot;结果可控&quot;或&quot;实现简便&quot;，真正的不可预测性往往是第一个被牺牲或简化的部分。这一点在自然界与工程系统中同样成立：真正的随机是昂贵且稀缺的。</p>
+<p>自托管的安全性取决于整条实现链，而非&quot;离线&quot;这一属性本身。 空气隔离、开源固件、冷存储都建立在&quot;种子足够随机&quot;这个前提之上。前提失效时，其余防护会同时失去意义。分层持有、多签、骰子补熵、强密码短语——这些做法的共同本质，是降低对任何单一实现和单一熵源的信任依赖。</p>
+<h2 id="五结语">五、结语</h2>
+<p>从2003年的刮刮乐到2026年的 Coldcard，时间跨度超过二十年，技术场景完全不同，问题的结构却相当接近。</p>
+<p>Srivastava 从矿床数据里带出来的直觉，适用范围其实远超彩票：真正完全随机的现象在现实中很少见；只要背后存在&quot;必须满足某种约束&quot;的设计目标，数据就几乎必然携带可被捕捉的信息。</p>
+<p>对普通用户而言，实用的应对是有限但明确的：生成种子时引入自己可控的熵源；大额资金使用多签或分层保管；理解&quot;更新固件不能修复旧种子&quot;这类关键细节；对任何单一实现保持适度怀疑。</p>
+<p>对行业而言，需要的是更严格的熵质量端到端验证、更透明的实现披露，以及针对冷门却致命路径（如随机数生成的回退逻辑）的持续第三方审计。</p>
+<p>真正的教训不是&quot;不要使用硬件钱包&quot;，而是：不要假设随机足够好，而要承认它可能不够好，并为此设计冗余。</p>
+<p>在一个越来越依赖算法与黑盒实现的世界里，这个提醒的适用范围，可能比它看起来更广。</p>
+
+                    
+                    <HR width="100%" id="EOF">
+		    <p style="color:#777;">Last modified on 2026-08-02</p>
+                    
+                </div>
+            </div>
+            
+            
+            <nav class="post-pagination">
+
+                
+                <a class="newer-posts" href="/culture/money-is-memory-money-is-energy/">
+			Next<br>Money Is Memory, Money Is Energy
+                </a>
+                
+                
+                
+                <a class="older-posts" href="/culture/the-same-formula-from-boltzmann-to-the-alaya/">
+			Previous<br>The Same Formula: From Boltzmann to the Ālaya
+                </a>
+                
+            </nav>
+            <div class="post-comment-wrapper">
+                
+
+
+
+
+
+
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+
+
+                    </div>
+            </div><div id="sideContainer" class="side-container">
+    
+    <a class="a-block nav-head false" href="https://benlai.me/">
+    
+        <div class="nav-title">
+            本来
+        </div>
+        <div class="nav-taiji">
+          <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="50" fill="#f0f0f0"/>
+            <path d="M50,0 A50,50,0,0,0,50,100 Z" fill="#1a2a4a"/>
+            <circle cx="50" cy="25" r="25" fill="#f0f0f0"/>
+            <circle cx="50" cy="75" r="25" fill="#1a2a4a"/>
+            <circle cx="50" cy="25" r="9" fill="#1a2a4a"/>
+            <circle cx="50" cy="75" r="9" fill="#f0f0f0"/>
+            <circle cx="50" cy="50" r="49" fill="none" stroke="#1a2a4a" stroke-width="1.5"/>
+          </svg>
+        </div>
+        
+    </a>
+
+    <div class="nav-link-list">
+        
+        
+            
+            
+            
+            <a class="a-block nav-link-item false" href="/spirit/">
+                灵境
+            </a>
+            
+        
+            
+            
+                
+            
+            
+            <a class="a-block nav-link-item active" href="/culture/">
+                文化
+            </a>
+            
+        
+            
+            
+            
+            <a class="a-block nav-link-item false" href="/travel/">
+                行迹
+            </a>
+            
+        
+            
+            
+            
+            <a class="a-block nav-link-item false" href="/reading/">
+                书房
+            </a>
+            
+        
+            
+            
+            
+            <a class="a-block nav-link-item false" href="/ai/">
+                算境
+            </a>
+            
+        
+    </div>
+
+    <div class="nav-footer">
+        &copy; 2026 本来
+
+    </div>
+
+</div>
+<div id="extraContainer" class="extra-container">
+    <div class="toc-wrapper">
+        
+
+        
+        <div class="toc">
+
+
+	<div class="toc-content">
+	
+		
+		
+		
+		<center>- CATALOG -</center>
+		
+		
+		<ul>
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%bc%aa%e9%9a%8f%e6%9c%ba%e7%9a%84%e4%bb%a3%e4%bb%b7%e4%bb%8e%e5%ae%89%e5%a4%a7%e7%95%a5%e5%88%ae%e5%88%ae%e4%b9%90%e5%88%b0-coldcard-%e7%a1%ac%e4%bb%b6%e9%92%b1%e5%8c%85" class="nav-伪随机的代价从安大略刮刮乐到-coldcard-硬件钱包">
+									伪随机的代价：从安大略刮刮乐到 Coldcard 硬件钱包
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+							
+								
+									<ul>
+								
+							
+						
+						
+							<li>
+								<a href="#%e4%b8%80%e8%bf%99%e5%87%a0%e5%a4%a9%e5%8f%91%e7%94%9f%e7%9a%84coldcard%e6%af%94%e7%89%b9%e5%b8%81%e7%a1%ac%e4%bb%b6%e9%92%b1%e5%8c%85%e4%ba%8b%e4%bb%b6" class="nav-一这几天发生的coldcard比特币硬件钱包事件">
+									一、这几天发生的Coldcard比特币硬件钱包事件
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%ba%8c%e8%81%94%e6%83%b3%e8%b5%b7%e5%a4%9a%e5%b9%b4%e5%89%8d%e5%ae%89%e5%a4%a7%e7%95%a5olg%e7%9a%84%e5%88%ae%e5%88%ae%e4%b9%90%e4%ba%8b%e4%bb%b6" class="nav-二联想起多年前安大略olg的刮刮乐事件">
+									二、联想起多年前安大略OLG的刮刮乐事件
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%b8%89%e4%b8%a4%e7%a7%8d%e9%9a%8f%e6%9c%ba%e6%80%a7%e5%a4%b1%e6%95%88%e7%9a%84%e8%b7%af%e5%be%84" class="nav-三两种随机性失效的路径">
+									三、两种随机性失效的路径
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e5%9b%9b%e5%87%a0%e7%82%b9%e8%a7%82%e5%af%9f" class="nav-四几点观察">
+									四、几点观察
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%ba%94%e7%bb%93%e8%af%ad" class="nav-五结语">
+									五、结语
+								</a>
+							</li>
+						
+						
+					
+				
+			
+		</ul>
+	</div>
+
+</div>
+        
+    </div>
+    <div class="pagination">
+        <a id="globalBackToTop" class="pagination-action animated-visibility" href="#top"
+            :class="{ invisible: scrollY == 0 }">
+            <i class="material-icons pagination-action-icon">
+                keyboard_arrow_up
+            </i>
+        </a>
+        
+        <a type="button" class="pagination-action" id="darkModeToggleButton">
+            <span class="material-icons pagination-action-icon" id="darkModeToggleIcon">
+                dark_mode
+            </span>
+        </a>
+        
+        
+    </div>
+</div>
+
+<div id="single-column-footer">&copy; 2026 本来
+</div>
+            </div>
+    
+    <script src="/js/journal.js"></script></body>
+</html>
