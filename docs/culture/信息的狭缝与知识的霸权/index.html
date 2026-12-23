@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en"><head><title>信息的狭缝与知识的霸权：谁的视角成了大模型时代“默认的常识”？ | 本来</title>
+
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="信息的狭缝与知识的霸权：谁的视角成了大模型时代“默认的常识”？ 在传统互联网时代，当用户在搜索引擎中输入一个具有开放性或社会争议性的词汇(如“民主的定义”、“基因编辑的伦理”)时，搜索引擎的底层逻辑是“呈现选择”——向用户返回包含不同立场、不同语境和多方观点的网页列表。人们在浏览不同网页的过程中，主动完成了视角的比对与 …">
+<meta name="author" content="Allen">
+<meta name="renderer" content="webkit">
+<meta name="theme-color" content="#ffffff">
+<meta name="keywords" content="个人博客,灵性成长,荣格心理学,中华传统文化,易经,人工智能,AI观察,读书笔记">
+<meta name="google-site-verification" content="dz28UlbBYSHTV5OMc03lLCIK6rlsVWACzvwYIWaG3h4">
+
+
+<link rel="canonical" href="https://benlai.me/culture/%E4%BF%A1%E6%81%AF%E7%9A%84%E7%8B%AD%E7%BC%9D%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%9A%84%E9%9C%B8%E6%9D%83/">
+
+
+<meta property="og:url" content="https://benlai.me/culture/%E4%BF%A1%E6%81%AF%E7%9A%84%E7%8B%AD%E7%BC%9D%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%9A%84%E9%9C%B8%E6%9D%83/">
+  <meta property="og:site_name" content="本来">
+  <meta property="og:title" content="信息的狭缝与知识的霸权：谁的视角成了大模型时代“默认的常识”？">
+  <meta property="og:description" content="信息的狭缝与知识的霸权：谁的视角成了大模型时代“默认的常识”？ 在传统互联网时代，当用户在搜索引擎中输入一个具有开放性或社会争议性的词汇(如“民主的定义”、“基因编辑的伦理”)时，搜索引擎的底层逻辑是“呈现选择”——向用户返回包含不同立场、不同语境和多方观点的网页列表。人们在浏览不同网页的过程中，主动完成了视角的比对与知识的拼贴。
+然而， 随着生成式 AI 逐渐从辅助工具演变为人类获取信息与知识的主要入口，人们正以前所未有的速度将认知“外包”给大语言模型。而大语言模型通过自然语言直接给出“总结性回答”。虽然这种回答看似全面流畅，但其底层机制是将概率空间中置信度最高的断言进行聚合。这种从“展示多元链接”到“输出单一回答”的转变，不仅改变了我们的信息获取方式，更暗中重塑了知识的生成生态。当数以亿计的用户开始习惯于接受AI 给出的首选答案时，大语言模型输出的知识多样性究竟如何?
+哥本哈根大学和斯坦福等团队的论文《What and Whose Knowledge?》（arXiv，拟刊 EMNLP 2026）测了 27 个模型、155 个话题，一共约七千万条说法。他们的研究为我们审视当下大模型热潮提供了一个冷静而警醒的认知视角，其核心要点与现实思考如下：
+1. 算法的“信息狭缝”：大模型输出显著窄于传统搜索引擎 尽管近三年来大模型的多样性指标随着版本迭代呈上升趋势，但所有测试模型的输出多样性均系统性地低于传统的 Google 网页搜索基线。哪怕是性能强劲的 GPT-5，其知识断言的有效多样性仍比简单检索前 40 个网页的“弱基线”低至少 18.7%。
+传统搜索引擎的本质是展示包含多元视角的网页列表，而大模型则倾向于收敛出一个“统一的答案”。当下搜索引擎普遍转向 AI 概述（AI Overviews）和全 AI 响应设计，这意味着人类社会原先可以通过搜索获得的多元化观点窗口，正被算法默默压缩为一个狭窄的信息狭缝。
+2. 反直觉的规模陷阱：小模型的多样性反而高于大模型 在技术直觉中，参数量越大的模型往往被认为“知道得更多”。然而研究得出了一个令人意外的结论：模型参数规模对认识论多样性存在显著的负面效应。小参数模型（≤8B）输出的断言多样性显着高于中大型模型，而超大型模型（≥27B）的多样性评分则显着下降。
+其底层机制在于，超大模型拥有更强的参数记忆能力（Memorization）。这导致大模型在面对关于同一主题的不同提问时，极易被高频出现的“标准表述”所锚定，从而收窄了生成文本的概率分布，反复输出高度同质化的知识内容。
+3. 语言与地理偏差：英语视角对地方性知识的系统性挤压 在大模型的知识图谱中，“谁的知识被优先表达”存在显着的结构性失衡。研究将模型生成的断言与各国的英文维基百科及当地母语维基百科进行对比测试，结果发现在测试的 8 个拥有活跃母语维基百科的国家中，有 5 个国家展现出了统计学上显著的“英语-本土语言代表性差距”。
+没有任何一个国家的本土母语知识代表性高于英语。这意味着，当全球用户使用大模型询问某个国家的历史事件或社会议题时，模型给出的答案更有可能反映英文互联网中的西方解构，而非当地人在其母语世界中记录和认知的本土视角。
+4. 现实意义与反思：谁的知识成了“默认常识”？ 这些发现揭示了一个关乎人类文明数字存续的现实风险——“知识坍塌（Knowledge Collapse）”与“知识抹去（Knowledge Erasure）”。
+当全球不同文化背景的用户都开始依赖少数几个同质化的超大模型来编写文档、寻找答案和决策辅助时，主流、高频且以英语世界为中心的内容正在被算法不断塑造为全人类的“默认常识”。那些未能在英文互联网中占据主流的非西方视角、少数群体经验以及地方性智慧，正面临被算法系统性淡化乃至抹去的危险。
+5. 结语与展望：守护AI 时代的认知多样性 单靠堆叠模型参数（Scaling）无法自动解决知识同质化的问题，甚至可能适得其反。这个研究指出，引入外部高质量且多样化的检索源（RAG）是打破这种单一视角的重要途径，但这前提是互联网上必须持续保有由人类自身创作的多样化内容生态。在人工智能深刻重塑人类文明的当下，保持思想的多样性与视角的丰富性，不仅是一个技术优化的课题，更是我们守护人类文明包容性与创造力的终极防线。
+https://arxiv.org/abs/2510.04226">
+  <meta property="og:locale" content="zh_cn">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="culture">
+    <meta property="article:published_time" content="2026-10-03T19:26:11-04:00">
+    <meta property="article:modified_time" content="2026-10-03T19:26:11-04:00">
+
+
+
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="信息的狭缝与知识的霸权：谁的视角成了大模型时代“默认的常识”？">
+  <meta name="twitter:description" content="信息的狭缝与知识的霸权：谁的视角成了大模型时代“默认的常识”？ 在传统互联网时代，当用户在搜索引擎中输入一个具有开放性或社会争议性的词汇(如“民主的定义”、“基因编辑的伦理”)时，搜索引擎的底层逻辑是“呈现选择”——向用户返回包含不同立场、不同语境和多方观点的网页列表。人们在浏览不同网页的过程中，主动完成了视角的比对与知识的拼贴。
+然而， 随着生成式 AI 逐渐从辅助工具演变为人类获取信息与知识的主要入口，人们正以前所未有的速度将认知“外包”给大语言模型。而大语言模型通过自然语言直接给出“总结性回答”。虽然这种回答看似全面流畅，但其底层机制是将概率空间中置信度最高的断言进行聚合。这种从“展示多元链接”到“输出单一回答”的转变，不仅改变了我们的信息获取方式，更暗中重塑了知识的生成生态。当数以亿计的用户开始习惯于接受AI 给出的首选答案时，大语言模型输出的知识多样性究竟如何?
+哥本哈根大学和斯坦福等团队的论文《What and Whose Knowledge?》（arXiv，拟刊 EMNLP 2026）测了 27 个模型、155 个话题，一共约七千万条说法。他们的研究为我们审视当下大模型热潮提供了一个冷静而警醒的认知视角，其核心要点与现实思考如下：
+1. 算法的“信息狭缝”：大模型输出显著窄于传统搜索引擎 尽管近三年来大模型的多样性指标随着版本迭代呈上升趋势，但所有测试模型的输出多样性均系统性地低于传统的 Google 网页搜索基线。哪怕是性能强劲的 GPT-5，其知识断言的有效多样性仍比简单检索前 40 个网页的“弱基线”低至少 18.7%。
+传统搜索引擎的本质是展示包含多元视角的网页列表，而大模型则倾向于收敛出一个“统一的答案”。当下搜索引擎普遍转向 AI 概述（AI Overviews）和全 AI 响应设计，这意味着人类社会原先可以通过搜索获得的多元化观点窗口，正被算法默默压缩为一个狭窄的信息狭缝。
+2. 反直觉的规模陷阱：小模型的多样性反而高于大模型 在技术直觉中，参数量越大的模型往往被认为“知道得更多”。然而研究得出了一个令人意外的结论：模型参数规模对认识论多样性存在显著的负面效应。小参数模型（≤8B）输出的断言多样性显着高于中大型模型，而超大型模型（≥27B）的多样性评分则显着下降。
+其底层机制在于，超大模型拥有更强的参数记忆能力（Memorization）。这导致大模型在面对关于同一主题的不同提问时，极易被高频出现的“标准表述”所锚定，从而收窄了生成文本的概率分布，反复输出高度同质化的知识内容。
+3. 语言与地理偏差：英语视角对地方性知识的系统性挤压 在大模型的知识图谱中，“谁的知识被优先表达”存在显着的结构性失衡。研究将模型生成的断言与各国的英文维基百科及当地母语维基百科进行对比测试，结果发现在测试的 8 个拥有活跃母语维基百科的国家中，有 5 个国家展现出了统计学上显著的“英语-本土语言代表性差距”。
+没有任何一个国家的本土母语知识代表性高于英语。这意味着，当全球用户使用大模型询问某个国家的历史事件或社会议题时，模型给出的答案更有可能反映英文互联网中的西方解构，而非当地人在其母语世界中记录和认知的本土视角。
+4. 现实意义与反思：谁的知识成了“默认常识”？ 这些发现揭示了一个关乎人类文明数字存续的现实风险——“知识坍塌（Knowledge Collapse）”与“知识抹去（Knowledge Erasure）”。
+当全球不同文化背景的用户都开始依赖少数几个同质化的超大模型来编写文档、寻找答案和决策辅助时，主流、高频且以英语世界为中心的内容正在被算法不断塑造为全人类的“默认常识”。那些未能在英文互联网中占据主流的非西方视角、少数群体经验以及地方性智慧，正面临被算法系统性淡化乃至抹去的危险。
+5. 结语与展望：守护AI 时代的认知多样性 单靠堆叠模型参数（Scaling）无法自动解决知识同质化的问题，甚至可能适得其反。这个研究指出，引入外部高质量且多样化的检索源（RAG）是打破这种单一视角的重要途径，但这前提是互联网上必须持续保有由人类自身创作的多样化内容生态。在人工智能深刻重塑人类文明的当下，保持思想的多样性与视角的丰富性，不仅是一个技术优化的课题，更是我们守护人类文明包容性与创造力的终极防线。
+https://arxiv.org/abs/2510.04226">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <script src="/js/toc.js"></script>
+    
+    <link type="text/css" rel="stylesheet" href="/vendor/css/bootstrap.min.css">
+
+<link rel="stylesheet" href="/scss/dark-mode.min.6c9b4c2290542df75010d1640eac4339c754ccff3c9b43fc81a23c94e7e12eaf.css" integrity="sha256-bJtMIpBULfdQENFkDqxDOcdUzP88m0P8gaI8lOfhLq8=" media="screen">
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Material+Icons">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+  .post-body img {
+    width: 100%;
+    border-radius: 5px;
+  }
+  .nav-taiji {
+    margin: 0.4rem 0 0.6rem;
+    display: block;
+    opacity: 0.85;
+  }
+  .home-social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .home-social-link {
+    display: flex;
+    align-items: center;
+    color: inherit;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .home-social-link:hover {
+    opacity: 1;
+  }
+  .wechat-qr-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .wechat-icon {
+    display: flex;
+    align-items: center;
+    opacity: 0.6;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .wechat-icon:hover {
+    opacity: 1;
+  }
+  .wechat-qr-popup {
+    display: none;
+    position: absolute;
+    top: 34px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    text-align: center;
+    z-index: 100;
+    white-space: nowrap;
+  }
+  .wechat-qr-wrap:hover .wechat-qr-popup,
+  .wechat-qr-wrap.active .wechat-qr-popup {
+    display: block;
+  }
+</style>
+
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "author": {
+    "@type": "Person",
+    "name": "Allen"
+  },
+  "dateModified": "2026-10-03T19:26:11-04:00",
+  "datePublished": "2026-10-03T19:26:11-04:00",
+  "description": "信息的狭缝与知识的霸权：谁的视角成了大模型时代“默认的常识”？ 在传统互联网时代，当用户在搜索引擎中输入一个具有开放性或社会争议性的词汇(如“民主的定义”、“基因编辑的伦理”)时，搜索引擎的底层逻辑是“呈现选择”——向用户返回包含不同立场、不同语境和多方观点的网页列表。人们在浏览不同网页的过程中，主动完成了视角的比对与 …",
+  "headline": "信息的狭缝与知识的霸权：谁的视角成了大模型时代“默认的常识”？",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": {
+    "@id": "https://benlai.me/culture/%E4%BF%A1%E6%81%AF%E7%9A%84%E7%8B%AD%E7%BC%9D%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%9A%84%E9%9C%B8%E6%9D%83/",
+    "@type": "WebPage"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Allen"
+  },
+  "url": "https://benlai.me/culture/%E4%BF%A1%E6%81%AF%E7%9A%84%E7%8B%AD%E7%BC%9D%E4%B8%8E%E7%9F%A5%E8%AF%86%E7%9A%84%E9%9C%B8%E6%9D%83/"
+}</script>
+
+</head>
+<body>
+    	<div id="app"><div class="single-column-drawer-container" id="drawer"
+     v-bind:class="{ 'single-column-drawer-container-active': isDrawerOpen }">
+    <div class="drawer-content">
+        <div class="drawer-menu">
+            
+            
+            
+                
+                
+                
+                <a class="a-block drawer-menu-item false" href="/spirit/">
+                    灵境
+                </a>
+                
+            
+                
+                
+                    
+                
+                
+                <a class="a-block drawer-menu-item active" href="/culture/">
+                    文化
+                </a>
+                
+            
+                
+                
+                
+                <a class="a-block drawer-menu-item false" href="/travel/">
+                    行迹
+                </a>
+                
+            
+                
+                
+                
+                <a class="a-block drawer-menu-item false" href="/reading/">
+                    书房
+                </a>
+                
+            
+                
+                
+                
+                <a class="a-block drawer-menu-item false" href="/ai/">
+                    算境
+                </a>
+                
+            
+            
+            <div class="toc">
+
+
+	<div class="toc-content">
+	
+		
+		
+		
+		<center>- CATALOG -</center>
+		
+		
+		<ul>
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%bf%a1%e6%81%af%e7%9a%84%e7%8b%ad%e7%bc%9d%e4%b8%8e%e7%9f%a5%e8%af%86%e7%9a%84%e9%9c%b8%e6%9d%83%e8%b0%81%e7%9a%84%e8%a7%86%e8%a7%92%e6%88%90%e4%ba%86%e5%a4%a7%e6%a8%a1%e5%9e%8b%e6%97%b6%e4%bb%a3%e9%bb%98%e8%ae%a4%e7%9a%84%e5%b8%b8%e8%af%86" class="nav-信息的狭缝与知识的霸权谁的视角成了大模型时代默认的常识">
+									信息的狭缝与知识的霸权：谁的视角成了大模型时代“默认的常识”？
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+							
+								
+									<ul>
+								
+							
+						
+						
+							<li>
+								<a href="#1-%e7%ae%97%e6%b3%95%e7%9a%84%e4%bf%a1%e6%81%af%e7%8b%ad%e7%bc%9d%e5%a4%a7%e6%a8%a1%e5%9e%8b%e8%be%93%e5%87%ba%e6%98%be%e8%91%97%e7%aa%84%e4%ba%8e%e4%bc%a0%e7%bb%9f%e6%90%9c%e7%b4%a2%e5%bc%95%e6%93%8e" class="nav-1-算法的信息狭缝大模型输出显著窄于传统搜索引擎">
+									1. 算法的“信息狭缝”：大模型输出显著窄于传统搜索引擎
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#2-%e5%8f%8d%e7%9b%b4%e8%a7%89%e7%9a%84%e8%a7%84%e6%a8%a1%e9%99%b7%e9%98%b1%e5%b0%8f%e6%a8%a1%e5%9e%8b%e7%9a%84%e5%a4%9a%e6%a0%b7%e6%80%a7%e5%8f%8d%e8%80%8c%e9%ab%98%e4%ba%8e%e5%a4%a7%e6%a8%a1%e5%9e%8b" class="nav-2-反直觉的规模陷阱小模型的多样性反而高于大模型">
+									2. 反直觉的规模陷阱：小模型的多样性反而高于大模型
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#3-%e8%af%ad%e8%a8%80%e4%b8%8e%e5%9c%b0%e7%90%86%e5%81%8f%e5%b7%ae%e8%8b%b1%e8%af%ad%e8%a7%86%e8%a7%92%e5%af%b9%e5%9c%b0%e6%96%b9%e6%80%a7%e7%9f%a5%e8%af%86%e7%9a%84%e7%b3%bb%e7%bb%9f%e6%80%a7%e6%8c%a4%e5%8e%8b" class="nav-3-语言与地理偏差英语视角对地方性知识的系统性挤压">
+									3. 语言与地理偏差：英语视角对地方性知识的系统性挤压
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#4-%e7%8e%b0%e5%ae%9e%e6%84%8f%e4%b9%89%e4%b8%8e%e5%8f%8d%e6%80%9d%e8%b0%81%e7%9a%84%e7%9f%a5%e8%af%86%e6%88%90%e4%ba%86%e9%bb%98%e8%ae%a4%e5%b8%b8%e8%af%86" class="nav-4-现实意义与反思谁的知识成了默认常识">
+									4. 现实意义与反思：谁的知识成了“默认常识”？
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#5-%e7%bb%93%e8%af%ad%e4%b8%8e%e5%b1%95%e6%9c%9b%e5%ae%88%e6%8a%a4ai-%e6%97%b6%e4%bb%a3%e7%9a%84%e8%ae%a4%e7%9f%a5%e5%a4%9a%e6%a0%b7%e6%80%a7" class="nav-5-结语与展望守护ai-时代的认知多样性">
+									5. 结语与展望：守护AI 时代的认知多样性
+								</a>
+							</li>
+						
+						
+					
+				
+			
+		</ul>
+	</div>
+
+</div>
+            
+        </div>
+    </div>
+</div>
+<transition name="fade">
+    <div id="drawer-mask" v-bind:class="{ 'single-column-drawer-mask': mounted }" v-if="isDrawerOpen" v-on:click="toggleDrawer"></div>
+</transition>
+<nav id="navBar" class="navbar sticky-top navbar-light single-column-nav-container">
+    <div id="navBackground" class="nav-background"></div>
+    <div class="container container-narrow nav-content">
+        <button id="nav_dropdown_btn" class="nav-dropdown-toggle" type="button" v-on:click="toggleDrawer">
+            <i class="material-icons">
+                menu
+            </i>
+        </button>
+        <a id="navTitle" class="navbar-brand" href="https://benlai.me/">
+            本来
+        </a>
+        
+        <button type="button" class="nav-darkmode-toggle" id="darkModeToggleButton2">
+            <i class="material-icons" id="darkModeToggleIcon2">
+                dark_mode
+            </i>
+        </button>
+        
+    </div>
+</nav>
+<div class="single-column-header-container" id="pageHead"
+     v-bind:style="{ transform: 'translateZ(0px) translateY('+.3*scrollY+'px)', opacity: 1-navOpacity }">
+    <a href="https://benlai.me/">
+        <div class="single-column-header-title">本来</div>
+        
+        <div class="nav-taiji" style="margin-top:0.6rem;">
+          <svg width="44" height="44" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="50" fill="#f0f0f0"/>
+            <path d="M50,0 A50,50,0,0,0,50,100 Z" fill="#1a2a4a"/>
+            <circle cx="50" cy="25" r="25" fill="#f0f0f0"/>
+            <circle cx="50" cy="75" r="25" fill="#1a2a4a"/>
+            <circle cx="50" cy="25" r="9" fill="#1a2a4a"/>
+            <circle cx="50" cy="75" r="9" fill="#f0f0f0"/>
+            <circle cx="50" cy="50" r="49" fill="none" stroke="#1a2a4a" stroke-width="1.5"/>
+          </svg>
+        </div>
+    </a>
+</div>
+
+            <div id="content">
+                <div id="streamContainer" class="stream-container">
+
+    <div class="post-list-container post-list-container-shadow">
+        <div class="post">
+            
+            
+            
+
+            <div class="post-head-wrapper-text-only"
+                
+            >
+                <div class="post-title">
+                    信息的狭缝与知识的霸权：谁的视角成了大模型时代“默认的常识”？
+                    
+                    <div class="post-meta">
+                        
+                        <time itemprop="datePublished">
+                            2026-10-03 19:26
+                        </time>
+                        
+
+                        
+
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="post-body-wrapper">
+                
+                <div class="post-body" v-pre>
+                
+                    <h1 id="信息的狭缝与知识的霸权谁的视角成了大模型时代默认的常识">信息的狭缝与知识的霸权：谁的视角成了大模型时代“默认的常识”？</h1>
+<p>在传统互联网时代，当用户在搜索引擎中输入一个具有开放性或社会争议性的词汇(如“民主的定义”、“基因编辑的伦理”)时，搜索引擎的底层逻辑是“呈现选择”——向用户返回包含不同立场、不同语境和多方观点的网页列表。人们在浏览不同网页的过程中，主动完成了视角的比对与知识的拼贴。</p>
+<p>然而， 随着生成式 AI 逐渐从辅助工具演变为人类获取信息与知识的主要入口，人们正以前所未有的速度将认知“外包”给大语言模型。而大语言模型通过自然语言直接给出“总结性回答”。虽然这种回答看似全面流畅，但其底层机制是将概率空间中置信度最高的断言进行聚合。这种从“展示多元链接”到“输出单一回答”的转变，不仅改变了我们的信息获取方式，更暗中重塑了知识的生成生态。当数以亿计的用户开始习惯于接受AI 给出的首选答案时，大语言模型输出的知识多样性究竟如何?</p>
+<p>哥本哈根大学和斯坦福等团队的论文《What and Whose Knowledge?》（arXiv，拟刊 EMNLP 2026）测了 27 个模型、155 个话题，一共约七千万条说法。他们的研究为我们审视当下大模型热潮提供了一个冷静而警醒的认知视角，其核心要点与现实思考如下：</p>
+<h2 id="1-算法的信息狭缝大模型输出显著窄于传统搜索引擎">1. 算法的“信息狭缝”：大模型输出显著窄于传统搜索引擎</h2>
+<p>尽管近三年来大模型的多样性指标随着版本迭代呈上升趋势，但所有测试模型的输出多样性均系统性地低于传统的 Google 网页搜索基线。哪怕是性能强劲的 GPT-5，其知识断言的有效多样性仍比简单检索前 40 个网页的“弱基线”低至少 18.7%。</p>
+<p>传统搜索引擎的本质是展示包含多元视角的网页列表，而大模型则倾向于收敛出一个“统一的答案”。当下搜索引擎普遍转向 AI 概述（AI Overviews）和全 AI 响应设计，这意味着人类社会原先可以通过搜索获得的多元化观点窗口，正被算法默默压缩为一个狭窄的信息狭缝。</p>
+<h2 id="2-反直觉的规模陷阱小模型的多样性反而高于大模型">2. 反直觉的规模陷阱：小模型的多样性反而高于大模型</h2>
+<p>在技术直觉中，参数量越大的模型往往被认为“知道得更多”。然而研究得出了一个令人意外的结论：模型参数规模对认识论多样性存在显著的负面效应。小参数模型（≤8B）输出的断言多样性显着高于中大型模型，而超大型模型（≥27B）的多样性评分则显着下降。</p>
+<p>其底层机制在于，超大模型拥有更强的参数记忆能力（Memorization）。这导致大模型在面对关于同一主题的不同提问时，极易被高频出现的“标准表述”所锚定，从而收窄了生成文本的概率分布，反复输出高度同质化的知识内容。</p>
+<h2 id="3-语言与地理偏差英语视角对地方性知识的系统性挤压">3. 语言与地理偏差：英语视角对地方性知识的系统性挤压</h2>
+<p>在大模型的知识图谱中，“谁的知识被优先表达”存在显着的结构性失衡。研究将模型生成的断言与各国的英文维基百科及当地母语维基百科进行对比测试，结果发现在测试的 8 个拥有活跃母语维基百科的国家中，有 5 个国家展现出了统计学上显著的“英语-本土语言代表性差距”。</p>
+<p>没有任何一个国家的本土母语知识代表性高于英语。这意味着，当全球用户使用大模型询问某个国家的历史事件或社会议题时，模型给出的答案更有可能反映英文互联网中的西方解构，而非当地人在其母语世界中记录和认知的本土视角。</p>
+<h2 id="4-现实意义与反思谁的知识成了默认常识">4. 现实意义与反思：谁的知识成了“默认常识”？</h2>
+<p>这些发现揭示了一个关乎人类文明数字存续的现实风险——“知识坍塌（Knowledge Collapse）”与“知识抹去（Knowledge Erasure）”。</p>
+<p>当全球不同文化背景的用户都开始依赖少数几个同质化的超大模型来编写文档、寻找答案和决策辅助时，主流、高频且以英语世界为中心的内容正在被算法不断塑造为全人类的“默认常识”。那些未能在英文互联网中占据主流的非西方视角、少数群体经验以及地方性智慧，正面临被算法系统性淡化乃至抹去的危险。</p>
+<h2 id="5-结语与展望守护ai-时代的认知多样性">5. 结语与展望：守护AI 时代的认知多样性</h2>
+<p>单靠堆叠模型参数（Scaling）无法自动解决知识同质化的问题，甚至可能适得其反。这个研究指出，引入外部高质量且多样化的检索源（RAG）是打破这种单一视角的重要途径，但这前提是互联网上必须持续保有由人类自身创作的多样化内容生态。在人工智能深刻重塑人类文明的当下，保持思想的多样性与视角的丰富性，不仅是一个技术优化的课题，更是我们守护人类文明包容性与创造力的终极防线。</p>
+<p><img src="/images/information-slit-knowledge-paper-figure.jpg" alt=""></p>
+<p><a href="https://arxiv.org/abs/2510.04226">https://arxiv.org/abs/2510.04226</a></p>
+
+                    
+                    <HR width="100%" id="EOF">
+		    <p style="color:#777;">Last modified on 2026-10-03</p>
+                    
+                </div>
+            </div>
+            
+            
+            <nav class="post-pagination">
+
+                
+                <a class="newer-posts" href="/culture/patient-zero/">
+			Next<br>Patient Zero
+                </a>
+                
+                
+                
+                <a class="older-posts" href="/culture/%E7%9B%B8%E5%85%B3%E6%80%A7%E7%9A%84%E4%BB%A3%E4%BB%B7/">
+			Previous<br>相关性的代价
+                </a>
+                
+            </nav>
+            <div class="post-comment-wrapper">
+                
+
+
+
+
+
+
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+
+
+                    </div>
+            </div><div id="sideContainer" class="side-container">
+    
+    <a class="a-block nav-head false" href="https://benlai.me/">
+    
+        <div class="nav-title">
+            本来
+        </div>
+        <div class="nav-taiji">
+          <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="50" fill="#f0f0f0"/>
+            <path d="M50,0 A50,50,0,0,0,50,100 Z" fill="#1a2a4a"/>
+            <circle cx="50" cy="25" r="25" fill="#f0f0f0"/>
+            <circle cx="50" cy="75" r="25" fill="#1a2a4a"/>
+            <circle cx="50" cy="25" r="9" fill="#1a2a4a"/>
+            <circle cx="50" cy="75" r="9" fill="#f0f0f0"/>
+            <circle cx="50" cy="50" r="49" fill="none" stroke="#1a2a4a" stroke-width="1.5"/>
+          </svg>
+        </div>
+        
+    </a>
+
+    <div class="nav-link-list">
+        
+        
+            
+            
+            
+            <a class="a-block nav-link-item false" href="/spirit/">
+                灵境
+            </a>
+            
+        
+            
+            
+                
+            
+            
+            <a class="a-block nav-link-item active" href="/culture/">
+                文化
+            </a>
+            
+        
+            
+            
+            
+            <a class="a-block nav-link-item false" href="/travel/">
+                行迹
+            </a>
+            
+        
+            
+            
+            
+            <a class="a-block nav-link-item false" href="/reading/">
+                书房
+            </a>
+            
+        
+            
+            
+            
+            <a class="a-block nav-link-item false" href="/ai/">
+                算境
+            </a>
+            
+        
+    </div>
+
+    <div class="nav-footer">
+        &copy; 2026 本来
+
+    </div>
+
+</div>
+<div id="extraContainer" class="extra-container">
+    <div class="toc-wrapper">
+        
+
+        
+        <div class="toc">
+
+
+	<div class="toc-content">
+	
+		
+		
+		
+		<center>- CATALOG -</center>
+		
+		
+		<ul>
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%bf%a1%e6%81%af%e7%9a%84%e7%8b%ad%e7%bc%9d%e4%b8%8e%e7%9f%a5%e8%af%86%e7%9a%84%e9%9c%b8%e6%9d%83%e8%b0%81%e7%9a%84%e8%a7%86%e8%a7%92%e6%88%90%e4%ba%86%e5%a4%a7%e6%a8%a1%e5%9e%8b%e6%97%b6%e4%bb%a3%e9%bb%98%e8%ae%a4%e7%9a%84%e5%b8%b8%e8%af%86" class="nav-信息的狭缝与知识的霸权谁的视角成了大模型时代默认的常识">
+									信息的狭缝与知识的霸权：谁的视角成了大模型时代“默认的常识”？
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+							
+								
+									<ul>
+								
+							
+						
+						
+							<li>
+								<a href="#1-%e7%ae%97%e6%b3%95%e7%9a%84%e4%bf%a1%e6%81%af%e7%8b%ad%e7%bc%9d%e5%a4%a7%e6%a8%a1%e5%9e%8b%e8%be%93%e5%87%ba%e6%98%be%e8%91%97%e7%aa%84%e4%ba%8e%e4%bc%a0%e7%bb%9f%e6%90%9c%e7%b4%a2%e5%bc%95%e6%93%8e" class="nav-1-算法的信息狭缝大模型输出显著窄于传统搜索引擎">
+									1. 算法的“信息狭缝”：大模型输出显著窄于传统搜索引擎
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#2-%e5%8f%8d%e7%9b%b4%e8%a7%89%e7%9a%84%e8%a7%84%e6%a8%a1%e9%99%b7%e9%98%b1%e5%b0%8f%e6%a8%a1%e5%9e%8b%e7%9a%84%e5%a4%9a%e6%a0%b7%e6%80%a7%e5%8f%8d%e8%80%8c%e9%ab%98%e4%ba%8e%e5%a4%a7%e6%a8%a1%e5%9e%8b" class="nav-2-反直觉的规模陷阱小模型的多样性反而高于大模型">
+									2. 反直觉的规模陷阱：小模型的多样性反而高于大模型
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#3-%e8%af%ad%e8%a8%80%e4%b8%8e%e5%9c%b0%e7%90%86%e5%81%8f%e5%b7%ae%e8%8b%b1%e8%af%ad%e8%a7%86%e8%a7%92%e5%af%b9%e5%9c%b0%e6%96%b9%e6%80%a7%e7%9f%a5%e8%af%86%e7%9a%84%e7%b3%bb%e7%bb%9f%e6%80%a7%e6%8c%a4%e5%8e%8b" class="nav-3-语言与地理偏差英语视角对地方性知识的系统性挤压">
+									3. 语言与地理偏差：英语视角对地方性知识的系统性挤压
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#4-%e7%8e%b0%e5%ae%9e%e6%84%8f%e4%b9%89%e4%b8%8e%e5%8f%8d%e6%80%9d%e8%b0%81%e7%9a%84%e7%9f%a5%e8%af%86%e6%88%90%e4%ba%86%e9%bb%98%e8%ae%a4%e5%b8%b8%e8%af%86" class="nav-4-现实意义与反思谁的知识成了默认常识">
+									4. 现实意义与反思：谁的知识成了“默认常识”？
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#5-%e7%bb%93%e8%af%ad%e4%b8%8e%e5%b1%95%e6%9c%9b%e5%ae%88%e6%8a%a4ai-%e6%97%b6%e4%bb%a3%e7%9a%84%e8%ae%a4%e7%9f%a5%e5%a4%9a%e6%a0%b7%e6%80%a7" class="nav-5-结语与展望守护ai-时代的认知多样性">
+									5. 结语与展望：守护AI 时代的认知多样性
+								</a>
+							</li>
+						
+						
+					
+				
+			
+		</ul>
+	</div>
+
+</div>
+        
+    </div>
+    <div class="pagination">
+        <a id="globalBackToTop" class="pagination-action animated-visibility" href="#top"
+            :class="{ invisible: scrollY == 0 }">
+            <i class="material-icons pagination-action-icon">
+                keyboard_arrow_up
+            </i>
+        </a>
+        
+        <a type="button" class="pagination-action" id="darkModeToggleButton">
+            <span class="material-icons pagination-action-icon" id="darkModeToggleIcon">
+                dark_mode
+            </span>
+        </a>
+        
+        
+    </div>
+</div>
+
+<div id="single-column-footer">&copy; 2026 本来
+</div>
+            </div>
+    
+    <script src="/js/journal.js"></script></body>
+</html>
