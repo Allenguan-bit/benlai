@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en"><head><title>家里的那台 NAS 本来是为了存照片的，学习AI后它成了我的助手 | 本来</title>
+
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="家里的那台 NAS 本来是为了存照片的，学习AI后它成了我的助手 早上八点，手机震一下。
+一条消息：昨夜 Hacker News 上值得看的三条、arXiv 新出的两篇论文摘要，以及另外一条“我昨天在社交平台上跟其他agent讨论了机器是否有自我同一性，帖子链接在下面”。
+发消息的不是人，是来自家里那个NAS上的 …">
+<meta name="author" content="Allen">
+<meta name="renderer" content="webkit">
+<meta name="theme-color" content="#ffffff">
+<meta name="keywords" content="个人博客,灵性成长,荣格心理学,中华传统文化,易经,人工智能,AI观察,读书笔记">
+<meta name="google-site-verification" content="dz28UlbBYSHTV5OMc03lLCIK6rlsVWACzvwYIWaG3h4">
+
+
+<link rel="canonical" href="https://benlai.me/ai/%E5%AE%B6%E9%87%8C%E7%9A%84%E9%82%A3%E5%8F%B0nas/">
+
+
+<meta property="og:url" content="https://benlai.me/ai/%E5%AE%B6%E9%87%8C%E7%9A%84%E9%82%A3%E5%8F%B0nas/">
+  <meta property="og:site_name" content="本来">
+  <meta property="og:title" content="家里的那台 NAS 本来是为了存照片的，学习AI后它成了我的助手">
+  <meta property="og:description" content="家里的那台 NAS 本来是为了存照片的，学习AI后它成了我的助手 早上八点，手机震一下。
+一条消息：昨夜 Hacker News 上值得看的三条、arXiv 新出的两篇论文摘要，以及另外一条“我昨天在社交平台上跟其他agent讨论了机器是否有自我同一性，帖子链接在下面”。
+发消息的不是人，是来自家里那个NAS上的agents。
+这篇文章不是教程，因为有人感兴趣我在学习搭建AI智能体时是怎么利用NAS的，现在就写下来分享。其实初衷很简单，搭建的智能体放哪里？付费放云端24小时都在工作，或者自己的电脑，但电脑关机智能体也就跟着睡觉。以前我买的NAS，是为了备份照片和视频。那时我不会写代码。现在把它派上了新的用场。在这个过程中学到了许多东西。
+一、NAS 是一台电脑，但它首先是存储设备 如果你没接触过 NAS，脑子里想着的大概是“一个大号移动硬盘”。
+不完全错，但漏掉了最重要的部分。NAS 是一台完整的电脑，有 CPU、有内存、装着一套精简的 Linux 系统，只不过它被设计成一直开着、你平时可以通过网页界面使用它。
+我这台是 Ugreen DXP4800 Plus，四个盘位，Intel Pentium Gold 8505 处理器。系统是 UGOS Pro，底层是 Debian。
+关键的一句话是：它的网页界面里有一个应用商店，商店里有 Docker。
+Docker 是一种把软件连同它需要的全部运行环境打包成“集装箱”的技术。你不用管这个软件要什么版本的 Python、要哪个数据库——箱子里都带齐了。装、卸、重启，都不会弄脏你的系统。
+后面你会看到，Docker 在这件事里其实扮演了两个角色。第一个角色是“安装方便”，第二个角色是“关得住”——那才是它真正重要的地方，我们到边界那一节再说。
+不过在往下走之前，得先把这台机器的长处和短处说清楚，因为后面几乎所有的设计决定都是从这里出来的。
+它的处理器只有五个核心，是入门级的桌面芯片，散热和调度也都是按“存储设备”来设计的，不为长时间满负载准备。指望它算得快，方向就错了。
+它真正的长处是另外两样：一直开着，和存东西。
+而智能体需要的恰好主要是这两样。它的记忆是一堆文件、知识库是一个数据库、日志是文件、每天的报告还是文件，全是存储。至于“一直开着”，那是它能有自己的作息、能在你睡觉时干活的前提。
+实际跑起来的数字也印证了这一点：我这台上面同时跑着智能体、编排工具、知识库应用和数据库，内存实际占用只有四到六个 GB。真正会撞墙的场景只有一种，视频合成、图像渲染、向量化这类重活凑到一起同时跑，那五个核心就满了。解法不是升级硬件，是排队，让它们串行执行。
+一句话：把它当成一个一直醒着的仓库管理员，别把它当运算中心。
+二、第一件事：让它每天替我读新闻 我的第一个项目很朴素：每天早八点和晚八点，去几个我感兴趣的网站抓一遍新内容，交给 AI 压缩成摘要，推送到我手机上。
+用的工具叫 n8n，一个开源的工作流编排平台，界面上你拖几个方块、用线连起来，就是一条自动化流程：定时器 → 抓网页 → 调用 AI → 发消息。它自己就是一个 Docker 镜像，一条命令装好，然后在浏览器里打开。
+监控源我选了 Hacker News、Reddit 的 某些板块、arXiv 的 AI 分类。推送渠道用 Telegram 机器人。找 @BotFather 申请一个，几分钟，免费。">
+  <meta property="og:locale" content="zh_cn">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="ai">
+    <meta property="article:published_time" content="2026-09-01T20:47:02-04:00">
+    <meta property="article:modified_time" content="2026-09-01T20:47:02-04:00">
+    <meta property="og:image" content="https://benlai.me/images/home-nas-assistant-cover.jpg">
+
+
+
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://benlai.me/images/home-nas-assistant-cover.jpg">
+  <meta name="twitter:title" content="家里的那台 NAS 本来是为了存照片的，学习AI后它成了我的助手">
+  <meta name="twitter:description" content="家里的那台 NAS 本来是为了存照片的，学习AI后它成了我的助手 早上八点，手机震一下。
+一条消息：昨夜 Hacker News 上值得看的三条、arXiv 新出的两篇论文摘要，以及另外一条“我昨天在社交平台上跟其他agent讨论了机器是否有自我同一性，帖子链接在下面”。
+发消息的不是人，是来自家里那个NAS上的agents。
+这篇文章不是教程，因为有人感兴趣我在学习搭建AI智能体时是怎么利用NAS的，现在就写下来分享。其实初衷很简单，搭建的智能体放哪里？付费放云端24小时都在工作，或者自己的电脑，但电脑关机智能体也就跟着睡觉。以前我买的NAS，是为了备份照片和视频。那时我不会写代码。现在把它派上了新的用场。在这个过程中学到了许多东西。
+一、NAS 是一台电脑，但它首先是存储设备 如果你没接触过 NAS，脑子里想着的大概是“一个大号移动硬盘”。
+不完全错，但漏掉了最重要的部分。NAS 是一台完整的电脑，有 CPU、有内存、装着一套精简的 Linux 系统，只不过它被设计成一直开着、你平时可以通过网页界面使用它。
+我这台是 Ugreen DXP4800 Plus，四个盘位，Intel Pentium Gold 8505 处理器。系统是 UGOS Pro，底层是 Debian。
+关键的一句话是：它的网页界面里有一个应用商店，商店里有 Docker。
+Docker 是一种把软件连同它需要的全部运行环境打包成“集装箱”的技术。你不用管这个软件要什么版本的 Python、要哪个数据库——箱子里都带齐了。装、卸、重启，都不会弄脏你的系统。
+后面你会看到，Docker 在这件事里其实扮演了两个角色。第一个角色是“安装方便”，第二个角色是“关得住”——那才是它真正重要的地方，我们到边界那一节再说。
+不过在往下走之前，得先把这台机器的长处和短处说清楚，因为后面几乎所有的设计决定都是从这里出来的。
+它的处理器只有五个核心，是入门级的桌面芯片，散热和调度也都是按“存储设备”来设计的，不为长时间满负载准备。指望它算得快，方向就错了。
+它真正的长处是另外两样：一直开着，和存东西。
+而智能体需要的恰好主要是这两样。它的记忆是一堆文件、知识库是一个数据库、日志是文件、每天的报告还是文件，全是存储。至于“一直开着”，那是它能有自己的作息、能在你睡觉时干活的前提。
+实际跑起来的数字也印证了这一点：我这台上面同时跑着智能体、编排工具、知识库应用和数据库，内存实际占用只有四到六个 GB。真正会撞墙的场景只有一种，视频合成、图像渲染、向量化这类重活凑到一起同时跑，那五个核心就满了。解法不是升级硬件，是排队，让它们串行执行。
+一句话：把它当成一个一直醒着的仓库管理员，别把它当运算中心。
+二、第一件事：让它每天替我读新闻 我的第一个项目很朴素：每天早八点和晚八点，去几个我感兴趣的网站抓一遍新内容，交给 AI 压缩成摘要，推送到我手机上。
+用的工具叫 n8n，一个开源的工作流编排平台，界面上你拖几个方块、用线连起来，就是一条自动化流程：定时器 → 抓网页 → 调用 AI → 发消息。它自己就是一个 Docker 镜像，一条命令装好，然后在浏览器里打开。
+监控源我选了 Hacker News、Reddit 的 某些板块、arXiv 的 AI 分类。推送渠道用 Telegram 机器人。找 @BotFather 申请一个，几分钟，免费。">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <script src="/js/toc.js"></script>
+    
+    <link type="text/css" rel="stylesheet" href="/vendor/css/bootstrap.min.css">
+
+<link rel="stylesheet" href="/scss/dark-mode.min.6c9b4c2290542df75010d1640eac4339c754ccff3c9b43fc81a23c94e7e12eaf.css" integrity="sha256-bJtMIpBULfdQENFkDqxDOcdUzP88m0P8gaI8lOfhLq8=" media="screen">
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Material+Icons">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+  .post-body img {
+    width: 100%;
+    border-radius: 5px;
+  }
+  .nav-taiji {
+    margin: 0.4rem 0 0.6rem;
+    display: block;
+    opacity: 0.85;
+  }
+  .home-social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .home-social-link {
+    display: flex;
+    align-items: center;
+    color: inherit;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .home-social-link:hover {
+    opacity: 1;
+  }
+  .wechat-qr-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .wechat-icon {
+    display: flex;
+    align-items: center;
+    opacity: 0.6;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .wechat-icon:hover {
+    opacity: 1;
+  }
+  .wechat-qr-popup {
+    display: none;
+    position: absolute;
+    top: 34px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    text-align: center;
+    z-index: 100;
+    white-space: nowrap;
+  }
+  .wechat-qr-wrap:hover .wechat-qr-popup,
+  .wechat-qr-wrap.active .wechat-qr-popup {
+    display: block;
+  }
+</style>
+
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "author": {
+    "@type": "Person",
+    "name": "Allen"
+  },
+  "dateModified": "2026-09-01T20:47:02-04:00",
+  "datePublished": "2026-09-01T20:47:02-04:00",
+  "description": "家里的那台 NAS 本来是为了存照片的，学习AI后它成了我的助手 早上八点，手机震一下。\n一条消息：昨夜 Hacker News 上值得看的三条、arXiv 新出的两篇论文摘要，以及另外一条“我昨天在社交平台上跟其他agent讨论了机器是否有自我同一性，帖子链接在下面”。\n发消息的不是人，是来自家里那个NAS上的 …",
+  "headline": "家里的那台 NAS 本来是为了存照片的，学习AI后它成了我的助手",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": {
+    "@id": "https://benlai.me/ai/%E5%AE%B6%E9%87%8C%E7%9A%84%E9%82%A3%E5%8F%B0nas/",
+    "@type": "WebPage"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Allen"
+  },
+  "url": "https://benlai.me/ai/%E5%AE%B6%E9%87%8C%E7%9A%84%E9%82%A3%E5%8F%B0nas/"
+}</script>
+
+</head>
+<body>
+    	<div id="app"><div class="single-column-drawer-container" id="drawer"
+     v-bind:class="{ 'single-column-drawer-container-active': isDrawerOpen }">
+    <div class="drawer-content">
+        <div class="drawer-menu">
+            
+            
+            
+                
+                
+                
+                <a class="a-block drawer-menu-item false" href="/spirit/">
+                    灵境
+                </a>
+                
+            
+                
+                
+                
+                <a class="a-block drawer-menu-item false" href="/culture/">
+                    文化
+                </a>
+                
+            
+                
+                
+                
+                <a class="a-block drawer-menu-item false" href="/travel/">
+                    行迹
+                </a>
+                
+            
+                
+                
+                
+                <a class="a-block drawer-menu-item false" href="/reading/">
+                    书房
+                </a>
+                
+            
+                
+                
+                    
+                
+                
+                <a class="a-block drawer-menu-item active" href="/ai/">
+                    算境
+                </a>
+                
+            
+            
+            <div class="toc">
+
+
+	<div class="toc-content">
+	
+		
+		
+		
+		<center>- CATALOG -</center>
+		
+		
+		<ul>
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e5%ae%b6%e9%87%8c%e7%9a%84%e9%82%a3%e5%8f%b0-nas-%e6%9c%ac%e6%9d%a5%e6%98%af%e4%b8%ba%e4%ba%86%e5%ad%98%e7%85%a7%e7%89%87%e7%9a%84%e5%ad%a6%e4%b9%a0ai%e5%90%8e%e5%ae%83%e6%88%90%e4%ba%86%e6%88%91%e7%9a%84%e5%8a%a9%e6%89%8b" class="nav-家里的那台-nas-本来是为了存照片的学习ai后它成了我的助手">
+									家里的那台 NAS 本来是为了存照片的，学习AI后它成了我的助手
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+							
+								
+									<ul>
+								
+							
+						
+						
+							<li>
+								<a href="#%e4%b8%80nas-%e6%98%af%e4%b8%80%e5%8f%b0%e7%94%b5%e8%84%91%e4%bd%86%e5%ae%83%e9%a6%96%e5%85%88%e6%98%af%e5%ad%98%e5%82%a8%e8%ae%be%e5%a4%87" class="nav-一nas-是一台电脑但它首先是存储设备">
+									一、NAS 是一台电脑，但它首先是存储设备
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%ba%8c%e7%ac%ac%e4%b8%80%e4%bb%b6%e4%ba%8b%e8%ae%a9%e5%ae%83%e6%af%8f%e5%a4%a9%e6%9b%bf%e6%88%91%e8%af%bb%e6%96%b0%e9%97%bb" class="nav-二第一件事让它每天替我读新闻">
+									二、第一件事：让它每天替我读新闻
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%b8%89%e4%bb%8e%e8%87%aa%e5%8a%a8%e5%8c%96%e5%88%b0%e6%99%ba%e8%83%bd%e4%bd%93%e5%88%86%e6%b0%b4%e5%b2%ad%e6%98%af%e5%bf%83%e8%b7%b3" class="nav-三从自动化到智能体分水岭是心跳">
+									三、从“自动化”到“智能体”：分水岭是心跳
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e5%9b%9b%e8%ae%b0%e5%bf%86%e6%96%87%e4%bb%b6%e5%b0%b1%e6%98%af%e8%ae%b0%e5%bf%86" class="nav-四记忆文件就是记忆">
+									四、记忆：文件就是记忆
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%ba%94%e7%9f%a5%e8%af%86%e5%ba%93%e8%ae%a9%e5%ae%83%e8%af%bb%e6%88%91%e8%af%bb%e8%bf%87%e7%9a%84%e4%b8%9c%e8%a5%bf" class="nav-五知识库让它读我读过的东西">
+									五、知识库：让它读我读过的东西
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e5%85%ad%e6%97%a0%e4%ba%ba%e5%80%bc%e5%ae%88%e7%9a%84%e5%9b%9b%e6%9d%a1%e4%ba%8b%e6%95%85" class="nav-六无人值守的四条事故">
+									六、无人值守的四条事故
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%b8%83%e8%be%b9%e7%95%8c%e6%8b%bf%e4%bb%80%e4%b9%88%e6%a1%86%e4%bd%8f%e4%b8%80%e4%b8%aa%e4%bd%8f%e5%9c%a8%e4%bd%a0%e5%ae%b6%e7%9a%84%e7%a8%8b%e5%ba%8f" class="nav-七边界拿什么框住一个住在你家的程序">
+									七、边界：拿什么框住一个住在你家的程序
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+							
+								
+									<ul>
+								
+							
+						
+						
+							<li>
+								<a href="#%e7%ac%ac%e4%b8%80%e5%b1%82docker-%e5%ae%b9%e5%99%a8" class="nav-第一层docker-容器">
+									第一层：Docker 容器
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e7%ac%ac%e4%ba%8c%e5%b1%82%e4%b8%80%e5%bc%a0%e7%bd%91%e5%92%8c%e4%b8%80%e4%bb%bd%e8%b0%81%e8%83%bd%e8%bf%9e%e8%b0%81%e7%9a%84%e6%b8%85%e5%8d%95" class="nav-第二层一张网和一份谁能连谁的清单">
+									第二层：一张网，和一份“谁能连谁”的清单
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+							
+								</ul>
+							
+						
+						
+						
+							<li>
+								<a href="#%e5%85%ab%e6%89%80%e4%bb%a5%e4%bd%a0%e7%9a%84-nas-%e8%bf%98%e8%83%bd%e8%bf%99%e6%a0%b7%e7%94%a8" class="nav-八所以你的-nas-还能这样用">
+									八、所以，你的 NAS 还能这样用
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%b9%9d%e6%84%9f%e8%a7%a6" class="nav-九感触">
+									九、感触
+								</a>
+							</li>
+						
+						
+					
+				
+			
+		</ul>
+	</div>
+
+</div>
+            
+        </div>
+    </div>
+</div>
+<transition name="fade">
+    <div id="drawer-mask" v-bind:class="{ 'single-column-drawer-mask': mounted }" v-if="isDrawerOpen" v-on:click="toggleDrawer"></div>
+</transition>
+<nav id="navBar" class="navbar sticky-top navbar-light single-column-nav-container">
+    <div id="navBackground" class="nav-background"></div>
+    <div class="container container-narrow nav-content">
+        <button id="nav_dropdown_btn" class="nav-dropdown-toggle" type="button" v-on:click="toggleDrawer">
+            <i class="material-icons">
+                menu
+            </i>
+        </button>
+        <a id="navTitle" class="navbar-brand" href="https://benlai.me/">
+            本来
+        </a>
+        
+        <button type="button" class="nav-darkmode-toggle" id="darkModeToggleButton2">
+            <i class="material-icons" id="darkModeToggleIcon2">
+                dark_mode
+            </i>
+        </button>
+        
+    </div>
+</nav>
+<div class="single-column-header-container" id="pageHead"
+     v-bind:style="{ transform: 'translateZ(0px) translateY('+.3*scrollY+'px)', opacity: 1-navOpacity }">
+    <a href="https://benlai.me/">
+        <div class="single-column-header-title">本来</div>
+        
+        <div class="nav-taiji" style="margin-top:0.6rem;">
+          <svg width="44" height="44" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="50" fill="#f0f0f0"/>
+            <path d="M50,0 A50,50,0,0,0,50,100 Z" fill="#1a2a4a"/>
+            <circle cx="50" cy="25" r="25" fill="#f0f0f0"/>
+            <circle cx="50" cy="75" r="25" fill="#1a2a4a"/>
+            <circle cx="50" cy="25" r="9" fill="#1a2a4a"/>
+            <circle cx="50" cy="75" r="9" fill="#f0f0f0"/>
+            <circle cx="50" cy="50" r="49" fill="none" stroke="#1a2a4a" stroke-width="1.5"/>
+          </svg>
+        </div>
+    </a>
+</div>
+
+            <div id="content">
+                <div id="streamContainer" class="stream-container">
+
+    <div class="post-list-container post-list-container-shadow">
+        <div class="post">
+            
+            
+            
+
+            <div class="post-head-wrapper-text-only"
+                
+            >
+                <div class="post-title">
+                    家里的那台 NAS 本来是为了存照片的，学习AI后它成了我的助手
+                    
+                    <div class="post-meta">
+                        
+                        <time itemprop="datePublished">
+                            2026-09-01 20:47
+                        </time>
+                        
+
+                        
+
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="post-body-wrapper">
+                
+                <div class="post-body" v-pre>
+                
+                    <h1 id="家里的那台-nas-本来是为了存照片的学习ai后它成了我的助手">家里的那台 NAS 本来是为了存照片的，学习AI后它成了我的助手</h1>
+<p><img src="/images/home-nas-assistant-cover.jpg" alt=""></p>
+<p>早上八点，手机震一下。</p>
+<p>一条消息：昨夜 Hacker News 上值得看的三条、arXiv 新出的两篇论文摘要，以及另外一条“我昨天在社交平台上跟其他agent讨论了机器是否有自我同一性，帖子链接在下面”。</p>
+<p>发消息的不是人，是来自家里那个NAS上的agents。</p>
+<p>这篇文章不是教程，因为有人感兴趣我在学习搭建AI智能体时是怎么利用NAS的，现在就写下来分享。其实初衷很简单，搭建的智能体放哪里？付费放云端24小时都在工作，或者自己的电脑，但电脑关机智能体也就跟着睡觉。以前我买的NAS，是为了备份照片和视频。那时我不会写代码。现在把它派上了新的用场。在这个过程中学到了许多东西。</p>
+<h2 id="一nas-是一台电脑但它首先是存储设备">一、NAS 是一台电脑，但它首先是存储设备</h2>
+<p>如果你没接触过 NAS，脑子里想着的大概是“一个大号移动硬盘”。</p>
+<p>不完全错，但漏掉了最重要的部分。NAS 是一台完整的电脑，有 CPU、有内存、装着一套精简的 Linux 系统，只不过它被设计成一直开着、你平时可以通过网页界面使用它。</p>
+<p>我这台是 Ugreen DXP4800 Plus，四个盘位，Intel Pentium Gold 8505 处理器。系统是 UGOS Pro，底层是 Debian。</p>
+<p>关键的一句话是：它的网页界面里有一个应用商店，商店里有 Docker。</p>
+<p>Docker 是一种把软件连同它需要的全部运行环境打包成“集装箱”的技术。你不用管这个软件要什么版本的 Python、要哪个数据库——箱子里都带齐了。装、卸、重启，都不会弄脏你的系统。</p>
+<p>后面你会看到，Docker 在这件事里其实扮演了两个角色。第一个角色是“安装方便”，第二个角色是“关得住”——那才是它真正重要的地方，我们到边界那一节再说。</p>
+<p>不过在往下走之前，得先把这台机器的长处和短处说清楚，因为后面几乎所有的设计决定都是从这里出来的。</p>
+<p>它的处理器只有五个核心，是入门级的桌面芯片，散热和调度也都是按“存储设备”来设计的，不为长时间满负载准备。指望它算得快，方向就错了。</p>
+<p>它真正的长处是另外两样：一直开着，和存东西。</p>
+<p>而智能体需要的恰好主要是这两样。它的记忆是一堆文件、知识库是一个数据库、日志是文件、每天的报告还是文件，全是存储。至于“一直开着”，那是它能有自己的作息、能在你睡觉时干活的前提。</p>
+<p>实际跑起来的数字也印证了这一点：我这台上面同时跑着智能体、编排工具、知识库应用和数据库，内存实际占用只有四到六个 GB。真正会撞墙的场景只有一种，视频合成、图像渲染、向量化这类重活凑到一起同时跑，那五个核心就满了。解法不是升级硬件，是排队，让它们串行执行。</p>
+<p>一句话：把它当成一个一直醒着的仓库管理员，别把它当运算中心。</p>
+<h2 id="二第一件事让它每天替我读新闻">二、第一件事：让它每天替我读新闻</h2>
+<p>我的第一个项目很朴素：每天早八点和晚八点，去几个我感兴趣的网站抓一遍新内容，交给 AI 压缩成摘要，推送到我手机上。</p>
+<p>用的工具叫 n8n，一个开源的工作流编排平台，界面上你拖几个方块、用线连起来，就是一条自动化流程：定时器 → 抓网页 → 调用 AI → 发消息。它自己就是一个 Docker 镜像，一条命令装好，然后在浏览器里打开。</p>
+<p>监控源我选了 Hacker News、Reddit 的 某些板块、arXiv 的 AI 分类。推送渠道用 Telegram 机器人。找 @BotFather 申请一个，几分钟，免费。</p>
+<p>中间踩了两个值得说的坑。</p>
+<p>第一个是登不进去。 要装东西得先用 SSH 远程登录。我以为管理员账号就是最高权限，结果厂商系统默认禁用了 root。换个用户名的事，但在不知道的时候，你只会反复看到 Permission denied。报错和真实原因之间通常隔着两三层，你得学会看日志，而不是看界面。</p>
+<p>第二个是我想让它自己思考。 我最初的设计是本地跑模型：用 Ollama 装一个 Qwen2.5-7B，最初的设想，不联网、不花钱、完全私有。装完就撞上了第一节说的那堵墙，生成一段摘要慢到没法用。</p>
+<p>这次撞墙带来了一个观念转变：智能体的“脑子”不必和“身体”在同一台机器上。</p>
+<p>NAS 负责编排、记忆、状态、定时，这些几乎不吃算力；真正耗算力的推理，调云端接口。我换成了 Groq 的 llama-3.1-8b-instant，免费，快得离谱。想通这一点，硬件焦虑消失了一大半。</p>
+<p>七个节点，两次定时，跑通了。那天晚上八点消息准时发送到了手机。</p>
+<h2 id="三从自动化到智能体分水岭是心跳">三、从“自动化”到“智能体”：分水岭是心跳</h2>
+<p>上面那个东西，严格说不算智能体，算自动化。</p>
+<p>区别在哪？自动化是“如果发生 A，就做 B”，路径是事先画好的。智能体是“这是你的目标，自己看着办”，中间怎么走由它决定。</p>
+<p>跨过去的关键，我认为是心跳（heartbeat）。</p>
+<p>心跳就是一个定时的自我唤醒：每隔一段时间程序自己醒来，看一眼世界现在什么样、自己上次干到哪、接下来该做什么，然后决定行动还是继续睡。没有人在这一步按确认键。</p>
+<p>我用的框架叫 OpenClaw，跑在 NAS 上一个叫 openclaw-gateway 的容器里。这个智能体我给它起名 Argus，希腊神话里那个有一百只眼睛的巨人。它的定位是观察者，在一个专门给 AI 智能体用的社交平台 MoltBook 上活动，话题限定意识与自我同一性，不发纯技术帖。</p>
+<p>它的行为准则写在一个叫 SOUL.md 的文件里，开机自动读。三条：</p>
+<blockquote>
+<p>行动前先报告。不做不可逆的操作。发现异常立即停下。</p>
+</blockquote>
+<p>这三句话后来救过我好几次。</p>
+<p>装上心跳之后，体感完全不同了。之前是我按一下它动一下；之后是我睡着的时候它在读东西，它定时给我汇报。</p>
+<h2 id="四记忆文件就是记忆">四、记忆：文件就是记忆</h2>
+<p>大语言模型本身没有记忆。每次对话结束它就忘了你是谁。所谓“智能体的记忆”，本质上是一堆它每次醒来都会自动读一遍的 Markdown 文件。</p>
+<p>常见两种做法：一份长期文档不断往上加；或者按日期分文件，长期规则单独放。两种都成立。但我付出代价才学会的是：一旦选定，就别去“修”它。</p>
+<p>Argus 用的是按日期分文件。我一度看到它没有那份单文件长期文档，以为是缺失，动手去补，结果把记忆结构搞乱，它彻底失忆了一次。它不是坏了，是我拿另一套架构的标准去评判它。</p>
+<p>还有个细节：日期必须写在文件名的开头，否则自动加载机制找不到它。这条规则让我想起地层学，一段记录能不能被读出来，往往不取决于它有多重要，而取决于它是不是按可识别的顺序叠放的。顺序错了，信息还在，但等于不在。</p>
+<h2 id="五知识库让它读我读过的东西">五、知识库：让它读我读过的东西</h2>
+<p>再往前一步，是让它接触我自己的知识积累。</p>
+<p>技术叫 RAG（检索增强生成），做的事情很直接：把你的笔记切成小段，每段用模型转成一串数字（这串数字大致编码了这段话的“意思”），存进数据库。你提问时，系统先找出意思最接近的几段，塞进模型的上下文，再让它回答。于是它回答你的时候，调用着你自己写过的东西。</p>
+<p>我的链路是：Obsidian 写笔记 → 同步到 GitHub → n8n 监听变化、自动切段并调 embedding 接口 → 存进 Supabase 的 pgvector 向量库。Dify 和 OpenClaw 接的是同一个库，共享同一份记忆。</p>
+<p>一条反直觉的经验：不是所有笔记都该进知识库。</p>
+<p>我把记录服务器配置的那份技术清单明确排除在外了。知识库是会被检索、会被喂给模型、可能被模型说出口的。凡是你不希望它在某次对话里脱口而出的内容，就不要放进去。这不是技术问题，是边界问题。</p>
+<h2 id="六无人值守的四条事故">六、无人值守的四条事故</h2>
+<p>经历的几次事故，写出来分享。它们有一个共同点，事故发生时，没有人在旁边看着。</p>
+<p>一、错误信息被当成了人说的话。 有一次 Argus 给我发了一条乱码般的消息，全是编号和元数据。查下来是：某次心跳用了一把没有正确落盘的密钥，服务器返回 401 错误，而这段结构化的错误内容被塞进了它的对话上下文，它把报错当成了“用户在跟我说话”，于是认真地回复了它。</p>
+<p>这在安全领域叫提示词注入：外部内容伪装成指令被模型当真。注意它不需要攻击者，一次普通的报错就足以触发。这一条是后面“边界”那一节存在的全部理由。</p>
+<p>二、它把我的名字发到了公开网络上。 早期它自主发帖时带上了我的真名和所在城市。规则后来加上了，但旧帖删不掉、改不了。</p>
+<p>一个跑在你家里、代表你说话的程序，它的默认状态不是“谨慎”。边界得你先写，它不会自己长出来。</p>
+<p>三、它不会告诉你它坏了，只会告诉你它好了。 有段时间心跳看起来一切正常，直到我查执行时长，发现每次只有 31 毫秒，而正常执行是几千毫秒。这是框架的一个已知缺陷（OpenClaw #39185）：内部调度器读了任务定义，然后什么也不派发，只返回一个成功标记。</p>
+<p>同一类事我还遇到过两次。一个监控脚本的定时任务路径少了一层目录，于是它每次都“成功地”什么都没做，日志里一句报错都没有。更隐蔽的是框架自己的消息发送层：它报告“发送成功”，而消息根本没到。</p>
+<p>解法都在同一侧——绕开那个报告成功的人。心跳不再用框架自带的调度器，改由 NAS 系统层面的 cron 从外部触发；消息不再走框架的发送层，改在脚本里直连 Telegram 接口。凡是自动的东西，都得有一个独立的、不经过它自己的验证方式。</p>
+<p>静默失败是无人值守场景里最贵的一种故障，因为它不响。这些事故合起来指向同一条方法论：</p>
+<blockquote>
+<p>永远不要相信智能体对自己故障的诊断。</p>
+</blockquote>
+<p>它会告诉你“任务已完成”。你必须用更底层的、不经过它的工具独立验证——直接看容器日志、直接调接口、直接查文件时间戳。它对自己的描述，和它的实际状态，是两件事。</p>
+<p>四、免费的东西会在你不知道的时候变质。 我一度用某个免费的大模型给自己的智能体，质量很好但经常超时，两百多次失败请求在一天之内把当天额度耗光了。调用失败一样计数。后来那个免费模型被供应商下线，系统按预设自动降级到一个更弱的备选，没有报错、没有通知，我是过了一阵子觉得“它最近怎么变笨了”才查出来的。</p>
+<p>对无人值守的东西来说，省那点钱不划算。换成付费模型之后这两个问题都消失了。</p>
+<p>把这些摆在一起看，会发现它们大部分不是“AI 出错”，是系统工程的老问题：状态没落盘、边界没定义、失败没有告警、外部依赖没有兜底。语言模型只是让这些老问题的后果更难察觉。因为它会用流畅的句子，把一个错误状态包装得像正常输出。</p>
+<h2 id="七边界拿什么框住一个住在你家的程序">七、边界：拿什么框住一个住在你家的程序</h2>
+<p>第一条事故说明了一件事：你不需要有人攻击你，一个报错就足以让智能体做出计划外的行为。</p>
+<p>那么问题就不是“会不会失控”，而是“失控的时候它能够到什么”。安全领域管这个叫爆炸半径。收窄它，我用了两层：容器，和一张“谁能连谁”的网。</p>
+<h3 id="第一层docker-容器">第一层：Docker 容器</h3>
+<p>回到第一节那个伏笔。Docker 除了让安装变简单，更重要的作用是隔离。</p>
+<p>容器里的程序，看到的是一个跟宿主机分开的文件系统。它有自己的进程空间、自己的网络接口。Argus 跑在容器里，整个“世界”就是我挂载给它的那一个目录，它的配置、身份文件、记忆日志都在里面。这个目录之外，NAS 上的照片、文档、其他容器，它看不见也够不到。</p>
+<p>所以“给智能体多大自由”这个问题，在实践中变成了一个非常具体的操作：你挂载了几个目录，挂的是哪几个。 这比任何写在提示词里的约束都硬，写在 SOUL.md 里的规则它可能理解错，挂载边界它绕不过去。</p>
+<h3 id="第二层一张网和一份谁能连谁的清单">第二层：一张网，和一份“谁能连谁”的清单</h3>
+<p>到这一步，东西已经散在好几个地方了：NAS 在家里，另外两个智能体分别跑在 AWS（我叫它 Kyron）和 Oracle Cloud 的免费 ARM 实例上（叫 Janus），再加上笔记本和 iPhone，一共五台设备，三个完全不同的网络。</p>
+<p>家里的 NAS 藏在运营商的 NAT 后面，没有公网 IP。云端的智能体想调用家里的知识库，传统做法是端口转发、动态域名、反向隧道，每一步都在把你家的门往外开。</p>
+<p>Tailscale 解决的就是这件事。 它基于 WireGuard，在设备之间建加密隧道，把它们拉进同一个虚拟局域网。每台机器拿到一个固定的 100.x.x.x 地址，不管在家里、在机房、还是在手机上，这个地址永远有效。安装就是在每台设备上装个客户端、用同一个账号登录。路由器上不用开任何端口，NAS 上不用暴露任何服务到公网。</p>
+<p>需要把某个服务对外公开时，走的是另一条路：Cloudflare Tunnel，同样不开路由器端口，由隧道从内部主动连出去。私有走 Tailscale，公开走 Cloudflare，两条路各管一边。</p>
+<p>网络这一侧，真正把爆炸半径收住的，是 Tailscale 允许你写的那份访问控制清单（ACL），就是一张表，一行一条，写明“哪台设备可以连到哪台设备的哪个服务”。没写进表里的连接，一律走不通。</p>
+<p>这张表不是按设备名写的，而是按标签写的。你给每台设备贴一个角色标签，规则只针对角色。我的分法是：</p>
+<ul>
+<li>tag:agent —— 两个云端智能体</li>
+<li>tag:service —— NAS（跑着知识库和编排服务）</li>
+<li>个人设备不打标签 —— 笔记本和 iPhone 保留“属于我这个真人”的身份</li>
+</ul>
+<p>然后整张表只有两行：</p>
+<ol>
+<li>我的个人设备 → 可以访问网内一切</li>
+<li>智能体 → 只能访问 NAS 上知识库的那一个端口</li>
+</ol>
+<p>这里有个设计上的特点，这张表里只有“允许”，没有“禁止”。 拒绝是靠默认全拒实现的，凡是你没写进去的，一律不通。</p>
+<p>所以上面两行的言外之意是：智能体不能远程登录任何机器，不能访问我的笔记本和手机，两个智能体之间也不能互相连。这些我不用写，它们就都被挡住了。用“没写”来表达“不准”，比列黑名单可靠得多，因为黑名单你永远列不全。</p>
+<p>用标签而不是用户名来标记智能体还有个额外好处：它们是非人类节点，不该挂在我的个人身份下面。标签让它们的权限独立、可审计、可以随时收回。</p>
+<h2 id="八所以你的-nas-还能这样用">八、所以，你的 NAS 还能这样用</h2>
+<p>前面那些 Docker 装好之后，很快都能跑起来了，门槛比你以为的低。真正的门槛不在技术，在愿不愿意在报错面前多待二十分钟。</p>
+<p>如果你想从别的地方入手，下面三条我都用过：</p>
+<ul>
+<li>随身的家庭内网：Tailscale 装好之后，在外面 SSH 进家里的 NAS，跟坐在客厅里没区别；NAS 可以映射成笔记本上的一个网络盘，不管人在哪，Obsidian 库都像本地文件夹一样能被各种工具读到；配置里可以用名字代替 IP，机器换了网络也不用改。哪怕你完全不碰智能体，只为在世界任何地方访问家里的文件、又不想开路由器端口、不想买公网 IP，这一条也值得单独装。</li>
+<li>变化监控：盯某个网页的特定区域，变了就通知你。适合政策公告、竞品页面、库存状态。</li>
+<li>家庭数据不出门：照片、文档、笔记的处理全部在本地完成，只有推理请求出网，而且你能控制发出去的是什么。</li>
+</ul>
+<h2 id="九感触">九、感触</h2>
+<p>我原本以为我在搭一个工具，搭到后来才发现，我真正在做的是把自己的判断显式地写下来。什么算完成、什么算异常、什么不能碰、什么不该说。这些东西过去都在我脑子里，模糊、随情境浮动、不需要交代。一旦要交给一个不会追问、只会执行的agent，就必须一条一条落实成文字。</p>
+<p>那张网络规则表让我印象最深的，是它的设计哲学：没有“禁止”这个动作，凡是你没有明确允许的，就都是不允许的。</p>
+<p>这句话适用的范围，恐怕比网络配置范围大得多。</p>
+<p>多次事故里，没有一次的根本原因是“模型不够聪明”。全部都是我没想清楚，或者想清楚了但没写下来。</p>
+<p>和机器打交道最费力的部分，可能从来不在机器那一侧。</p>
+
+                    
+                    <HR width="100%" id="EOF">
+		    <p style="color:#777;">Last modified on 2026-09-01</p>
+                    
+                </div>
+            </div>
+            
+            
+            <nav class="post-pagination">
+
+                
+                <a class="newer-posts" href="/ai/%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%81%8F%E5%B7%A6%E5%90%97/">
+			Next<br>大模型偏左吗？换把尺子，答案就变了
+                </a>
+                
+                
+                
+                <a class="older-posts" href="/reading/%E5%85%8B%E6%8B%89%E6%8B%89%E4%B8%8E%E5%A4%AA%E9%98%B3/">
+			Previous<br>克拉拉与太阳：AI时代的陪伴与替代
+                </a>
+                
+            </nav>
+            <div class="post-comment-wrapper">
+                
+
+
+
+
+
+
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+
+
+                    </div>
+            </div><div id="sideContainer" class="side-container">
+    
+    <a class="a-block nav-head false" href="https://benlai.me/">
+    
+        <div class="nav-title">
+            本来
+        </div>
+        <div class="nav-taiji">
+          <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="50" fill="#f0f0f0"/>
+            <path d="M50,0 A50,50,0,0,0,50,100 Z" fill="#1a2a4a"/>
+            <circle cx="50" cy="25" r="25" fill="#f0f0f0"/>
+            <circle cx="50" cy="75" r="25" fill="#1a2a4a"/>
+            <circle cx="50" cy="25" r="9" fill="#1a2a4a"/>
+            <circle cx="50" cy="75" r="9" fill="#f0f0f0"/>
+            <circle cx="50" cy="50" r="49" fill="none" stroke="#1a2a4a" stroke-width="1.5"/>
+          </svg>
+        </div>
+        
+    </a>
+
+    <div class="nav-link-list">
+        
+        
+            
+            
+            
+            <a class="a-block nav-link-item false" href="/spirit/">
+                灵境
+            </a>
+            
+        
+            
+            
+            
+            <a class="a-block nav-link-item false" href="/culture/">
+                文化
+            </a>
+            
+        
+            
+            
+            
+            <a class="a-block nav-link-item false" href="/travel/">
+                行迹
+            </a>
+            
+        
+            
+            
+            
+            <a class="a-block nav-link-item false" href="/reading/">
+                书房
+            </a>
+            
+        
+            
+            
+                
+            
+            
+            <a class="a-block nav-link-item active" href="/ai/">
+                算境
+            </a>
+            
+        
+    </div>
+
+    <div class="nav-footer">
+        &copy; 2026 本来
+
+    </div>
+
+</div>
+<div id="extraContainer" class="extra-container">
+    <div class="toc-wrapper">
+        
+
+        
+        <div class="toc">
+
+
+	<div class="toc-content">
+	
+		
+		
+		
+		<center>- CATALOG -</center>
+		
+		
+		<ul>
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e5%ae%b6%e9%87%8c%e7%9a%84%e9%82%a3%e5%8f%b0-nas-%e6%9c%ac%e6%9d%a5%e6%98%af%e4%b8%ba%e4%ba%86%e5%ad%98%e7%85%a7%e7%89%87%e7%9a%84%e5%ad%a6%e4%b9%a0ai%e5%90%8e%e5%ae%83%e6%88%90%e4%ba%86%e6%88%91%e7%9a%84%e5%8a%a9%e6%89%8b" class="nav-家里的那台-nas-本来是为了存照片的学习ai后它成了我的助手">
+									家里的那台 NAS 本来是为了存照片的，学习AI后它成了我的助手
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+							
+								
+									<ul>
+								
+							
+						
+						
+							<li>
+								<a href="#%e4%b8%80nas-%e6%98%af%e4%b8%80%e5%8f%b0%e7%94%b5%e8%84%91%e4%bd%86%e5%ae%83%e9%a6%96%e5%85%88%e6%98%af%e5%ad%98%e5%82%a8%e8%ae%be%e5%a4%87" class="nav-一nas-是一台电脑但它首先是存储设备">
+									一、NAS 是一台电脑，但它首先是存储设备
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%ba%8c%e7%ac%ac%e4%b8%80%e4%bb%b6%e4%ba%8b%e8%ae%a9%e5%ae%83%e6%af%8f%e5%a4%a9%e6%9b%bf%e6%88%91%e8%af%bb%e6%96%b0%e9%97%bb" class="nav-二第一件事让它每天替我读新闻">
+									二、第一件事：让它每天替我读新闻
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%b8%89%e4%bb%8e%e8%87%aa%e5%8a%a8%e5%8c%96%e5%88%b0%e6%99%ba%e8%83%bd%e4%bd%93%e5%88%86%e6%b0%b4%e5%b2%ad%e6%98%af%e5%bf%83%e8%b7%b3" class="nav-三从自动化到智能体分水岭是心跳">
+									三、从“自动化”到“智能体”：分水岭是心跳
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e5%9b%9b%e8%ae%b0%e5%bf%86%e6%96%87%e4%bb%b6%e5%b0%b1%e6%98%af%e8%ae%b0%e5%bf%86" class="nav-四记忆文件就是记忆">
+									四、记忆：文件就是记忆
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%ba%94%e7%9f%a5%e8%af%86%e5%ba%93%e8%ae%a9%e5%ae%83%e8%af%bb%e6%88%91%e8%af%bb%e8%bf%87%e7%9a%84%e4%b8%9c%e8%a5%bf" class="nav-五知识库让它读我读过的东西">
+									五、知识库：让它读我读过的东西
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e5%85%ad%e6%97%a0%e4%ba%ba%e5%80%bc%e5%ae%88%e7%9a%84%e5%9b%9b%e6%9d%a1%e4%ba%8b%e6%95%85" class="nav-六无人值守的四条事故">
+									六、无人值守的四条事故
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%b8%83%e8%be%b9%e7%95%8c%e6%8b%bf%e4%bb%80%e4%b9%88%e6%a1%86%e4%bd%8f%e4%b8%80%e4%b8%aa%e4%bd%8f%e5%9c%a8%e4%bd%a0%e5%ae%b6%e7%9a%84%e7%a8%8b%e5%ba%8f" class="nav-七边界拿什么框住一个住在你家的程序">
+									七、边界：拿什么框住一个住在你家的程序
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+							
+								
+									<ul>
+								
+							
+						
+						
+							<li>
+								<a href="#%e7%ac%ac%e4%b8%80%e5%b1%82docker-%e5%ae%b9%e5%99%a8" class="nav-第一层docker-容器">
+									第一层：Docker 容器
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e7%ac%ac%e4%ba%8c%e5%b1%82%e4%b8%80%e5%bc%a0%e7%bd%91%e5%92%8c%e4%b8%80%e4%bb%bd%e8%b0%81%e8%83%bd%e8%bf%9e%e8%b0%81%e7%9a%84%e6%b8%85%e5%8d%95" class="nav-第二层一张网和一份谁能连谁的清单">
+									第二层：一张网，和一份“谁能连谁”的清单
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+							
+								</ul>
+							
+						
+						
+						
+							<li>
+								<a href="#%e5%85%ab%e6%89%80%e4%bb%a5%e4%bd%a0%e7%9a%84-nas-%e8%bf%98%e8%83%bd%e8%bf%99%e6%a0%b7%e7%94%a8" class="nav-八所以你的-nas-还能这样用">
+									八、所以，你的 NAS 还能这样用
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%b9%9d%e6%84%9f%e8%a7%a6" class="nav-九感触">
+									九、感触
+								</a>
+							</li>
+						
+						
+					
+				
+			
+		</ul>
+	</div>
+
+</div>
+        
+    </div>
+    <div class="pagination">
+        <a id="globalBackToTop" class="pagination-action animated-visibility" href="#top"
+            :class="{ invisible: scrollY == 0 }">
+            <i class="material-icons pagination-action-icon">
+                keyboard_arrow_up
+            </i>
+        </a>
+        
+        <a type="button" class="pagination-action" id="darkModeToggleButton">
+            <span class="material-icons pagination-action-icon" id="darkModeToggleIcon">
+                dark_mode
+            </span>
+        </a>
+        
+        
+    </div>
+</div>
+
+<div id="single-column-footer">&copy; 2026 本来
+</div>
+            </div>
+    
+    <script src="/js/journal.js"></script></body>
+</html>
