@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en"><head><title>封闭温度 | 本来</title>
+
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="封闭温度 当AI开始给自己的文字盖章(Watermark)，它测量的其实是原创性
+引子：Claude Water Marks Content 前两天看到一个视频，演讲者站在投影前，其中一个幻灯片的标题是“我的 Gumbel Softmax 方案”，下方列出两行公式。转发的人附的一句评论：有意思，Claude 的全部输出 …">
+<meta name="author" content="Allen">
+<meta name="renderer" content="webkit">
+<meta name="theme-color" content="#ffffff">
+<meta name="keywords" content="个人博客,灵性成长,荣格心理学,中华传统文化,易经,人工智能,AI观察,读书笔记">
+<meta name="google-site-verification" content="dz28UlbBYSHTV5OMc03lLCIK6rlsVWACzvwYIWaG3h4">
+
+
+<link rel="canonical" href="https://benlai.me/culture/%E5%B0%81%E9%97%AD%E6%B8%A9%E5%BA%A6/">
+
+
+<meta property="og:url" content="https://benlai.me/culture/%E5%B0%81%E9%97%AD%E6%B8%A9%E5%BA%A6/">
+  <meta property="og:site_name" content="本来">
+  <meta property="og:title" content="封闭温度">
+  <meta property="og:description" content="封闭温度 当AI开始给自己的文字盖章(Watermark)，它测量的其实是原创性
+引子：Claude Water Marks Content 前两天看到一个视频，演讲者站在投影前，其中一个幻灯片的标题是“我的 Gumbel Softmax 方案”，下方列出两行公式。转发的人附的一句评论：有意思，Claude 的全部输出都要加水印了。
+Anthropic 宣布，自 2026 年 8 月 2 日起发布的新模型，会在生成文本内部嵌入一层不可见的水印。它属于文本本身，而非文件元数据，因此复制粘贴可以带走，经过一定程度的修改后仍可能残留。适用范围覆盖全球，并不限于欧盟——尽管推动这项措施的正是欧盟《AI 法案》第 50 条关于透明度的规定。
+幻灯片的内容并非 Anthropic 的技术方案。演讲者是 Scott Aaronson，那位研究量子计算理论的 Aaronson，他在介绍自己四年前设计的一套机制。到我写这篇文章时，Anthropic 尚未发布它的实现细节。
+那套机制却是理解此类水印的典型范本。它有一个特性让我反复琢磨了很久：
+“水印只能加在模型真正做出选择的位置。”
+起初我以为这只是工程上的暂时限制，意思是“现在还做不到”。深究一番后，我改变了看法。这其实是这类技术的固有边界，而且这边界在两个完全无关的领域都碰到过。
+一个领域是变质岩石学，另一个是著作权法。
+在展开那两句话之前，先说说 Aaronson 本人的经历。因为整件事最荒诞的部分并不在技术本身。
+一、一个没人敢按的按钮 2022 年，Aaronson 从得克萨斯大学奥斯汀分校请假，加入 OpenAI 从事 AI 安全工作。他是纯粹的理论计算机科学家，长期专注量子复杂性，写了二十年博客。进入工业界后，他给自己定的第一个课题是：如何判断一段文字是否由 GPT 生成。
+那年秋天他设计出这套统计水印方案——后来被称为 Gumbel Softmax 方案或 Gumbel-max 水印。同年OpenAI 工程师 Hendrik Kirchner 完成了可用的原型。十二月 ChatGPT 上线，全球突然开始热议学生用 AI 完成作业的问题——而这正是他已经处理过的那个问题。
+随后这套方案被锁进了抽屉。
+2024 年 8 月《华尔街日报》的报道揭示了后续发展：内部文件显示，当文本足够长时，该工具的准确率可达99.9%，它已经准备就绪大约一年，而关于是否发布的内部讨论持续了大约两年。报道引用知情人士的话说，到了那个阶段，剩下的只是按下按钮而已。
+但按钮始终没有被按下。
+据说阻力来自两个方面，一个表面堂皇，一个直白赤裸。
+表面堂皇的理由是：该工具可能对某些群体不公平，例如依赖 AI 辅助写作的非母语使用者，可能因此被污名化。这个顾虑本身是真诚的，第五节我们还会回来论述——结果会相当有意思，因为这个顾虑放到水印身上其实并不成立。">
+  <meta property="og:locale" content="zh_cn">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="culture">
+    <meta property="article:published_time" content="2026-08-12T19:36:59-04:00">
+    <meta property="article:modified_time" content="2026-08-12T19:36:59-04:00">
+    <meta property="og:image" content="https://benlai.me/images/closure-temperature-cover.jpg">
+
+
+
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://benlai.me/images/closure-temperature-cover.jpg">
+  <meta name="twitter:title" content="封闭温度">
+  <meta name="twitter:description" content="封闭温度 当AI开始给自己的文字盖章(Watermark)，它测量的其实是原创性
+引子：Claude Water Marks Content 前两天看到一个视频，演讲者站在投影前，其中一个幻灯片的标题是“我的 Gumbel Softmax 方案”，下方列出两行公式。转发的人附的一句评论：有意思，Claude 的全部输出都要加水印了。
+Anthropic 宣布，自 2026 年 8 月 2 日起发布的新模型，会在生成文本内部嵌入一层不可见的水印。它属于文本本身，而非文件元数据，因此复制粘贴可以带走，经过一定程度的修改后仍可能残留。适用范围覆盖全球，并不限于欧盟——尽管推动这项措施的正是欧盟《AI 法案》第 50 条关于透明度的规定。
+幻灯片的内容并非 Anthropic 的技术方案。演讲者是 Scott Aaronson，那位研究量子计算理论的 Aaronson，他在介绍自己四年前设计的一套机制。到我写这篇文章时，Anthropic 尚未发布它的实现细节。
+那套机制却是理解此类水印的典型范本。它有一个特性让我反复琢磨了很久：
+“水印只能加在模型真正做出选择的位置。”
+起初我以为这只是工程上的暂时限制，意思是“现在还做不到”。深究一番后，我改变了看法。这其实是这类技术的固有边界，而且这边界在两个完全无关的领域都碰到过。
+一个领域是变质岩石学，另一个是著作权法。
+在展开那两句话之前，先说说 Aaronson 本人的经历。因为整件事最荒诞的部分并不在技术本身。
+一、一个没人敢按的按钮 2022 年，Aaronson 从得克萨斯大学奥斯汀分校请假，加入 OpenAI 从事 AI 安全工作。他是纯粹的理论计算机科学家，长期专注量子复杂性，写了二十年博客。进入工业界后，他给自己定的第一个课题是：如何判断一段文字是否由 GPT 生成。
+那年秋天他设计出这套统计水印方案——后来被称为 Gumbel Softmax 方案或 Gumbel-max 水印。同年OpenAI 工程师 Hendrik Kirchner 完成了可用的原型。十二月 ChatGPT 上线，全球突然开始热议学生用 AI 完成作业的问题——而这正是他已经处理过的那个问题。
+随后这套方案被锁进了抽屉。
+2024 年 8 月《华尔街日报》的报道揭示了后续发展：内部文件显示，当文本足够长时，该工具的准确率可达99.9%，它已经准备就绪大约一年，而关于是否发布的内部讨论持续了大约两年。报道引用知情人士的话说，到了那个阶段，剩下的只是按下按钮而已。
+但按钮始终没有被按下。
+据说阻力来自两个方面，一个表面堂皇，一个直白赤裸。
+表面堂皇的理由是：该工具可能对某些群体不公平，例如依赖 AI 辅助写作的非母语使用者，可能因此被污名化。这个顾虑本身是真诚的，第五节我们还会回来论述——结果会相当有意思，因为这个顾虑放到水印身上其实并不成立。">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <script src="/js/toc.js"></script>
+    
+    <link type="text/css" rel="stylesheet" href="/vendor/css/bootstrap.min.css">
+
+<link rel="stylesheet" href="/scss/dark-mode.min.6c9b4c2290542df75010d1640eac4339c754ccff3c9b43fc81a23c94e7e12eaf.css" integrity="sha256-bJtMIpBULfdQENFkDqxDOcdUzP88m0P8gaI8lOfhLq8=" media="screen">
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Material+Icons">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+  .post-body img {
+    width: 100%;
+    border-radius: 5px;
+  }
+  .nav-taiji {
+    margin: 0.4rem 0 0.6rem;
+    display: block;
+    opacity: 0.85;
+  }
+  .home-social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .home-social-link {
+    display: flex;
+    align-items: center;
+    color: inherit;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .home-social-link:hover {
+    opacity: 1;
+  }
+  .wechat-qr-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .wechat-icon {
+    display: flex;
+    align-items: center;
+    opacity: 0.6;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .wechat-icon:hover {
+    opacity: 1;
+  }
+  .wechat-qr-popup {
+    display: none;
+    position: absolute;
+    top: 34px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    text-align: center;
+    z-index: 100;
+    white-space: nowrap;
+  }
+  .wechat-qr-wrap:hover .wechat-qr-popup,
+  .wechat-qr-wrap.active .wechat-qr-popup {
+    display: block;
+  }
+</style>
+
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "author": {
+    "@type": "Person",
+    "name": "Allen"
+  },
+  "dateModified": "2026-08-12T19:36:59-04:00",
+  "datePublished": "2026-08-12T19:36:59-04:00",
+  "description": "封闭温度 当AI开始给自己的文字盖章(Watermark)，它测量的其实是原创性\n引子：Claude Water Marks Content 前两天看到一个视频，演讲者站在投影前，其中一个幻灯片的标题是“我的 Gumbel Softmax 方案”，下方列出两行公式。转发的人附的一句评论：有意思，Claude 的全部输出 …",
+  "headline": "封闭温度",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": {
+    "@id": "https://benlai.me/culture/%E5%B0%81%E9%97%AD%E6%B8%A9%E5%BA%A6/",
+    "@type": "WebPage"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Allen"
+  },
+  "url": "https://benlai.me/culture/%E5%B0%81%E9%97%AD%E6%B8%A9%E5%BA%A6/"
+}</script>
+
+</head>
+<body>
+    	<div id="app"><div class="single-column-drawer-container" id="drawer"
+     v-bind:class="{ 'single-column-drawer-container-active': isDrawerOpen }">
+    <div class="drawer-content">
+        <div class="drawer-menu">
+            
+            
+            
+                
+                
+                
+                <a class="a-block drawer-menu-item false" href="/spirit/">
+                    灵境
+                </a>
+                
+            
+                
+                
+                    
+                
+                
+                <a class="a-block drawer-menu-item active" href="/culture/">
+                    文化
+                </a>
+                
+            
+                
+                
+                
+                <a class="a-block drawer-menu-item false" href="/travel/">
+                    行迹
+                </a>
+                
+            
+                
+                
+                
+                <a class="a-block drawer-menu-item false" href="/reading/">
+                    书房
+                </a>
+                
+            
+                
+                
+                
+                <a class="a-block drawer-menu-item false" href="/ai/">
+                    算境
+                </a>
+                
+            
+            
+            <div class="toc">
+
+
+	<div class="toc-content">
+	
+		
+		
+		
+		<center>- CATALOG -</center>
+		
+		
+		<ul>
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e5%b0%81%e9%97%ad%e6%b8%a9%e5%ba%a6" class="nav-封闭温度">
+									封闭温度
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+							
+								
+									<ul>
+								
+							
+						
+						
+							<li>
+								<a href="#%e5%bc%95%e5%ad%90claude-water-marks-content" class="nav-引子claude-water-marks-content">
+									引子：Claude Water Marks Content
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%b8%80%e4%b8%80%e4%b8%aa%e6%b2%a1%e4%ba%ba%e6%95%a2%e6%8c%89%e7%9a%84%e6%8c%89%e9%92%ae" class="nav-一一个没人敢按的按钮">
+									一、一个没人敢按的按钮
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%ba%8c%e9%82%a3%e6%ac%a1%e6%8e%b7%e9%aa%b0%e8%a2%ab%e5%8a%ab%e6%8c%81%e4%ba%86" class="nav-二那次掷骰被劫持了">
+									二、那次掷骰被劫持了
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%b8%89%e7%86%b5%e6%98%af%e8%b0%81%e7%9a%84%e5%b1%9e%e6%80%a7" class="nav-三熵是谁的属性">
+									三、熵是谁的属性
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e5%9b%9b%e4%b8%a4%e7%99%be%e5%b9%b4%e5%89%8d%e5%b0%b1%e6%9c%89%e4%ba%ba%e7%ae%97%e8%bf%87%e5%90%8c%e4%b8%80%e4%b8%aa%e9%87%8f" class="nav-四两百年前就有人算过同一个量">
+									四、两百年前就有人算过同一个量
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%ba%94%e4%ba%8e%e6%98%af%e6%89%a7%e6%b3%95%e6%a2%af%e5%ba%a6%e5%80%92%e4%ba%86%e8%bf%87%e6%9d%a5" class="nav-五于是执法梯度倒了过来">
+									五、于是执法梯度倒了过来
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e5%85%ad%e8%bf%99%e4%b8%aa%e6%af%94%e5%96%bb%e5%9c%a8%e5%93%aa%e9%87%8c%e5%a4%b1%e6%95%88" class="nav-六这个比喻在哪里失效">
+									六、这个比喻在哪里失效
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%b8%83%e7%a4%ba%e8%b8%aa%e5%89%82%e9%9a%8f%e8%a2%ab%e7%a4%ba%e8%b8%aa%e7%89%a9%e7%9a%84%e7%b4%af%e7%a7%af%e8%80%8c%e5%a4%b1%e6%95%88" class="nav-七示踪剂随被示踪物的累积而失效">
+									七、示踪剂随被示踪物的累积而失效
+								</a>
+							</li>
+						
+						
+					
+				
+			
+		</ul>
+	</div>
+
+</div>
+            
+        </div>
+    </div>
+</div>
+<transition name="fade">
+    <div id="drawer-mask" v-bind:class="{ 'single-column-drawer-mask': mounted }" v-if="isDrawerOpen" v-on:click="toggleDrawer"></div>
+</transition>
+<nav id="navBar" class="navbar sticky-top navbar-light single-column-nav-container">
+    <div id="navBackground" class="nav-background"></div>
+    <div class="container container-narrow nav-content">
+        <button id="nav_dropdown_btn" class="nav-dropdown-toggle" type="button" v-on:click="toggleDrawer">
+            <i class="material-icons">
+                menu
+            </i>
+        </button>
+        <a id="navTitle" class="navbar-brand" href="https://benlai.me/">
+            本来
+        </a>
+        
+        <button type="button" class="nav-darkmode-toggle" id="darkModeToggleButton2">
+            <i class="material-icons" id="darkModeToggleIcon2">
+                dark_mode
+            </i>
+        </button>
+        
+    </div>
+</nav>
+<div class="single-column-header-container" id="pageHead"
+     v-bind:style="{ transform: 'translateZ(0px) translateY('+.3*scrollY+'px)', opacity: 1-navOpacity }">
+    <a href="https://benlai.me/">
+        <div class="single-column-header-title">本来</div>
+        
+        <div class="nav-taiji" style="margin-top:0.6rem;">
+          <svg width="44" height="44" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="50" fill="#f0f0f0"/>
+            <path d="M50,0 A50,50,0,0,0,50,100 Z" fill="#1a2a4a"/>
+            <circle cx="50" cy="25" r="25" fill="#f0f0f0"/>
+            <circle cx="50" cy="75" r="25" fill="#1a2a4a"/>
+            <circle cx="50" cy="25" r="9" fill="#1a2a4a"/>
+            <circle cx="50" cy="75" r="9" fill="#f0f0f0"/>
+            <circle cx="50" cy="50" r="49" fill="none" stroke="#1a2a4a" stroke-width="1.5"/>
+          </svg>
+        </div>
+    </a>
+</div>
+
+            <div id="content">
+                <div id="streamContainer" class="stream-container">
+
+    <div class="post-list-container post-list-container-shadow">
+        <div class="post">
+            
+            
+            
+
+            <div class="post-head-wrapper-text-only"
+                
+            >
+                <div class="post-title">
+                    封闭温度
+                    
+                    <div class="post-meta">
+                        
+                        <time itemprop="datePublished">
+                            2026-08-12 19:36
+                        </time>
+                        
+
+                        
+
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="post-body-wrapper">
+                
+                <div class="post-body" v-pre>
+                
+                    <h1 id="封闭温度">封闭温度</h1>
+<p><img src="/images/closure-temperature-cover.jpg" alt=""></p>
+<p><strong>当AI开始给自己的文字盖章(Watermark)，它测量的其实是原创性</strong></p>
+<h2 id="引子claude-water-marks-content">引子：Claude Water Marks Content</h2>
+<p>前两天看到一个视频，演讲者站在投影前，其中一个幻灯片的标题是“我的 Gumbel Softmax 方案”，下方列出两行公式。转发的人附的一句评论：有意思，Claude 的全部输出都要加水印了。</p>
+<p>Anthropic 宣布，自 2026 年 8 月 2 日起发布的新模型，会在生成文本内部嵌入一层不可见的水印。它属于文本本身，而非文件元数据，因此复制粘贴可以带走，经过一定程度的修改后仍可能残留。适用范围覆盖全球，并不限于欧盟——尽管推动这项措施的正是欧盟《AI 法案》第 50 条关于透明度的规定。</p>
+<p>幻灯片的内容并非 Anthropic 的技术方案。演讲者是 Scott Aaronson，那位研究量子计算理论的 Aaronson，他在介绍自己四年前设计的一套机制。到我写这篇文章时，Anthropic 尚未发布它的实现细节。</p>
+<p>那套机制却是理解此类水印的典型范本。它有一个特性让我反复琢磨了很久：</p>
+<blockquote>
+<p>“水印只能加在模型真正做出选择的位置。”</p>
+</blockquote>
+<p>起初我以为这只是工程上的暂时限制，意思是“现在还做不到”。深究一番后，我改变了看法。这其实是这类技术的固有边界，而且这边界在两个完全无关的领域都碰到过。</p>
+<p>一个领域是变质岩石学，另一个是著作权法。</p>
+<p>在展开那两句话之前，先说说 Aaronson 本人的经历。因为整件事最荒诞的部分并不在技术本身。</p>
+<h2 id="一一个没人敢按的按钮">一、一个没人敢按的按钮</h2>
+<p>2022 年，Aaronson 从得克萨斯大学奥斯汀分校请假，加入 OpenAI 从事 AI 安全工作。他是纯粹的理论计算机科学家，长期专注量子复杂性，写了二十年博客。进入工业界后，他给自己定的第一个课题是：如何判断一段文字是否由 GPT 生成。</p>
+<p>那年秋天他设计出这套统计水印方案——后来被称为 Gumbel Softmax 方案或 Gumbel-max 水印。同年OpenAI 工程师 Hendrik Kirchner 完成了可用的原型。十二月 ChatGPT 上线，全球突然开始热议学生用 AI 完成作业的问题——而这正是他已经处理过的那个问题。</p>
+<p>随后这套方案被锁进了抽屉。</p>
+<p>2024 年 8 月《华尔街日报》的报道揭示了后续发展：内部文件显示，当文本足够长时，该工具的准确率可达99.9%，它已经准备就绪大约一年，而关于是否发布的内部讨论持续了大约两年。报道引用知情人士的话说，到了那个阶段，剩下的只是按下按钮而已。</p>
+<p>但按钮始终没有被按下。</p>
+<p>据说阻力来自两个方面，一个表面堂皇，一个直白赤裸。</p>
+<p>表面堂皇的理由是：该工具可能对某些群体不公平，例如依赖 AI 辅助写作的非母语使用者，可能因此被污名化。这个顾虑本身是真诚的，第五节我们还会回来论述——结果会相当有意思，因为这个顾虑放到水印身上其实并不成立。</p>
+<p>直白赤裸的理由来自一份 2023 年的用户调查：如果 OpenAI 部署水印而竞争对手不部署，接近三成用户表示会减少使用 ChatGPT。</p>
+<p>同一份调查中，用户以四比一的比例支持发布这项技术。换句话说，绝大多数人希望这个东西存在——前提是它不要出现在自己正在使用的产品上。</p>
+<p>典型的集体行动困境： 谁先行动谁吃亏，所有人都不行动则所有人一起受损。它无法依靠任何单一公司的道德自觉来解决，因为解决它所需的恰恰是放弃单方面的克制。</p>
+<p>Aaronson 在 OpenAI 工作了两年后回到奥斯汀。那套方案至今还没有出现在任何 OpenAI 产品中。</p>
+<p>而今天，2026 年 8 月，它——或者它的某个近亲——出现在了 Claude 的输出里。</p>
+<p>不是因为有人被说服了，而是因为欧盟立法了。那个按钮不是被按下的，而是被强制拆掉了外壳。四年僵局最终由一部与技术无关的法律打破。</p>
+<p>这件事值得先记下来，因为它提前预示了本文后半部分的所有结论：关于溯源的问题，从来都不主要是技术问题。</p>
+<h2 id="二那次掷骰被劫持了">二、那次掷骰被劫持了</h2>
+<p>先用最少的技术语言说明水印实际在做什么。</p>
+<p>模型每生成一个词，内部都有一份候选列表以及各自对应的概率。“今天天气很___ ”，“好”占四成，“热”占两成半，“糟”占半成，诸如此类。然后它按照这个比例进行一次抽样，抽中谁就写谁。这一步是真正随机的——同一问题问两次可能得到不同答案，原因就在于这次抽样。</p>
+<p>可以把它想象成一场赛跑。每个候选词先随机获得一个“起跑运气值”，再根据自身概率获得加速，概率越高跑得越快。最先冲过终点的词被选中写下。高概率词通常获胜，但运气极好的低概率词偶尔也能爆冷。数学上可以证明，这场赛跑的胜出频率恰好等于原始概率分布。不是近似相等，而是精确相等。</p>
+<p>水印所做的唯一改动，是把“起跑运气值”从真随机替换为用一把密钥加上前文几个词计算出来的伪随机数。</p>
+<p>仅仅这一处改动，赛跑规则不变，胜出分布不变，文本的质量、语气和正确性全部保持原样。区别仅在于：这些运气值不再凭空产生，而是可以被持有密钥的人完整重新计算一遍。</p>
+<p>检测过程就是这样。持有密钥的人把文本从头再跑一遍，对每个词提问：当初你胜出时，抽到的运气值是多少？</p>
+<p>如果是人写的，词的选择与这些数字毫无关联，它们就是一堆均匀分布的随机数，平均值接近 0.5。如果是模型写的，词的胜出多少沾了高运气值的光，这些数字会系统性地偏高。单个词看不出什么，就像抛十次硬币出现六次正面。但观察几百个词，平均值持续偏高到一定程度，就像抛一千次出现六百次正面——几乎不可能是巧合。</p>
+<p>这里有一个我觉得相当漂亮的性质：水印既不存在于文本中，也不存在于密钥中，只存在于两者之间的相关性里。</p>
+<p>单独看文本，它与未加水印的输出在逐字节层面同分布，任何统计检验都查不出异常。单独看密钥，那只是一串与内容无关的随机数。只有把两者放在一起，信号才会显现。因此对没有密钥的人而言，水印不是“很难发现”，而是在信息论意义上不存在。</p>
+<p>也正因为如此，它面临一个无法绕过的限制。</p>
+<p>如果“中华人民”后面只能接“共和国”，概率接近百分之百，那么这场赛跑毫无悬念。运气值再高也无法翻盘，因为根本不存在第二个候选者。没有选择余地的地方，就没有地方可以隐藏信息。</p>
+<p>代码、公式、固定搭配、专业术语、事实清单——这些位置的每一个词都被前文完全锁定。它们天生无法承载水印。</p>
+<p>用更严格的表述来说：水印能够携带的信息量，其上界是模型在采样时实际使用过的熵。</p>
+<h2 id="三熵是谁的属性">三、熵是谁的属性</h2>
+<p>上面这句话听起来像一个技术参数。但如果你继续追问“某个位置的熵为什么低”，它就不再仅仅是技术问题了。</p>
+<p>熵低并非因为模型能力不足，而是因为该位置被外部约束完全决定。被语法决定，被事实决定，被行业惯例决定，被前文的逻辑决定。模型在那里没有做出任何选择，因为根本不存在可做的选择。</p>
+<p>由此可以得到一个近乎形而上学的推论：</p>
+<p>文本越是由世界决定的，越无法归属于写它的人。</p>
+<p>比如“水的沸点是一百摄氏度”这句话没有作者。写下它的人没有做出任何选择。再比如，写出100以内的素数，AI写和人写没有任何区别。这就是低熵情形。</p>
+<p>我本行地质学，在变质岩石学中，这套逻辑在我脑海中有现成的对应形状，而且严丝合缝。</p>
+<p>相律：F = C - P + 2。其中 F 就是自由度。</p>
+<p>一块岩石的矿物组合如果落在不变点上，F = 0，所有相的成分被完全锁定。此时它的成分信息量极大——它能精确地告诉你压力和温度所在位置，误差极小。但它对这块岩石的个体历史一无所知，因为任何到达该点的岩石都会变得一模一样。</p>
+<p>氧逸度缓冲对组合遵循同样的道理。石英-铁橄榄石-磁铁矿把氧逸度固定在一条曲线上，你测得的 fO2是缓冲组合的性质，而非样品的性质。它告诉你缓冲组合是什么，却不告诉你样品经历过什么过程。</p>
+<p>再深入一层，温压计的误差传播公式把这件事显示得更加直接：</p>
+<p>σT ≈ σln Kd· (RT2 / ΔH)</p>
+<p>分母是反应焓。石榴石-黑云母的铁镁交换温度计之所以有效，是因为它的 ΔH 足够大，交换系数随温度发生显著变化。如果 ΔH → 0，这对矿物在数学上仍然满足平衡方程，但误差会发散到无穷大——它不是测不准，而是那里根本不存在可读的信息。</p>
+<p>这与“p → 1 的位置无法嵌入水印”是一个意思。</p>
+<p>因此我想把第一节的结论表述得更完整一些。低熵段落并非不含信息，它含有的是关于约束的信息，而不是关于选择者的信息。</p>
+<p>低熵位置告诉你世界是什么样的，高熵位置告诉你写的人是谁。水印只能读取后者。</p>
+<p>（顺便提一下文章标题。在地质学中，“封闭温度”指的是同位素体系停止扩散、记录被永久锁定的温度。低于这个温度，信息不再流动，历史被封存。水印能够发挥作用的地方，恰好也是“选择曾经发生过”的那些位置——系统曾经开放、做过决定的地方。从未开放过的位置，什么也锁不住。）</p>
+<h2 id="四两百年前就有人算过同一个量">四、两百年前就有人算过同一个量</h2>
+<p>到目前为止，我以为自己只是在用地质学为一个技术限制做解读。真正让我停下来的是第三个领域。</p>
+<p>著作权法中有一条称为合并原则（merger doctrine）的规则：当某个思想只有一种或极少数几种表达方式时，表达与思想发生“合并”，因而不受著作权保护。</p>
+<p>请再读一遍这句话。它就是零熵条件的法律表述。</p>
+<p>同一家族的原则还有若干条。思想/表达二分法：思想不受保护，只有表达才受保护。通用场景原则（scènes à faire）：某一类型必然带来的套路化情节不受保护，侦探小说中那个必有的雨夜不属于任何人。还有 Feist 案——美国最高法院判决电话簿中的姓名和号码不受保护，因为事实的汇编缺乏“最低限度的创造性”，即使编纂过程耗费了巨大劳动。</p>
+<p>法律说：没有选择的地方，就没有作者。密码学说：没有选择的地方，就没有信号。两者度量的是同一个量。</p>
+<p>这不是类比。这是两条完全独立的思想线索——一条是英美法院在两百年间无数具体纠纷中打磨出来的判例，另一条是近二十年从信息论和采样算法中生长出来的工程约束——最终落在了同一个判据上。</p>
+<p>它们之所以会汇合，我认为是因为“归属”这个概念本身就要求自由。你只能把一件事归属于做出选择的人。没有选择的地方不存在归属问题，不是因为我们查不出来，而是因为那里本来就没有可查的东西。水印在低熵处失效，与电话簿不受保护，其实是同一件事的两种说法。</p>
+<h2 id="五于是执法梯度倒了过来">五、于是执法梯度倒了过来</h2>
+<p>现在把这条原理放回现实世界，我们会看到这样一个情形。</p>
+<p>按熵对文本进行排序：</p>
+<p>高熵一端：议论文、个人陈述、小说、评论、申请材料、私人信件。低熵一端：代码、合同模板、病历摘要、监管申报文件、财务披露、术语固定的翻译、要点清单。</p>
+<p>AI 参与后后果最严重的领域，恰好落在检测能力最弱的那一端。</p>
+<p>一份由 AI 起草的招股说明书、一份 AI 生成的用药建议、一份 AI 撰写的合规意见书——这些文本高度模板化，句式被行业惯例锁定，几乎检测不出水印。而一个大一新生的作文，高熵，完全暴露。</p>
+<p>单次后果最轻的场景承受了最强的监控，单次后果最重的场景几乎获得豁免。</p>
+<p>现在回到第一节留下的伏笔——OpenAI 当年用来解释不发布的理由：担心污名化非母语使用者。</p>
+<p>这个顾虑在困惑度检测器上完全成立。那些声称能“识别 AI 文风”的工具（GPTZero 一类）有一个臭名昭著的缺陷：它判断的是文风，因此系统性地误判非母语者、误判写作风格平实的人。它把“读起来不像典型母语者”当作AI 的证据。那是真正带有歧视性的技术。</p>
+<p>但水印不是。它的误报率是纯粹的密码学量，与文风、母语、教育背景完全无关。人写的文本无论多么平实、多么模板化，都不会带上与密钥的相关性——因为写的人根本不知道那把密钥的存在。</p>
+<p>这两类技术在公众讨论中几乎总是被混为一谈，包括在那次内部争论中。而它们的偏差方向恰好相反。水印的偏差不在误报，而在漏报。而漏报是行为可以选择的。</p>
+<p>不过在讲漏报之前，有一件事必须先讲，因为它让那个&quot;污名化非母语者&quot;的顾虑以一种谁都没料到的方式回来了。它标记的是&quot;处理过&quot;，不是&quot;写的&quot;。</p>
+<p>Anthropic 的说明文件里有一句话：检出标记只说明内容&quot;可能被 Claude 处理过&quot;，不说明 Claude 是作者。</p>
+<p>文件里给的例子很清楚：人们常用 Claude 校对、翻译、摘要、转换格式——输出会带上标记，即使底层的想法、文字和数据来自别处。另还有报道提到，回答里直接引用的他人原文也可能被一起打上标记。</p>
+<p>把这一条和前面的熵理论放在一块儿，那条激励梯度就不只是&quot;倒过来&quot;，而是彻底扭曲了：被标记得最重的，是一个人自己写的、有个性的、高熵的文字，只不过是了一道机器润色。高熵意味着容量大，而润色又保留了大部分原始表达的自由度。这类文本的水印信号会很强。</p>
+<p>那么谁最可能这样用 AI？恰恰是当年那个理由里要保护的人。非母语的研究者写完论文让 AI 理顺语法，移民写完个人陈述让 AI 改措辞，二十年没写过英文邮件的人让 AI 润色求职信。</p>
+<p>四年前那个顾虑被否定，是因为它针对的是困惑度检测器——那种技术判断文风，它的歧视性是真实的但也是可以被否证的（水印的误报率与母语无关，这一点我上面写了）。现在这个问题不在误报里。这些文本确实被 Claude 处理过，检出是准确的。技术没有犯错。犯错的是所有把&quot;检出&quot;读成&quot;AI 写的&quot;人。而这几乎注定会发生。一个机构收到&quot;检出 Claude 标记&quot;的报告，它会怎么读？</p>
+<p>于是最终的格局是：</p>
+<ul>
+<li>请人类朋友帮你改英文 → 无痕</li>
+<li>请AI帮你改英文 → 留下强信号</li>
+<li>用AI批量生产模板化文本 → 几乎无痕</li>
+</ul>
+<p>它惩罚的不是&quot;用了 AI&quot;，是&quot;在自己的原创表达上用了 AI&quot;。</p>
+<p>然后才是漏报。</p>
+<p>于是产生了一条反常的激励梯度：</p>
+<ul>
+<li>用 AI 写有个性的东西 → 被抓住</li>
+<li>用 AI 批量生产标准化文本 → 隐形</li>
+</ul>
+<p>而“降熵”是任何人都能执行的操作。让模型输出，再让它压缩成要点、套进模板、转成表格、翻译成另一种语言。每一步既更换了词语（破坏了相关性），又降低了熵（削减了容量）。双重清洗，成本几乎为零。</p>
+<p>更麻烦的是阴性结论会被当作无罪证明。阳性检出是强证据；但阴性在低熵文本上几乎不包含信息。机构通常不会这样解读。一份“未检出”的报告在实践中会起到免责作用，于是这条通道不仅让人逃过检测，还让人获得清白认证。单纯逃避只是让工具失效，误导性的清白证明则让工具变成武器。</p>
+<p>还有一条最反直觉的，我们单独提出来：</p>
+<p>提高水印覆盖率的唯一杠杆是提高采样熵：调高温度、放松截断、减少偏好收缩。而这些操作恰好都会降低可靠性、增加幻觉、削弱一致性。</p>
+<p>模型越可控、越对齐、越可靠，它就越不可追溯。</p>
+<p>安全与可溯源在这里互相拉扯，并非同一方向。这不是靠工程调优就能绕开的取舍。</p>
+<p>上面这些推论，Anthropic 的文档里其实已经提到很多。它列出的&quot;未检出不代表不是 AI&quot;的原因包括：文本被大幅编辑、改写、翻译或混进了别的写作；段落太短，留下的文本不足以给出可靠信号；文件元数据因格式转换、重新保存或截图而丢失。</p>
+<p>但有一件事到目前还没有发生：检测工具还没有发布。官方的说法是会在&quot;后续技术文档&quot;里公布检测机制。</p>
+<h2 id="六这个比喻在哪里失效">六、这个比喻在哪里失效</h2>
+<p>写到这里我需要停一下，因为我有一个自我怀疑，正好适用于这篇文章。我习惯用地质学的例子去理解其他领域。这个习惯存在幸存者偏差：对得上的比喻我会写出来，对不上的我根本想不起来。读者看到的永远是那些命中的部分。所以我想把这一节写进来。</p>
+<p>上面使用的地质学概念，按可靠程度可以分成三类：</p>
+<p>真正承重的，只有一个： 熵和自由度是同一个数学量在两套语言中的名称，并非相似物。相律、温压计的误差传播、水印的信道容量，说的都是“信息只能记录在真正自由变化过的自由度里”。抽掉这一条，文章的论证就会坍塌。</p>
+<p>装饰性的，有几个： 缓冲剂组合、不变点这些例子让论证更好看、更容易理解，但抽掉之后结论不受影响。它们是修辞，不是证据。我保留它们，但读者应当清楚它们的地位。</p>
+<p>明确失效的，也有几个，而且这几个恰恰最为关键： 地质学中的“擦除者”是热扩散。它是一个最不聪明的对手：不选择目标、不学习、不读论文、不复用成功经验、不在乎样品价值多少。全世界的锆石承受同一个地温梯度，风险是均匀场。</p>
+<p>水印面对的对手在这三点上都不一样。他会阅读技术文档，他会针对高价值目标下手，他有一次成功就能反复使用。更关键的是——地质记录是逐颗独立的，没有任何一次热事件能同时抹掉地球上所有石榴石的成分环带；而水印存在密钥这个单点，一旦泄漏，所有历史文本的标记会同时且追溯性地失效，连既往的阳性检出都不再可信。</p>
+<p>矿物学里没有“密钥”这种东西。因此在“标记会被有动机的智能体主动擦除”这个问题上，地质学能提供的结构是零。</p>
+<p>我把这一节放在这里，不是为了显得谨慎。而是因为我认为一个比喻在哪里断裂，通常比它在哪里成立更有信息量——而且这是防止读者（以及我自己）把修辞误当作论证的唯一办法。</p>
+<h2 id="七示踪剂随被示踪物的累积而失效">七、示踪剂随被示踪物的累积而失效</h2>
+<p>最后一件事，关于时间。</p>
+<p>用模型自己生成的文本再去训练模型，后果不是“变笨”，而是变窄。误差不是简单叠加而是复利增长，尾部先死亡，罕见知识、小语种、非主流表述、长尾事实最先消失；随后是方差坍缩，分布向少数几个模式收敛。真实世界的污染比理论推导更快，因为流通中的 AI 文本根本不是模型分布的公正抽样——温度截断、偏好优化、以及人类只发布自己满意的那一条输出，每一层都在把分布往众数收缩。</p>
+<p>这件事在我熟悉的地质学领域有一个精确的对应物：沉积再旋回。</p>
+<p>砂岩每经历一次剥蚀-搬运-沉积，长石、岩屑、镁铁矿物这些不稳定组分就会损失一批，石英以及锆石-电气石-金红石这类超稳定组分相对富集。多轮旋回之后你得到一套纯净的石英砂岩，成分成熟度极高——而物源信息基本归零。你再也无法从它反推源区是什么。看上去是提纯，实质是信息死亡。而且这种损失是有方向的，不是随机丢失：碎屑锆石年龄谱会系统性偏向富锆石的花岗质源区，镁铁质和幼年地壳的贡献被结构性低估。</p>
+<p>现在把这一段与前面几节连接起来。</p>
+<p>熵是水印的容量。而合成文本流通得越多，模型越同质化，能给未来文本打上的标记就越少。</p>
+<p>这就是整件事最完整的形状：示踪剂的有效性，随着被示踪物的累积而衰减。</p>
+<p>回头看第一节那四年，就有了另一层含义。那不只是一次商业上的犹豫，也是一段信道容量持续收窄的时间。如果2022 年那个按钮被按下，它盖章的是一个熵还很高的世界；到今天，同样的机制面对的是一个已经被自己的产物稀释过一轮的语料环境。</p>
+<p>有一个细节我觉得意味深长：当年那场争论中，最有力的支持发布的理由，反而不是抓作弊，而是防止模型被自己的输出污染——也就是说，水印最实际的用处，是保护提供水印的那家公司自己。而这个理由也没能让按钮被按下。</p>
+<p>示踪剂这种东西，投放得越晚就越不管用。</p>
+<p>所以我想把开头那个判断留在最后，作为整篇的总结：</p>
+<blockquote>
+<p>“可溯源性是原创性的函数，不是来源的函数。”</p>
+</blockquote>
+<blockquote>
+<p>“Traceability is a function of originality。”</p>
+</blockquote>
+<p>任何基于内禀标记的溯源体系，都会系统性地放过最标准化、最高产、后果最重的那部分产出，同时把全部监控压力施加在最有个性的表达上。这不是可以修复的实现缺陷。它是“归属需要自由”这条更古老原则在技术上的直接投影。</p>
+<p>著作权法用两百年得到了同一个结论，只是它把这件事叫做独创性。</p>
+
+                    
+                    <HR width="100%" id="EOF">
+		    <p style="color:#777;">Last modified on 2026-08-12</p>
+                    
+                </div>
+            </div>
+            
+            
+            <nav class="post-pagination">
+
+                
+                <a class="newer-posts" href="/culture/%E4%BB%B7%E5%B7%AE/">
+			Next<br>价差
+                </a>
+                
+                
+                
+                <a class="older-posts" href="/spirit/%E9%9D%99%E6%B0%B4%E6%B2%89%E7%A7%AF/">
+			Previous<br>静水沉积 ——当外缘撤除时，露出来的是什么
+                </a>
+                
+            </nav>
+            <div class="post-comment-wrapper">
+                
+
+
+
+
+
+
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+
+
+                    </div>
+            </div><div id="sideContainer" class="side-container">
+    
+    <a class="a-block nav-head false" href="https://benlai.me/">
+    
+        <div class="nav-title">
+            本来
+        </div>
+        <div class="nav-taiji">
+          <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="50" fill="#f0f0f0"/>
+            <path d="M50,0 A50,50,0,0,0,50,100 Z" fill="#1a2a4a"/>
+            <circle cx="50" cy="25" r="25" fill="#f0f0f0"/>
+            <circle cx="50" cy="75" r="25" fill="#1a2a4a"/>
+            <circle cx="50" cy="25" r="9" fill="#1a2a4a"/>
+            <circle cx="50" cy="75" r="9" fill="#f0f0f0"/>
+            <circle cx="50" cy="50" r="49" fill="none" stroke="#1a2a4a" stroke-width="1.5"/>
+          </svg>
+        </div>
+        
+    </a>
+
+    <div class="nav-link-list">
+        
+        
+            
+            
+            
+            <a class="a-block nav-link-item false" href="/spirit/">
+                灵境
+            </a>
+            
+        
+            
+            
+                
+            
+            
+            <a class="a-block nav-link-item active" href="/culture/">
+                文化
+            </a>
+            
+        
+            
+            
+            
+            <a class="a-block nav-link-item false" href="/travel/">
+                行迹
+            </a>
+            
+        
+            
+            
+            
+            <a class="a-block nav-link-item false" href="/reading/">
+                书房
+            </a>
+            
+        
+            
+            
+            
+            <a class="a-block nav-link-item false" href="/ai/">
+                算境
+            </a>
+            
+        
+    </div>
+
+    <div class="nav-footer">
+        &copy; 2026 本来
+
+    </div>
+
+</div>
+<div id="extraContainer" class="extra-container">
+    <div class="toc-wrapper">
+        
+
+        
+        <div class="toc">
+
+
+	<div class="toc-content">
+	
+		
+		
+		
+		<center>- CATALOG -</center>
+		
+		
+		<ul>
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e5%b0%81%e9%97%ad%e6%b8%a9%e5%ba%a6" class="nav-封闭温度">
+									封闭温度
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+							
+								
+									<ul>
+								
+							
+						
+						
+							<li>
+								<a href="#%e5%bc%95%e5%ad%90claude-water-marks-content" class="nav-引子claude-water-marks-content">
+									引子：Claude Water Marks Content
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%b8%80%e4%b8%80%e4%b8%aa%e6%b2%a1%e4%ba%ba%e6%95%a2%e6%8c%89%e7%9a%84%e6%8c%89%e9%92%ae" class="nav-一一个没人敢按的按钮">
+									一、一个没人敢按的按钮
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%ba%8c%e9%82%a3%e6%ac%a1%e6%8e%b7%e9%aa%b0%e8%a2%ab%e5%8a%ab%e6%8c%81%e4%ba%86" class="nav-二那次掷骰被劫持了">
+									二、那次掷骰被劫持了
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%b8%89%e7%86%b5%e6%98%af%e8%b0%81%e7%9a%84%e5%b1%9e%e6%80%a7" class="nav-三熵是谁的属性">
+									三、熵是谁的属性
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e5%9b%9b%e4%b8%a4%e7%99%be%e5%b9%b4%e5%89%8d%e5%b0%b1%e6%9c%89%e4%ba%ba%e7%ae%97%e8%bf%87%e5%90%8c%e4%b8%80%e4%b8%aa%e9%87%8f" class="nav-四两百年前就有人算过同一个量">
+									四、两百年前就有人算过同一个量
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%ba%94%e4%ba%8e%e6%98%af%e6%89%a7%e6%b3%95%e6%a2%af%e5%ba%a6%e5%80%92%e4%ba%86%e8%bf%87%e6%9d%a5" class="nav-五于是执法梯度倒了过来">
+									五、于是执法梯度倒了过来
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e5%85%ad%e8%bf%99%e4%b8%aa%e6%af%94%e5%96%bb%e5%9c%a8%e5%93%aa%e9%87%8c%e5%a4%b1%e6%95%88" class="nav-六这个比喻在哪里失效">
+									六、这个比喻在哪里失效
+								</a>
+							</li>
+						
+						
+					
+				
+			
+				
+				
+					
+						
+						
+						
+						
+						
+							<li>
+								<a href="#%e4%b8%83%e7%a4%ba%e8%b8%aa%e5%89%82%e9%9a%8f%e8%a2%ab%e7%a4%ba%e8%b8%aa%e7%89%a9%e7%9a%84%e7%b4%af%e7%a7%af%e8%80%8c%e5%a4%b1%e6%95%88" class="nav-七示踪剂随被示踪物的累积而失效">
+									七、示踪剂随被示踪物的累积而失效
+								</a>
+							</li>
+						
+						
+					
+				
+			
+		</ul>
+	</div>
+
+</div>
+        
+    </div>
+    <div class="pagination">
+        <a id="globalBackToTop" class="pagination-action animated-visibility" href="#top"
+            :class="{ invisible: scrollY == 0 }">
+            <i class="material-icons pagination-action-icon">
+                keyboard_arrow_up
+            </i>
+        </a>
+        
+        <a type="button" class="pagination-action" id="darkModeToggleButton">
+            <span class="material-icons pagination-action-icon" id="darkModeToggleIcon">
+                dark_mode
+            </span>
+        </a>
+        
+        
+    </div>
+</div>
+
+<div id="single-column-footer">&copy; 2026 本来
+</div>
+            </div>
+    
+    <script src="/js/journal.js"></script></body>
+</html>
