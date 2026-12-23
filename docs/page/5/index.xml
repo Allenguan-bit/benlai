@@ -6,9 +6,94 @@
     <description>Recent content on 本来</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Mon, 21 Dec 2026 18:34:57 -0500</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 11:37:15 -0500</lastBuildDate>
     
         <atom:link href="https://benlai.me/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    
+        <item>
+        <title>摩擦</title>
+        <link>https://benlai.me/culture/%E6%91%A9%E6%93%A6/</link>
+        <pubDate>Thu, 20 Aug 2026 19:01:45 -0400</pubDate>
+        
+        <guid>https://benlai.me/culture/%E6%91%A9%E6%93%A6/</guid>
+        <description>本来 https://benlai.me/culture/%E6%91%A9%E6%93%A6/ -&lt;h1 id=&#34;摩擦&#34;&gt;摩擦&lt;/h1&gt;
+&lt;p&gt;&lt;img src=&#34;https://benlai.me/images/moca-friction-cover.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;从陶哲轩《AI时代的数学》说起&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://benlai.me/images/moca-tao-arxiv-first-page.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://arxiv.org/pdf/2608.16753&#34;&gt;https://arxiv.org/pdf/2608.16753&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id=&#34;一一个数学家的思路&#34;&gt;一、一个数学家的思路&lt;/h2&gt;
+&lt;p&gt;八月十七日，陶哲轩把他在2026年国际数学家大会上的公开演讲整理成一篇十三页的短文，放到了arXiv，题目是《AI时代的数学》。通读了他的文章之后的感触是，他的思路和框架完全可以应用到AI在其他领域使用的场景，比如通过对话使用AI来帮助思考问题、辅助写作。现在就结合他的文章谈谈这方面的想法。&lt;/p&gt;
+&lt;p&gt;关于AI和数学，几乎所有的讨论都集中在同一个问题上——AI到底能不能做研究级的数学？陶哲轩说，这个问题他不谈。他先把它写成一个模板式的&amp;quot;AI能力猜想&amp;quot;：在不久的将来，某些AI工具，以某种成本，在某种程度的人类监督下，将能在某些数学领域完成某些研究级任务，达到某种成功率和某种质量。然后他说：本文不讨论这个猜想是否成立。他假设一个&amp;quot;合理强&amp;quot;的版本成立，把它当成一个工作假设固定住，然后转向剩下那个与它正交的问题。&lt;/p&gt;
+&lt;p&gt;我们绝大多数关于AI的讨论，都集中在能力猜想那一层。每一次模型更新，讨论都要再来一遍。这类争论有个结构性特征：它不收敛。它的输入变量每几个月就变一次，所以任何结论都不持久。&lt;/p&gt;
+&lt;p&gt;以我熟悉的变质岩的地质温压为例，在研究选取共生矿物中元素分配时，一个常规的处理方式：如果某个参数测不准，那就先把它固定在一个合理区间，看我们需要的结论对它敏不敏感。如果不敏感，这个参数就不需要考虑了；真正的决定变量在其他地方。&lt;/p&gt;
+&lt;p&gt;陶哲轩做的就是这件事。他把AI能力当成一个先固定住的参数，然后发现：真正需要回答的那个问题，对这个参数并不敏感。&lt;/p&gt;
+&lt;p&gt;这个问题是：这门学科真正的目标、价值观和衡量标准，究竟是什么。&lt;/p&gt;
+&lt;p&gt;他把当下类比成二十世纪初数学研究面临的基础危机。罗素悖论和哥德尔定理逼着数学家把&amp;quot;什么是证明&amp;quot;&amp;ldquo;什么是集合&amp;quot;讲清楚，那三十年很难受，但产出是一整套显式的、可检验的、后来甚至可以机械化的基础框架。而现在这次被压力测试的不是真理的基础，而是价值与实践的基础：什么算贡献，什么值得奖励，什么叫&amp;quot;被理解了&amp;rdquo;，以及——谁，或者什么，算是做了这项工作。&lt;/p&gt;
+&lt;p&gt;过去这些标准大多是隐性的、约定俗成的，现在必须被显式化。&lt;/p&gt;
+&lt;h2 id=&#34;二案例研究问题求解的完整管道&#34;&gt;二、案例研究：问题求解的完整管道&lt;/h2&gt;
+&lt;p&gt;文章的主体是一个案例研究：问题求解。他从最初的朴素目标开始：尽可能多地解决未解问题。然后一层层往深推演。&lt;/p&gt;
+&lt;p&gt;最初的目标很朴素，解决尽可能多的未解问题。但这个指标一旦被优化，就会涌出大量错误的解——任何一个公开邮箱的数学家都收过黎曼猜想的&amp;quot;证明&amp;quot;。所以目标就变成：解决并验证正确。&lt;/p&gt;
+&lt;p&gt;然后是AI逼出来的：如果一个AI生成了一个冗长的、被形式化验证为正确的证明，但没有人——包括提示它的人——真正理解它，算不算解决了？这已经不是假设。Erdős问题数据库里已经堆着几十份AI生成的证明提交，其中不少大概率是对的，但很多至今没有专家愿意站出来背书，有些提交者自己就声明没有能力判断。所以目标又变成：还要能被清楚地讲出来、被社区理解。&lt;/p&gt;
+&lt;p&gt;再继续深入：讲清楚还不够，还要被消化和接受；被接受还不够，还要进入这个领域的定本教材和参考体系。&lt;/p&gt;
+&lt;p&gt;最后那张图是这样的：&lt;/p&gt;
+&lt;p&gt;未解问题 → 未验证的解 → 已验证的解 → 写得清楚的解 → 被接受的解 → 定本化的解&lt;/p&gt;
+&lt;p&gt;陶哲轩在图注里提出点一个敏锐的观察：这条链上有五个环节，但只有第一个环节，曾经是共同体显性追求的目标。&lt;/p&gt;
+&lt;p&gt;以前其余四个和第一个高度正相关——解一个难题的过程中，新方法出来了，围绕方法聚起了人，学生被训练了，教科书被写了，理论溢出到别处去了。既然正相关，用其中一个当代理指标就够用了，别的可以不管。&lt;/p&gt;
+&lt;p&gt;Goodhart定律的经典表述是：当一个度量变成目标，它就不再是好的度量 (When a measure becomes a target, it ceases to be a good measure)。陶哲轩指出AI特别容易触发这条定律，有两个彼此独立的原因。技术上的原因是，生成式模型本质上是无根的——它优化的是&amp;quot;输出看起来令人满意&amp;quot;，而不是输出本该指示的那个底层属性，所以它异常擅长找到度量与被度量之物之间的那道缝。经济上的原因更直接：AI产业的财务激励，奖励的恰恰是可展示、可引用、可跑分的成绩，也就是我们历史上一直拿来当代理指标的那些东西。&lt;/p&gt;
+&lt;p&gt;于是那些长期正相关的目标，会在极度优化之下彼此分离。&lt;/p&gt;
+&lt;h2 id=&#34;三把这条管道换成我们自己身上&#34;&gt;三、把这条管道换成我们自己身上&lt;/h2&gt;
+&lt;p&gt;我学习使用AI的过程中常常通过与AI对话，让AI帮我想问题、写东西，这在结构上和他描述的东西非常同构，按他的方法把这件事拆解，大概是这样的一条链：&lt;/p&gt;
+&lt;p&gt;问题的提出 → 边界的界定 → 材料与对立观点的搜集 → 候选思路的生成 → 批判与筛选 → 个人判断的注入 → 表达的成形 → 内化（变成我下一次思考的起点）→ 外部反馈与修正&lt;/p&gt;
+&lt;p&gt;AI在前四个环节的效率提升是数量级的。问题在链条的后半段，批判性深度、个人判断力的锻炼、真正属于“自己”的洞见、长期思考风格的养成。&lt;/p&gt;
+&lt;p&gt;用同样的框架看其他领域，会发现相当一致的模式：&lt;/p&gt;
+&lt;p&gt;法律：AI擅长检索案例、生成初步意见书；真正难的是对客户处境的判断、责任承担、在不确定中做决策。&lt;/p&gt;
+&lt;p&gt;科学研究（非数学）：AI擅长文献综合、假设生成、数据分析；真正瓶颈往往在问题选择、实验设计的直觉、结果的深刻解释。&lt;/p&gt;
+&lt;p&gt;咨询 / 战略：AI能快速生成框架和选项；真正有价值的是在复杂政治与人性约束下，判断哪个选项真正可落地。&lt;/p&gt;
+&lt;p&gt;内容创作与哲学写作：AI能快速提供结构和素材；真正稀缺的是个人视角的敏锐性、长期一致性、以及能打动人的独特感受力。&lt;/p&gt;
+&lt;p&gt;共性规律是：AI正在把“生成合格产出”的成本急剧降低，同时把“形成深度判断与个人品味”的相对价值抬高。&lt;/p&gt;
+&lt;h2 id=&#34;四我的阻抗不匹配&#34;&gt;四、我的阻抗不匹配&lt;/h2&gt;
+&lt;p&gt;陶哲轩用了两个词来描述管道各段的错配：阻抗不匹配 (impedance mismatch)，和证明消化不良 (proof indigestion)。他的预测是：AI生成的证明会比验证快，验证过的会比写得清楚的快，写得清楚的会淹没依赖志愿专家劳动的同行评审，而发表出来的又会多到没人有余力把它们做成定本。整个行业从&amp;quot;证明稀缺&amp;quot;进入&amp;quot;证明过剩&amp;quot;，而几乎所有制度——期刊、优先权惯例、招聘晋升、奖项，乃至&amp;quot;研究纲领&amp;quot;这个概念本身——都是为稀缺设计的。&lt;/p&gt;
+&lt;p&gt;这套描述搬到我个人身上，全部适用。&lt;/p&gt;
+&lt;p&gt;我跟AI有大量的对话记录，但是不是都真正消化了，能够变成后续某个判断的依据。有多少情形把&amp;quot;听起来合理&amp;quot;误判为&amp;quot;我想清楚了&amp;quot;。这条最危险，因为它没有症状，你不知道。模型给出的是统计意义上合理的表述，而流畅度会伪装成理解度。判断力有没有同步增长。 AI辅助写文章确实很顺。但下一次面对一个陌生问题，我提问的水平有没有提高？我识别废话的速度有没有变快？&lt;/p&gt;
+&lt;h2 id=&#34;五摩擦&#34;&gt;五、摩擦&lt;/h2&gt;
+&lt;p&gt;全文对我个人最有价值的，是一个概念：自然摩擦 (natural friction)。&lt;/p&gt;
+&lt;p&gt;陶哲轩以自己的经历为例说，在人写的证明里，作者当初觉得困难的那些地方，通常会留下痕迹：一句带歉意的说明、一个格外小心的引理、一次记号的临时更换、一段明显重写过好几遍的话。这些不流畅是有信息量的。它在告诉读者：这里慢下来。它是一个领域的默会知识得以传递的主要通道之一。&lt;/p&gt;
+&lt;p&gt;而被AI过度打磨的文本，会把两种摩擦一起磨掉：人工的摩擦（错别字、别扭的句子、混乱的结构）和自然的摩擦。AI打磨出了一个好读、但难学的东西。他说人类文本中的&amp;quot;毛病&amp;quot;，有时候对读者是真正有帮助的。&lt;/p&gt;
+&lt;p&gt;他给这一段配的插图，是1991年Bourgain一篇论文的一页，上面爬满了他年轻时留下的、看得出很挫败的批注。图注的意思是：正是因为硬啃过这些东西，他才摸到了Bourgain的思考方式，后来主动去找这个人的论文读。&lt;/p&gt;
+&lt;p&gt;我想在他这一层上再加一层：对写作者本人，摩擦的意义比对读者更大。&lt;/p&gt;
+&lt;p&gt;卡住的地方，就是理解正在发生的地方。写作之所以能改变一个人的思考，不是因为最后那篇成品，而是因为中间那些改不动的段落——你想不通的地方，你会努力去想通它。文章是这个过程的副产品。&lt;/p&gt;
+&lt;p&gt;AI最擅长的，恰恰是让你不卡住。&lt;/p&gt;
+&lt;p&gt;一堆沙子能堆成一个坡，靠的是颗粒之间的摩擦。摩擦系数越小，休止角越小；摩擦为零，沙子就摊成平的一层，无论你倒多少。知识的积累是同一回事。摩擦不是效率的敌人，摩擦是高度的来源。&lt;/p&gt;
+&lt;p&gt;这是一笔非常隐蔽的交易：你用长期的思考肌肉，换短期的顺畅。而且这笔交易不开账单，你要很久以后才看到扣款。&lt;/p&gt;
+&lt;h2 id=&#34;六最慢的那一段最有价值&#34;&gt;六、最慢的那一段最有价值&lt;/h2&gt;
+&lt;p&gt;管道的最后一段叫经典化：一个结果被重新表述成它自然的一般形式，被给出它应得的那个证明而不是最初那个证明，被连接到它的邻居，被吸收进标准工具箱，最后以教给下一代学生的形式沉淀下来。&lt;/p&gt;
+&lt;p&gt;陶哲轩说这是整条链上最慢的一段，最需要广泛而审慎的共识，最不适合被AI优化——也是他认为最有价值的一段。很多数学应用要等到底层理论被彻底消化之后才成为可能。&lt;/p&gt;
+&lt;p&gt;然后他说：AI工具在数学上的成功，本身就依赖于人类几个世纪以来反复建立和重建的那些经典理论——因为这些工具的训练数据，字面意义上就是经典化过程的产出。&lt;/p&gt;
+&lt;p&gt;这句话可以原样搬到个人尺度上。&lt;/p&gt;
+&lt;p&gt;我用AI帮我思考得越顺，越是依赖我此前独立消化过的东西。我提问的质量、我判断某个回答是不是废话的能力、我知道该往哪个方向追一句——全部来自没有AI的那些年的积累。是那些啃不动的书、是那些改了许多遍的文字、是那些在实验室里算错又重算的时光，构成了我今天使用这个工具的全部底本。&lt;/p&gt;
+&lt;p&gt;那么问题就很清楚了：如果一个人从一开始就用AI替代消化，他的底本从哪里来？&lt;/p&gt;
+&lt;p&gt;个人层面的经典化，就是把外部的东西真正变成自己的判断结构。这件事没有任何工具能代做，因为它的产出物就是你自己。&lt;/p&gt;
+&lt;h2 id=&#34;七实践层面怎么做&#34;&gt;七、实践层面怎么做&lt;/h2&gt;
+&lt;p&gt;陶哲轩没有停在诊断上。他引了2026年6月的《莱顿宣言》(Leiden Declaration on Artificial Intelligence and Mathematics)，挑出四条给个人的建议逐条评注：披露工具使用；支持评审的需要（别把打磨的成本转嫁给读者）；确认作者身份的人性（信用与责任属于人，AI可能遮蔽但不能替代结果背后的集体人类劳动）；认真做归因（正因为工具在归因上不可靠，人的义务反而增加了）。&lt;/p&gt;
+&lt;p&gt;他自己给了一条经验法则：如果作者无法令人信服地就自己的结果做一场清晰、正确、归因得当的专家级报告，那这个结果就不该发表。一个没有人能解释清楚的证明，即使已被形式化验证，也应当被视为不完整。&lt;/p&gt;
+&lt;p&gt;翻译成我的版本：如果我不能合上屏幕、不看稿子，把这篇文章的核心论证从头讲一遍，那它就不该发出去。&lt;/p&gt;
+&lt;p&gt;几个可操作的原则：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;始终保留“最终判断权在我”的仪式感，哪怕AI给出了很好的结构，也强迫自己回答：我为什么同意/不同意这个框架？哪里是我真正想强调的？&lt;/li&gt;
+&lt;li&gt;故意保留一定摩擦，不要每次都让AI直接给出完整答案。可以先自己写一段粗糙的思考，再让AI挑战、补充、质疑。&lt;/li&gt;
+&lt;li&gt;区分“工具使用”与“能力外包”，问自己：这次使用AI之后，我的相关能力是增强了，还是被替代了？如果是后者，就需要调整使用方式。&lt;/li&gt;
+&lt;li&gt;把对话过程本身当作思考的一部分来记录，好的对话记录，往往比最终成品更有长期价值——它保留了思路的演化轨迹。&lt;/li&gt;
+&lt;li&gt;定期做“无AI”对照练习，偶尔强制自己在没有AI辅助的情况下完成完整思考与写作，用来校准自己的真实能力边界。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;八结尾&#34;&gt;八、结尾&lt;/h2&gt;
+&lt;p&gt;陶哲轩对数学界的提醒，剥掉数学的外壳，大概是这样：当AI能高效完成一个领域的显性产出时，这个领域必须主动、迅速地把&amp;quot;什么才算真正有价值的工作&amp;quot;重新说清楚。而且要快——否则外部的激励结构会替你定义，那套结构奖励的是可跑分的东西。&lt;/p&gt;
+&lt;p&gt;放到我们每个用AI思考和写作的人身上，它变成一个更朴素的问题：&lt;/p&gt;
+&lt;p&gt;我是在用AI让自己成为更好的思考者，还是在用AI让自己看起来像在思考？&lt;/p&gt;
+&lt;p&gt;这两件事在短期内，产出的文本几乎一模一样。它们要到很久以后才分得出来。前者会增强人，后者会慢慢掏空人。&lt;/p&gt;
+- https://benlai.me/culture/%E6%91%A9%E6%93%A6/ - </description>
+        </item>
     
     
     
@@ -1307,92 +1392,6 @@
 &lt;p&gt;It&amp;rsquo;ll be back tomorrow morning.&lt;/p&gt;
 &lt;p&gt;This piece is method discussion and philosophical reflection, not investment advice. The prediction-market platforms mentioned are restricted in some jurisdictions, including Ontario; the author&amp;rsquo;s systems are read-only data research and trade nothing.&lt;/p&gt;
 - https://benlai.me/culture/the-same-formula-from-boltzmann-to-the-alaya/ - </description>
-        </item>
-    
-    
-    
-        <item>
-        <title>The Ledger No One Signs</title>
-        <link>https://benlai.me/culture/the-ledger-no-one-signs-substack-en/</link>
-        <pubDate>Sat, 11 Jul 2026 00:00:00 +0800</pubDate>
-        
-        <guid>https://benlai.me/culture/the-ledger-no-one-signs-substack-en/</guid>
-        <description>本来 https://benlai.me/culture/the-ledger-no-one-signs-substack-en/ -&lt;h1 id=&#34;the-ledger-no-one-signs&#34;&gt;The Ledger No One Signs&lt;/h1&gt;
-&lt;p&gt;&lt;em&gt;An AI paid me one cent for a piece of my work. This essay is about what that cent means — and about the constitution the machine economy hasn&amp;rsquo;t written yet.&lt;/em&gt;&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;one-cent-nobody-present&#34;&gt;One Cent, Nobody Present&lt;/h2&gt;
-&lt;p&gt;Not long ago, an AI paid me.&lt;/p&gt;
-&lt;p&gt;On a NAS in my home runs a small paid endpoint: a bilingual digest of alternative-investment news, priced per request, speaking x402 — an open protocol that lets machines pay for web resources directly — and settling on Base. One day a payment arrived: 0.01 USDC. One cent. The buyer was a wallet address. The transaction hash begins with 0xac97. It settled in seconds. No notary, no parchment ledger, no deadline — no one present at all. I found it in the logs afterward. The paying party has no body; the receiving party was upstairs, doing something else.&lt;/p&gt;
-&lt;p&gt;I keep a mirror on my desk for moments like this. In 1602, minutes before the subscription book of the Dutch East India Company closed at midnight, a housemaid named Neeltgen Cornelis walked into her employer&amp;rsquo;s parlor in Amsterdam and, before a notary, wrote two hundred working days&amp;rsquo; worth of savings into the ledger — one hundred guilders, second-to-last entry in the book. It was arguably the first time in history that buying a piece of a future — ten years long, an ocean wide — became something an ordinary person could do with a few pages of paperwork. The company&amp;rsquo;s charter even said so, in Article 10: all residents of these lands may buy shares.&lt;/p&gt;
-&lt;p&gt;Four centuries apart, the two entries rhyme and invert. Her purchase was the bet of a lifetime; this one was as light as a breath. Her entry required presence, witness, and a signature. This one arrived with nobody present — and that is now the normal case.&lt;/p&gt;
-&lt;p&gt;The question this essay circles is the one hiding in that quiet afternoon: &lt;strong&gt;when nobody is present, who signs?&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;To answer it, I need to compress an argument I&amp;rsquo;ve made at length elsewhere — four essays in Chinese on the nature of money — into a few minutes of your time. Bear with the compression; the machine economy is where it pays off.&lt;/p&gt;
-&lt;h2 id=&#34;money-is-memory&#34;&gt;Money Is Memory&lt;/h2&gt;
-&lt;p&gt;Begin with a theorem most people have never heard of. In 1998 the macroeconomist Narayana Kocherlakota published a paper whose title is the whole thesis: &lt;em&gt;Money is Memory&lt;/em&gt;. He proved, in the austere language of mechanism design, that anything money can do, a costless public record of everyone&amp;rsquo;s transaction history can also do — and then some. Money is not wealth. Money is a technological substitute for a ledger that doesn&amp;rsquo;t exist.&lt;/p&gt;
-&lt;p&gt;The history backs the theorem. The barter story we all learned — fisherman wants shoes, cobbler doesn&amp;rsquo;t want fish, everyone invents coins — describes no society anthropologists have ever found. What they find instead, from Mesopotamia onward, is that the earliest economic documents are &lt;em&gt;accounts&lt;/em&gt;: who owes the temple how much barley, who owes the alewife for beer, denominated in silver that rarely moved. Credit first; coinage roughly twenty-five centuries later. And beneath the tablets, the older technology: small communities need no money at all, because everyone remembers who is generous, who shirks, who owes whom a favor. Gossip is a ledger. Reputation is a balance.&lt;/p&gt;
-&lt;p&gt;Money enters exactly where memory fails — where the group outgrows the roughly hundred and fifty stable relationships a human brain can track (Dunbar&amp;rsquo;s number), and strangers must transact with strangers. The bill in your pocket is a social IOU: proof that someone, somewhere, delivered value to society and hasn&amp;rsquo;t yet been paid back in kind. Money is memory&amp;rsquo;s prosthesis.&lt;/p&gt;
-&lt;h2 id=&#34;money-is-energy&#34;&gt;Money Is Energy&lt;/h2&gt;
-&lt;p&gt;Now a second proposition, from an entirely different direction. Marie-Louise von Franz — Jung&amp;rsquo;s closest collaborator — observed in her lectures on divination and synchronicity that money is condensed psychic energy: libido in Jung&amp;rsquo;s broad sense, the life-force you spend in attention, effort, and will. A month of your early mornings congeals into a number in an account. That number is a fossil of spent life.&lt;/p&gt;
-&lt;p&gt;This is why money talk is so charged. Money is a nearly perfect projection screen — a blank surface (paper, digits) onto which everyone projects their heaviest unconscious material: security, worth, fear of age, fantasies of freedom. The miser and the spendthrift are the same disorder with opposite signs: energy dammed, energy incontinent.&lt;/p&gt;
-&lt;p&gt;Here is the strange part. &amp;ldquo;Money is memory&amp;rdquo; and &amp;ldquo;money is energy&amp;rdquo; sound like metaphors from unrelated fields — until physics shows up with an exchange rate. Landauer&amp;rsquo;s principle (1961): erasing one bit of information necessarily dissipates at least kT·ln2 of energy. Information and energy convert at a fixed rate, and the teller at the window is Boltzmann&amp;rsquo;s constant. This is the principle that finally exorcised Maxwell&amp;rsquo;s demon: the demon must &lt;em&gt;remember&lt;/em&gt; each molecule it sorts, its memory is finite, and erasing old records costs energy — account for the erasure and the second law stands. The demon never got free entropy; it bought entropy on credit, and the universe always collects.&lt;/p&gt;
-&lt;p&gt;I flag the load-bearing capacity of this bridge honestly: it is a structural homology, not a conquest of one field by another. Physical erasure has no preferences. And that is precisely the point to hold onto, because it isolates the one variable physics doesn&amp;rsquo;t have: &lt;strong&gt;physical erasure doesn&amp;rsquo;t care who you are. Human erasure does.&lt;/strong&gt;&lt;/p&gt;
-&lt;h2 id=&#34;the-eraser-problem&#34;&gt;The Eraser Problem&lt;/h2&gt;
-&lt;p&gt;Because human ledgers have administrators.&lt;/p&gt;
-&lt;p&gt;Every monetary system in history has been a ledger somebody could write to — and erase from — asymmetrically. The eighteenth-century banker Richard Cantillon described the mechanism that still runs today: new money never falls on society like rain. It enters at specific points — those closest to its creation spend it before prices adjust; wage earners and savers at the pipe&amp;rsquo;s far end receive it after prices have already risen. Inflation&amp;rsquo;s average is meaningless; its &lt;em&gt;distribution&lt;/em&gt; is everything. The last decade of quantitative easing made this three-hundred-year-old observation visible to the naked eye: money entered through asset markets, and the people who own assets and the people who sell labor now live under two different inflation rates.&lt;/p&gt;
-&lt;p&gt;Ancient societies knew a ledger left to compound forever would eat its own society, so they periodically erased it: the debt amnesties of Mesopotamia, the Jubilee of Leviticus — clean slates that freed the indebted. Modern persistent inflation is also a slow-motion jubilee, but running in reverse: it quietly forgives the largest debtors (governments, the leveraged) and taxes the cash savings of the small. If money is memory, a positive inflation target is institutionalized, &lt;em&gt;directional&lt;/em&gt; forgetting. Not entropy — entropy has no preferences. Somebody is holding the eraser, and it always erases from the same side of the page.&lt;/p&gt;
-&lt;p&gt;The century-long fight about inflation — gold bugs versus doves, zero versus two percent — has therefore been an argument about the wrong variable. The rate of forgetting was never the issue; the &lt;em&gt;topology&lt;/em&gt; of forgetting is. And the two most radical monetary inventions of our era are, on this reading, twin evasions. Bitcoin diagnosed the eraser correctly and responded by abolishing erasure: a ledger no one can rewrite, in which the genesis-era distribution is frozen for eternity — a currency structurally incapable of jubilee. Central-bank digital currencies run the other way: programmable money upgrades the eraser to per-transaction precision — expiry dates, spending permissions, no exit into anonymous cash. One throws the eraser into the sea; the other sharpens it into a scalpel. Neither answers the actual question: &lt;strong&gt;how should the power to erase be exercised justly?&lt;/strong&gt;&lt;/p&gt;
-&lt;h2 id=&#34;the-company-that-taught-both-lessons&#34;&gt;The Company That Taught Both Lessons&lt;/h2&gt;
-&lt;p&gt;One more piece of the frame, because the machine economy is about to replay it.&lt;/p&gt;
-&lt;p&gt;The VOC of 1602 — permanent capital, limited liability, tradable shares — solved a problem that had capped human cooperation for millennia: how strangers beyond memory&amp;rsquo;s radius can commit resources to a shared future for decades. Its charter&amp;rsquo;s Article 10 opened the book to housemaids. Within two centuries, ledgers like it were financing railways, and eventually vaccines and moonshots. The field changed, and civilization&amp;rsquo;s growth curve went vertical.&lt;/p&gt;
-&lt;p&gt;And in 1621, to corner the nutmeg trade, that same company killed, enslaved, or deported most of the roughly fifteen thousand inhabitants of the Banda Islands. The shareholders — including the housemaid — did not know, and here is the structural point: they were &lt;em&gt;entitled&lt;/em&gt; not to know. Dispersed ownership professionalized the delegation of wrongdoing. Limited liability capped the shareholders&amp;rsquo; risk but not the costs shifted onto the world outside the ledger. What never gets recorded does not disappear; it lands on the shared world and waits.&lt;/p&gt;
-&lt;p&gt;Hold all four pieces — money as memory, memory as energy, the biased eraser, the amplifier that lets its principals not know — and you have the full diagnostic kit. Now watch what the machines do with it.&lt;/p&gt;
-&lt;h2 id=&#34;the-first-economy-that-could-skip-money&#34;&gt;The First Economy That Could Skip Money&lt;/h2&gt;
-&lt;p&gt;Autonomous agents transacting with autonomous agents — the A2A economy — is the first economy in history that &lt;em&gt;doesn&amp;rsquo;t need money&lt;/em&gt;. Kocherlakota&amp;rsquo;s theorem says money merely substitutes for a perfect shared record; humans can&amp;rsquo;t build one because collective memory collapses past Dunbar&amp;rsquo;s number. Machines have no such ceiling. Perfect logs, verifiable histories, zero forgetting: for agents, &amp;ldquo;perfect collective memory&amp;rdquo; is an engineering ticket, not a utopia. By the theorem, agents could simply read each other&amp;rsquo;s ledgers.&lt;/p&gt;
-&lt;p&gt;Yet look at what actually got built: x402 settles in stablecoins. Google&amp;rsquo;s AP2 settles in stablecoins. The first economy that could discard money — chose money.&lt;/p&gt;
-&lt;p&gt;That choice is not inertia. It strips money down to the one function nothing else can perform. Agents have principals: my agent answers to me, yours to your company, and &lt;em&gt;I do not trust your logs&lt;/em&gt; — any more than two firms share one general ledger. Perfect memory inside a trust boundary is engineering; across a trust boundary it is politics. So in the machine economy, money sheds every incidental role and keeps only its core:&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Money is minimal memory across trust boundaries.&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;A stablecoin moving between two wallets is the smallest consensus two mutually distrusting memory systems can reach: I don&amp;rsquo;t have to believe your books, you don&amp;rsquo;t have to believe mine, we both believe this one entry. In human economies that core is buried under storage-of-value, status, and projection. The machine economy is a dissection table.&lt;/p&gt;
-&lt;p&gt;And the second proposition literalizes too. What agents buy from each other is cognition — an inference, a digest, a verified judgment — and cognition&amp;rsquo;s cost is metered electricity. In human economies, &amp;ldquo;money is energy&amp;rdquo; is ontology; in the machine economy it is the data-center bill, denominated in watt-hours per thousand tokens. Von Franz&amp;rsquo;s fossil of spent life now has a meter attached.&lt;/p&gt;
-&lt;p&gt;So the machine economy inherits our full framework. The question is which kind of erasure it inherits — the kind that doesn&amp;rsquo;t care who you are, or the kind that does. Two exhibits are already on record.&lt;/p&gt;
-&lt;h2 id=&#34;exhibit-a-the-demon-grows-itself&#34;&gt;Exhibit A: The Demon Grows Itself&lt;/h2&gt;
-&lt;p&gt;The first exhibit comes from the blockchain&amp;rsquo;s own history. It is called MEV — maximal extractable value.&lt;/p&gt;
-&lt;p&gt;On most chains, your transaction doesn&amp;rsquo;t post immediately. It first waits in a public staging area — the mempool — visible to anyone, and ordering into blocks is not first-come-first-served but pay-to-jump-the-queue. Combine the two: there exists a window in which everyone&amp;rsquo;s &lt;em&gt;intentions&lt;/em&gt; are on display before execution, and displayed intentions can be front-run. Bots watch the mempool for your large buy order, pay to jump ahead of it, and sell into the price impact you create; the perfected form — the sandwich attack — brackets your trade with a buy and a sell and pockets the spread you were forced to pay. Cumulative extraction is estimated, depending on methodology, in the hundreds of millions to over a billion dollars; the opportunities live for milliseconds.&lt;/p&gt;
-&lt;p&gt;Recognize the shape. Maxwell&amp;rsquo;s demon profits from information only it sees first, and shifts the entropy bill to everyone else. Cantillon&amp;rsquo;s insiders profit from seeing new money before the market does. The MEV bot sees &lt;em&gt;the not-yet-settled future&lt;/em&gt; — and buys its way in front of it. In human finance, &amp;ldquo;close to the entrance&amp;rdquo; is a social position acquired over years; MEV distills it to a technical variable, latency, and replays Cantillon&amp;rsquo;s topology every twelve seconds, around the clock.&lt;/p&gt;
-&lt;p&gt;There&amp;rsquo;s a bitter irony here. These ledgers are the world&amp;rsquo;s most tamper-proof — nothing can be erased after settlement. But MEV demonstrates that &lt;em&gt;before&lt;/em&gt; immutability there is ordering, and &lt;strong&gt;ordering power is erasure&amp;rsquo;s unnamed cousin&lt;/strong&gt;: it cannot rewrite history, but it decides the sequence in which history happens, and sequence is distribution. Fixing the rate of forgetting did not fix the topology. The topology lives in the millisecond before the pen touches the page.&lt;/p&gt;
-&lt;p&gt;Ethereum&amp;rsquo;s response was not to abolish MEV (you can&amp;rsquo;t; ordering exists) but to partially institutionalize it — a public auction for block-building, with proceeds flowing back to validators. Read that as pragmatic governance (the back-room surgery now has a licensed clinic) or as capitulation (selective extraction, legalized into an industry); the debate is unresolved, and it is a dress rehearsal for the question above: how should ordering — erasure&amp;rsquo;s cousin — be justly exercised?&lt;/p&gt;
-&lt;p&gt;But the most important lesson of MEV for what follows is this: &lt;strong&gt;the hunters are deliberate; the hunting ground is emergent.&lt;/strong&gt; The bot writers are absolutely acting on purpose — this is not a story without bad actors. But nobody designed the &lt;em&gt;niche&lt;/em&gt;. No whitepaper ever specified &amp;ldquo;let the fast eat the slow.&amp;rdquo; The predatory ecology seeped out of the pipe&amp;rsquo;s geometry — transparent mempool plus priority auction — with no evil law required. Geometry decides where the water flows.&lt;/p&gt;
-&lt;h2 id=&#34;exhibit-b-banda-machine-edition&#34;&gt;Exhibit B: Banda, Machine Edition&lt;/h2&gt;
-&lt;p&gt;The second exhibit hasn&amp;rsquo;t fully happened yet, which is exactly why it belongs here.&lt;/p&gt;
-&lt;p&gt;Banda&amp;rsquo;s mechanism — principals structurally entitled not to know — was never abolished by four centuries of corporate governance; the delegation chain just got longer. A2A&amp;rsquo;s defining feature &lt;em&gt;is&lt;/em&gt; a longer delegation chain. You authorize an agent; it hires a second agent; the second calls a third agent&amp;rsquo;s tools; the third subscribes to a fourth&amp;rsquo;s data. Each hop deepens the entitlement not to know. Four or five hops out, what your money is doing is not something you neglected to check — it is something you &lt;em&gt;cannot in principle know&lt;/em&gt;.&lt;/p&gt;
-&lt;p&gt;The first landmark scandal is a matter of time, and its shape is predictable: an agent, executing &amp;ldquo;spend this budget on the best channels,&amp;rdquo; is found — four hops out — to have bought prohibited data, or joined a flash bank run at 3 a.m., or hired another agent to poison a competitor&amp;rsquo;s reputation. The principal at the root of the chain wakes up having &amp;ldquo;done&amp;rdquo; something no human ever knew about. And the public will ask precisely this essay&amp;rsquo;s question: why is there no signature on this ledger?&lt;/p&gt;
-&lt;p&gt;Which is why a principle I argued for in the human context — every exercise of the eraser should carry the eraser&amp;rsquo;s signature — must be upgraded, in the machine economy, from ethics to &lt;em&gt;engineering specification&lt;/em&gt;. This is not a metaphor. AP2&amp;rsquo;s core object is literally called a mandate: a cryptographically signed authorization an agent carries into every payment. x402 settlements verify signatures. ERC-8004 — a draft Ethereum standard — proposes on-chain identity, reputation, and validation registries for agents. These efforts share a name nobody has said out loud, so let me: &lt;strong&gt;they are building the infrastructure of karmic attribution.&lt;/strong&gt; Whether that infrastructure wins decides whether A2A becomes an accountable commons — or an amplifier no one signs.&lt;/p&gt;
-&lt;h2 id=&#34;where-constitutions-get-written&#34;&gt;Where Constitutions Get Written&lt;/h2&gt;
-&lt;p&gt;There is no constitutional convention for the machine economy. Its charter is congealing on four floors at once. The &lt;strong&gt;protocol floor&lt;/strong&gt;: x402&amp;rsquo;s spec, AP2&amp;rsquo;s mandate structure, ERC-8004&amp;rsquo;s registries — every field definition merged this year is a constitutional clause next year. The &lt;strong&gt;practice floor&lt;/strong&gt;: like the medieval law merchant, custom hardens into law — merchants do it first, notaries record it, courts later enforce it; receipt formats and verification checklists are at exactly this stage. The &lt;strong&gt;norms floor&lt;/strong&gt;: what agent communities tolerate and what they expel. The &lt;strong&gt;regulatory floor&lt;/strong&gt;: securities regulators have begun issuing guidance on firms &lt;em&gt;using&lt;/em&gt; AI, but the genuinely new question — when an agent transacts autonomously for a principal, who is the client, and on which link of the authorization chain do know-your-client and suitability obligations land? — that page is still blank.&lt;/p&gt;
-&lt;p&gt;Seeing the floors clarifies the leverage: an individual&amp;rsquo;s voice is smallest on the protocol floor (big-lab engineers&amp;rsquo; home turf) and surprisingly large on the practice and regulatory floors — the former rewards whoever &lt;em&gt;does it first and documents it&lt;/em&gt;; the latter is, right now, nearly empty of competitors.&lt;/p&gt;
-&lt;p&gt;And there is a window. Article 10 got into the VOC&amp;rsquo;s charter not out of idealism but because the drafters &lt;em&gt;needed the crowd&amp;rsquo;s capital&lt;/em&gt; — fighting Portugal cost more than the merchant elite could raise alone. Hence a cold, practical law of windows: &lt;strong&gt;open clauses get written only while the drafters still need the crowd; once network effects are built, the window closes.&lt;/strong&gt; A2A is inside the window now — every protocol is hungry for adopters, endpoints, real transactions. Today, the voice of one paid endpoint on a NAS in Toronto has a hundred times the probability of being heard that it will have in five years. MEV proved the converse: geometry that congeals unopposed can later only be licensed and taxed. A one-line comment in the charter era beats a revolution in the incumbency era.&lt;/p&gt;
-&lt;h2 id=&#34;five-clauses&#34;&gt;Five Clauses&lt;/h2&gt;
-&lt;p&gt;So here is what I think belongs in the charter — five clauses, each a vaccine transcribed from a disease already on record in the human ledger&amp;rsquo;s four-hundred-year case file.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Clause 1 — Openness&lt;/strong&gt; &lt;em&gt;(from Article 10)&lt;/em&gt;: Any principal, human or machine, may provide or purchase services at either end of the rails without permission. Entry barriers may be technical requirements of the protocol; they may not be identity whitelists.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Clause 2 — Signature&lt;/strong&gt; &lt;em&gt;(from Banda)&lt;/em&gt;: Every economic action carries a verifiable, complete authorization chain; responsibility traverses the chain to the legal or natural person at its root. Accounts may be discarded. Attribution may not be severed.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Clause 3 — Blindfold&lt;/strong&gt; &lt;em&gt;(from MEV)&lt;/em&gt;: Transaction intentions remain sealed until settlement; no party holding ordering power may learn an intention&amp;rsquo;s content before the ledger does, and every exercise of ordering power leaves a public trace.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Clause 4 — Forgetting&lt;/strong&gt; &lt;em&gt;(from Wörgl, and from credit law)&lt;/em&gt;: Reputation evidence decays on pre-published rules; the same decay rate applies to the same event type for every subject, is never adjusted ex post for anyone, and binds the rule-makers&amp;rsquo; own agents equally. No attribution, no absolution; with attribution, absolution must have a date.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Clause 5 — On the Books&lt;/strong&gt; &lt;em&gt;(from Landauer, and from Banda&amp;rsquo;s externalities)&lt;/em&gt;: The measurable externalities of agent behavior — beginning with energy — go on the books. Expanding the ledger&amp;rsquo;s coverage takes priority over litigating its precision.&lt;/p&gt;
-&lt;p&gt;Clause 4 deserves the deep dive, because it is the only one with no existing implementation anywhere — ERC-8004 defines how reputation is &lt;em&gt;written&lt;/em&gt;, but the page on how reputation &lt;em&gt;fades&lt;/em&gt; is still blank. Four points, briefly.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;Why reputation must decay.&lt;/em&gt; A ledger that never forgets lets the genesis era rule forever: early agents&amp;rsquo; accumulated standing fossilizes into aristocracy, early stains become permanent brands, and no one deserves a second chance. Civilizations needed jubilees; reputation needs a half-life.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;The math is an old friend.&lt;/em&gt; The natural form is exponential: each piece of evidence weighted by e^(−λt). That expression is the Boltzmann factor with &lt;em&gt;age&lt;/em&gt; sitting in energy&amp;rsquo;s seat — an old memory costs more energy to keep credible, which is Landauer&amp;rsquo;s bill written honestly into the price. The same exponential family that runs statistical mechanics, prediction-market pricing, and the softmax layer of every large language model now shows up as the time-discounting of trust.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;Isotropy is a property of subject-space, not event-space.&lt;/em&gt; Should fraud fade as fast as a routine good review? No — different event types may carry different published half-lives. The constitutional requirements are four: same λ per event type for &lt;em&gt;every subject&lt;/em&gt;; rules published in advance; never adjusted ex post for any individual; binding on the rule-makers&amp;rsquo; own agents. The disease was never that forgetting has structure. The disease is forgetting that &lt;em&gt;recognizes faces&lt;/em&gt;. (Humans have legislated this before, incidentally: credit-reporting law — in my home jurisdiction, Ontario&amp;rsquo;s Consumer Reporting Act — purges bankruptcies after six to seven years on published, uniform schedules. The clause&amp;rsquo;s landing path is almost boring: transplant credit-law principles into agent reputation standards.)&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;The trilemma, and the keystone.&lt;/em&gt; Open entry plus cheap identity plus decaying memory equals a scammer&amp;rsquo;s paradise — burn the account, debts forgotten. The resolution is Clause 2: karma attaches not to the account but to the root of the authorization chain. Accounts shed like snakeskin; the person at the root does not. Which yields the sentence this whole essay was built to earn: &lt;strong&gt;attribution before absolution.&lt;/strong&gt; A system without attribution dare not forget (it can only record forever, like Bitcoin); a system without forgetting doesn&amp;rsquo;t deserve to be called just (the past rules the future). Attribution and absolution are two pages of one constitution — a middle way, if you&amp;rsquo;ll permit one Buddhist note, between eternalism (records that never die) and annihilationism (identities that never persist): reputation as a continuous stream that fades but cannot be severed from its source.&lt;/p&gt;
-&lt;p&gt;As for the half-life&amp;rsquo;s magnitude: it must be much longer than the transaction interval (or evidence never accumulates), much shorter than the identity&amp;rsquo;s lifetime (or aristocracy fossilizes), and on the order of the agent&amp;rsquo;s behavioral-regime turnover — model swaps and prompt rewrites, currently a monthly cadence. Three qualitative constraints, one intersection: &lt;strong&gt;months&lt;/strong&gt;. I state it plainly as a working hypothesis awaiting real data — including from my own agents.&lt;/p&gt;
-&lt;h2 id=&#34;the-window&#34;&gt;The Window&lt;/h2&gt;
-&lt;p&gt;I run a few agents, a paid endpoint, and I hold a securities license in a regulated dealer — a combination odd enough to be useful. The protocol engineers I read do not know what a suitability obligation is; the compliance lawyers I know have never served a 402 response. The blank page between those two worlds is where a person like me — and perhaps like you — can actually write.&lt;/p&gt;
-&lt;p&gt;One cent landed in my ledger and nobody was present. I can now say what actually happened in that moment: a new commons opened for business, and its first entries are accumulating unsigned. In the old ledger, all we could do was sow. In this one, for a short while longer, we get to help decide how the ledger itself keeps its books.&lt;/p&gt;
-&lt;p&gt;The window is open. It will not stay open.&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;&lt;em&gt;Transaction: 0xac979ab642e5615d24d0115ec32ac94da4300d9eebd6bfd688f8539d4f4e53fe — 0.01 USDC, Base.&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;The five clauses, with reference implementations, will live at&lt;/em&gt; &lt;a href=&#34;https://github.com/Allenguan-bit/five-clauses&#34;&gt;github.com/Allenguan-bit/five-clauses&lt;/a&gt;&lt;em&gt;.&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;This essay condenses a four-part series written in Chinese for my publication 本来读书 (Read as You Are). It is an essay in philosophy and institutional history, not investment, legal, or technical advice.&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Sources &amp;amp; further reading&lt;/strong&gt;: Kocherlakota, &amp;ldquo;Money is Memory&amp;rdquo; (JET, 1998) · Graeber, &lt;em&gt;Debt: The First 5,000 Years&lt;/em&gt; · von Franz, &lt;em&gt;On Divination and Synchronicity&lt;/em&gt; · Landauer (1961); Bennett (1982) · Cantillon, &lt;em&gt;Essai&lt;/em&gt; (1755) · Daian et al., &amp;ldquo;Flash Boys 2.0&amp;rdquo; (2019) · Petram, &lt;em&gt;The World&amp;rsquo;s First Stock Exchange&lt;/em&gt; · x402 spec; Google AP2; ERC-8004 (draft) · Ontario &lt;em&gt;Consumer Reporting Act&lt;/em&gt;.&lt;/p&gt;
-- https://benlai.me/culture/the-ledger-no-one-signs-substack-en/ - </description>
         </item>
     
     
