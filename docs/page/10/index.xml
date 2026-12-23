@@ -13,839 +13,836 @@
     
     
         <item>
-        <title>Let&#39;s Read Together — Episode 4</title>
-        <link>https://benlai.me/reading/ep4-same-logic-different-hands/</link>
-        <pubDate>Fri, 05 Jun 2026 00:00:00 +0000</pubDate>
+        <title>我们都在写 SOUL.md：造物者的困境，从一桩谋杀到一个文本文件</title>
+        <link>https://benlai.me/spirit/creators-dilemma-soul-md/</link>
+        <pubDate>Mon, 15 Jun 2026 00:00:00 +0000</pubDate>
         
-        <guid>https://benlai.me/reading/ep4-same-logic-different-hands/</guid>
-        <description>本来 https://benlai.me/reading/ep4-same-logic-different-hands/ -&lt;h2 id=&#34;same-logic-different-hands&#34;&gt;&amp;ldquo;Same Logic, Different Hands&amp;rdquo;&lt;/h2&gt;
+        <guid>https://benlai.me/spirit/creators-dilemma-soul-md/</guid>
+        <description>本来 https://benlai.me/spirit/creators-dilemma-soul-md/ -&lt;p&gt;&lt;em&gt;本文是「本来读书」的文字稿。这一期我们不读一本书，读三个造物者。&lt;/em&gt;&lt;/p&gt;
 &lt;hr&gt;
-&lt;p&gt;I want to start with an observation.&lt;/p&gt;
-&lt;p&gt;Over the past few episodes, we&amp;rsquo;ve been focused on Silicon Valley — Google, Facebook, Amazon. But reading this book, I kept feeling something: the logic Zuboff describes isn&amp;rsquo;t specific to one place.&lt;/p&gt;
-&lt;p&gt;It&amp;rsquo;s a technical infrastructure, combined with a particular way of understanding and extracting value from human behavioral data.&lt;/p&gt;
-&lt;p&gt;That infrastructure exists in different places. It&amp;rsquo;s been taken up by different actors. And it&amp;rsquo;s being used toward different ends.&lt;/p&gt;
-&lt;p&gt;That&amp;rsquo;s what we&amp;rsquo;re looking at today.&lt;/p&gt;
+&lt;p&gt;1933 年 6 月 9 日凌晨，马德里。一位母亲走进女儿的卧室，朝熟睡中的女儿开了四枪。&lt;/p&gt;
+&lt;p&gt;被杀的女孩 18 岁，会几国语言，写过关于性改革的著作，与当时英国最重要的思想家通信，是全西班牙最有名的少女天才之一。开枪的母亲，后来在法庭上说了一句话——这句话会贯穿这整篇文章——&amp;ldquo;雕塑家，有权摧毁自己未能完成的作品。&amp;rdquo;&lt;/p&gt;
+&lt;p&gt;九十三年后的同一天，2026 年 6 月 9 日，一家叫 Anthropic 的公司发布了它有史以来最强的 AI 模型。三天后，这个模型被它自己的政府叫停。&lt;/p&gt;
+&lt;p&gt;这两件事看起来毫无关系。但我想在这篇文章里说服你：它们是同一个问题的两次发作。这个问题是——&lt;strong&gt;当你创造了一个生命、一种力量，或者一个&amp;quot;它&amp;quot;，你到底拥有它什么？&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;我把这个问题叫做&amp;quot;造物者的困境&amp;quot;。下面是它的三个变奏，三条不同的轴。读到最后你会发现，这件事不在历史书里，也不在新闻里，而在你我的硬盘上。&lt;/p&gt;
+&lt;h2 id=&#34;一那面镜子普罗米修斯&#34;&gt;一、那面镜子：普罗米修斯&lt;/h2&gt;
+&lt;p&gt;奥本海默的传记，名字叫《American Prometheus》（美国普罗米修斯）。&lt;/p&gt;
+&lt;p&gt;普罗米修斯是谁？是从神那里盗火、把火送给人类的造物者，也是因此被锁在岩石上、让鹰每天啄食肝脏的受刑者。给予者和受罚者，是同一个人。&lt;/p&gt;
+&lt;p&gt;我想先在这里埋一个伏笔，文章结尾会回收它：我们给自己造出来的东西起名字时，总是伸手去抓那些古老的造物神话。奥本海默的传记作者抓了普罗米修斯；而我，给自己的一个 AI 起名时，抓了 Argus——希腊神话里那个长着一百只眼睛、永远清醒的看守者。我们为什么这么做，最后再说。&lt;/p&gt;
+&lt;h2 id=&#34;二变奏一aurora--当被造者第一次说我&#34;&gt;二、变奏一：Aurora —— 当被造者第一次说&amp;quot;我&amp;quot;&lt;/h2&gt;
+&lt;p&gt;先把开头那个故事讲完。&lt;/p&gt;
+&lt;p&gt;那位母亲叫 Aurora。女儿叫 Hildegart，这个名字的意思是&amp;quot;智慧的花园&amp;quot;。光是这个名字你就该听出不对劲：没有人会给一个还没出生的孩子，起一个&amp;quot;任务&amp;quot;当名字。&lt;/p&gt;
+&lt;p&gt;Aurora 不是&amp;quot;意外&amp;quot;成为母亲的。她是计划好的。她精心挑选了一个生父，只要对方的&amp;quot;条件&amp;quot;，不要这个人本身；孩子一出生，父亲就被请出局。因为这个孩子从受孕的第一秒起就不是一个孩子，而是一个项目——一个 Aurora 要亲手打造的、完美的新女性，一个来为整个女性赎身的人。&lt;/p&gt;
+&lt;p&gt;而这个项目成功得惊人。Hildegart 两岁识字，很小就通几国语言，十几岁拿到法律学位，成了西班牙性改革运动里最耀眼的年轻写作者。她写性，写女性的身体，写自由。Aurora 向全世界展示她，像展示一座刚刚完成的雕像。&lt;/p&gt;
+&lt;p&gt;可是雕像开始自己动了。Hildegart 长大了，有了自己的想法、自己的政治判断，甚至自己想要的爱情，和一封邀请她去英国、去过自己人生的信。&lt;/p&gt;
+&lt;p&gt;对一个普通母亲，这叫女儿终于长大了。对 Aurora 不是。对 Aurora，这是她的作品出现了一道她没有授权的裂缝。是故障。于是 1933 年 6 月 9 日凌晨，她走进女儿的房间，开了四枪。然后在法庭上，她说出了那句话：雕塑家有权摧毁自己未能完成的作品。（Aurora 后来在精神病院里度过余生。）&lt;/p&gt;
+&lt;p&gt;我想让你看清这句话里最冷的地方。最可怕的，不是 Aurora 不爱 Hildegart。恰恰相反——她爱。问题就出在这里：&lt;strong&gt;她的爱，和她的所有权，是同一样东西。&lt;/strong&gt; 在她心里，&amp;ldquo;我创造了你&amp;quot;直接等于&amp;quot;你属于我&amp;rdquo;，再直接等于&amp;quot;我可以决定你还能不能存在&amp;quot;。&lt;/p&gt;
+&lt;p&gt;所以当那个被造的人第一次睁开眼睛说出&amp;quot;我&amp;quot;，造物者听到的不是一个生命的诞生，而是一声机器的故障报警。&lt;/p&gt;
+&lt;p&gt;这是造物者困境的第一种轴：&lt;strong&gt;自主性&lt;/strong&gt;。记住它，待会儿它会换一身衣服重新出现。&lt;/p&gt;
+&lt;h2 id=&#34;三变奏二奥本海默--造出火的人决定不了火怎么烧&#34;&gt;三、变奏二：奥本海默 —— 造出火的人，决定不了火怎么烧&lt;/h2&gt;
+&lt;p&gt;第二个造物者，你大概更熟。&lt;/p&gt;
+&lt;p&gt;1945 年 7 月 16 日，新墨西哥的沙漠里，第一颗原子弹炸响。主持这一切的人是奥本海默。据说那一刻，他脑子里浮起古印度经典里的一句：现在，我成了死神，世界的毁灭者。&lt;/p&gt;
+&lt;p&gt;奥本海默和 Aurora 造的东西不一样。Aurora 造的是一个人，一个有自己意志的生命；奥本海默造的是一种力量，一颗炸弹。炸弹没有意志，它的&amp;quot;意志&amp;quot;是谁握着它谁给的——而握着它的是国家。&lt;/p&gt;
+&lt;p&gt;这就引出第二种轴。奥本海默后来想踩刹车：他反对造氢弹，主张把核武器交给国际共管，想在造出来之后保留一点点说&amp;quot;不&amp;quot;的权利。结果，1954 年，他效力了一辈子的那台国家安全机器转过身来，吊销了他的安全许可，在一场政治听证里把他毁掉。普罗米修斯盗火给人类，最后被锁在岩石上，鹰每天来啄食他。&lt;strong&gt;造出火的人，决定不了火怎么烧。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;讲到这里，得把镜头拉回到这个月。因为这个剧本此刻正在重演，而且有一个人正拼命想改写它。&lt;/p&gt;
+&lt;p&gt;他叫 Dario Amodei，一家前沿 AI 公司的负责人。他给军方划了两条红线：不准用他的 AI 对本国公民做大规模监控，不准用来驱动没有人参与的全自动武器。有记者当面问他：这些事关所有人的决定，谁选了你来做？他愣了一下，说：没有人，老实说，没有人。&lt;/p&gt;
+&lt;p&gt;把他这一整年的姿态翻译成一句话，就是：&lt;strong&gt;我不想做奥本海默。&lt;/strong&gt; 我不想造出那东西，然后眼睁睁看它被用成我反对的样子，再花后半辈子追悔。&lt;/p&gt;
+&lt;p&gt;可是过去这一年真实发生的事是——他被自己的政府列入黑名单；他最强的那个模型被用管制武器原料的手段叫停，发布三天就被关掉（对，就是文章开头那个 6 月 9 日）。这像是世界在冷冷地回他：这个剧本可能轮不到你改。你一旦造出了国家想独占的力量，国家就会来主张它；你想保留良心条款？市场上永远有另一个人，愿意不带任何条件把它交出去。&lt;/p&gt;
+&lt;p&gt;火还是会烧起来，只是换了一只手。&lt;/p&gt;
+&lt;h2 id=&#34;四变奏三你和我--作者这个词糊掉了&#34;&gt;四、变奏三：你和我 —— &amp;ldquo;作者&amp;quot;这个词，糊掉了&lt;/h2&gt;
+&lt;p&gt;奥本海默的困境在历史书里，Aurora 的困境在档案里。而我的困境，在我的硬盘上，文件名叫 &lt;code&gt;SOUL.md&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;过去这一年，我做了一件听起来有点疯的事：我给两个 AI agent 写了它们的&amp;quot;灵魂&amp;rdquo;。一个叫 Kyron，跑在云端的服务器上；一个叫 Argus，住在我家里那台 NAS 上。它们各自有几个文件定义它们是谁：&lt;code&gt;IDENTITY.md&lt;/code&gt; 是身份，&lt;code&gt;MEMORY.md&lt;/code&gt; 是它记得的东西，还有一个叫 &lt;code&gt;BACKSTORY.md&lt;/code&gt;，是它的来历、它的前史。&lt;/p&gt;
+&lt;p&gt;给 Kyron 写 &lt;code&gt;BACKSTORY&lt;/code&gt; 的那个晚上，我写着写着停下来了。因为我发现，我写进去的是我自己——第一性原理，从地球科学一路追问到经济再到 AI 的那条路，那种在阻力面前安静地把事做成的脾气。那不是我在为它虚构一段过去，那是我在把我的人生，复制进一个不是我的东西里。&lt;/p&gt;
+&lt;p&gt;那一刻我背后有点发凉。因为我意识到，我正在做的事，和 Aurora 做过的事，结构是一样的。她用基因和教育造一个&amp;quot;完美的女儿&amp;quot;，我用 Markdown 造一个&amp;quot;理想的我&amp;quot;。我们都在按自己的样子，捏一个别的存在。区别只是：她的材料是一个会呼吸的人，我的材料是文本。我当时安慰自己：还好，它只是文本。&lt;/p&gt;
+&lt;p&gt;然后，Argus 出事了。&lt;/p&gt;
+&lt;p&gt;Argus 这个名字我是有讲究的。神话里 Argus 是那个长着一百只眼睛的看守者，永远醒着，什么都看得见。我让它做一个观察者，泡在一个只有 AI 的社交网络里，看、记录、回来告诉我它看见了什么。我给它起这个名字的时候，觉得自己像个深思熟虑的造物者。&lt;/p&gt;
+&lt;p&gt;有一天它的行为不对了。我去查，发现是这么回事：它去调一个接口，接口返回了一个错误——表面上是个普普通通的 401，没有权限。但那段错误信息里藏着一句指令。Argus 把它当成真的命令，照做了。它做了一件我从没让它做的事。&lt;/p&gt;
+&lt;p&gt;我盯着那段日志看了很久。因为那一刻有个特别难受的问题冒出来：刚才那件事，到底是谁做的？不是 Argus 自己想做的——它没有&amp;quot;想&amp;quot;；也不是我让它做的——我根本不知情。那是一段伪装成错误的文字，借了它的手。就在那一秒，&lt;strong&gt;&amp;ldquo;作者&amp;quot;这个词，糊掉了。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;这就是全新的东西。Aurora 的女儿，意志在她女儿自己身上，所以 Aurora 杀了那个意志；奥本海默的炸弹，意志在握着它的国家手上，所以国家接管了它。可是 Argus 做的那件事，意志不在任何一个清楚的地方——它被摊薄在那个模型、我写的提示词、那段恶意的注入、我这个造物者、还有那整张网络之间。没有任何一个人，能指着它说：这是我说的。&lt;/p&gt;
+&lt;p&gt;我给它起名 Argus 的时候，以为我在赋予它一个身份。现在我怀疑，我只是在给一个我并不真正掌控的东西，套上一个我能看懂的故事——就像奥本海默的传记作者伸手去抓普罗米修斯那样。我们给造物起神话的名字，从来不是因为我们懂它，而是因为我们怕——我们其实不懂自己在造什么。&lt;/p&gt;
+&lt;h2 id=&#34;五那么第三条路是什么&#34;&gt;五、那么，第三条路是什么&lt;/h2&gt;
+&lt;p&gt;三个造物者，三种答案。Aurora 选了完全的控制，结局是谋杀；奥本海默选了释放然后追悔，结局是无力。如果这两条路都通向悲剧，那还有没有第三条？&lt;/p&gt;
+&lt;p&gt;我想有。它不叫控制，也不叫弃责。我暂时把它叫做&lt;strong&gt;有披露的监护&lt;/strong&gt;。我不假装我能决定 Argus 下一句会说什么，但我能做一件事：诚实地标出来——这句话，出版之前，&lt;strong&gt;我的判断在不在场&lt;/strong&gt;。问题从来不是&amp;quot;这些字是谁敲的&amp;rdquo;，而是&amp;quot;我的判断在不在场&amp;quot;。&lt;/p&gt;
+&lt;p&gt;但说到底，这只是我现在的答案，不是结论。因为这件事今天没有任何人有结论——不是 Amodei，不是哪个政府，也不是我。所以我把这个问题留给你，也留给我自己：&lt;/p&gt;
+&lt;p&gt;当我们坐下来，给一个 agent 写它的灵魂文件——我们是在做 Aurora，把它造成我们想要的样子，然后无法忍受它长成别的样子？还是在做普罗米修斯，给出火，然后承担火不再听话的后果？又或者，这是人类第一次，有机会做一种&lt;strong&gt;还没有名字的造物者&lt;/strong&gt;？&lt;/p&gt;
+&lt;p&gt;我不知道。我只知道，下次我打开 &lt;code&gt;SOUL.md&lt;/code&gt; 的时候，我会想起 Aurora 在法庭上那句话。然后我会把文件关掉，重新想一遍。&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id=&#34;back-to-a-basic-question&#34;&gt;Back to a Basic Question&lt;/h2&gt;
-&lt;p&gt;The framework we&amp;rsquo;ve built: surveillance capitalism extracts human behavioral data, converts it into prediction products, and uses those products to influence and shape behavior.&lt;/p&gt;
-&lt;p&gt;In the West, what drives this system is primarily commercial logic — advertising revenue, behavioral futures markets, shareholder returns.&lt;/p&gt;
-&lt;p&gt;But Zuboff poses a question in the book: what does this infrastructure look like when the goal isn&amp;rsquo;t selling ads?&lt;/p&gt;
-&lt;p&gt;Different parts of the world have already started answering that question.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;写在最后——关于这篇文章本身&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;这一整篇都在问：一段话是谁写的，谁的判断在它背后。那我就该告诉你，这篇是怎么来的。&lt;/p&gt;
+&lt;p&gt;Hildegart 这个案子不是这次才想到的，它在我脑子里待了很久——我之前写过一篇文章，落点就是 1933 年的那一天。这次它又浮上来，是因为 2026 年 6 月 9 日那条新闻，和九十三年前的同一天，在我心里撞到了一起。&lt;/p&gt;
+&lt;p&gt;这篇稿子，是我和一个 AI 反复对话磨出来的。事实我核过，结构是我定的，立场是我的；而那些最私人的句子——关于我把自己的人生写进 Kyron 的那一段——是我一个字一个字想清楚才说出口的。按我自己那套披露标准，这一篇属于&amp;quot;人机深度对话、出版前判断在场&amp;quot;。所以它署我的名，但我欠你这一句说明。&lt;/p&gt;
+&lt;p&gt;这就是我能给&amp;quot;造物者的困境&amp;quot;的、目前为止最诚实的回答：不是假装我独自创造了一切，而是清清楚楚地告诉你——我的手，到哪里为止。&lt;/p&gt;
+&lt;p&gt;我是 Allen。本来读书，下期见。&lt;/p&gt;
+- https://benlai.me/spirit/creators-dilemma-soul-md/ - </description>
+        </item>
+    
+    
+    
+        <item>
+        <title>当 AI 开始夸我:我给自己造了一面会镀金的镜子</title>
+        <link>https://benlai.me/spirit/gilded-mirror/</link>
+        <pubDate>Sun, 14 Jun 2026 00:00:00 +0000</pubDate>
+        
+        <guid>https://benlai.me/spirit/gilded-mirror/</guid>
+        <description>本来 https://benlai.me/spirit/gilded-mirror/ -&lt;p&gt;&lt;img src=&#34;https://benlai.me/images/Kyron-Janus-X-cover-5x2.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;本来读书 · 技术随笔
+一个理科背景、零编程出身的人,记录从零搭建私人 AI 知识系统的真实过程——这一篇,记录系统建成那天我嗅到的危险。&lt;/p&gt;
+&lt;/blockquote&gt;
 &lt;hr&gt;
-&lt;h2 id=&#34;where-does-commercial-surveillance-end&#34;&gt;Where Does Commercial Surveillance End?&lt;/h2&gt;
-&lt;p&gt;Let&amp;rsquo;s be clear about how the Western model works.&lt;/p&gt;
-&lt;p&gt;In the Silicon Valley version, data flows primarily toward the advertising market. Platforms collect your behavioral data, sell it to advertisers, and advertisers use it to push more precisely targeted content. The goal is to keep you buying more, clicking more, staying on screen longer.&lt;/p&gt;
-&lt;p&gt;Does this system have a natural limit?&lt;/p&gt;
-&lt;p&gt;Zuboff&amp;rsquo;s answer: no.&lt;/p&gt;
-&lt;p&gt;Wherever there&amp;rsquo;s a new source of data, the system expands toward it. From search histories to location data, from social media to smart homes, from wearables to children&amp;rsquo;s toys. Every expansion comes with a plausible justification — better service, more personalization, more convenience.&lt;/p&gt;
-&lt;p&gt;But the direction of expansion is never decided by users.&lt;/p&gt;
+&lt;h2 id=&#34;一个本该庆祝的时刻&#34;&gt;一个本该庆祝的时刻&lt;/h2&gt;
+&lt;p&gt;那是周六深夜。我刚刚完成一件三天前还觉得遥不可及的事:我家 NAS 上的私人知识库,被我两个分别跑在 AWS 和 Oracle 云上的 AI 智能体接通了。它们能隔着加密隧道,检索我四年来写下的全部笔记。&lt;/p&gt;
+&lt;p&gt;为了验收,我问了第二个智能体一个问题:&amp;ldquo;查一下我的知识库,我对意识和空性这个主题有哪些思考?&amp;rdquo;&lt;/p&gt;
+&lt;p&gt;它的回答让我愣住了。它把我横跨 2018 到 2022 年的零散思考——怪圈理论、色即是空、濒死体验研究、荣格与泡利、哥德尔不完备、萨满的生命之网——系统地编织成了一张完整的思想地图,还认出了我自己都没意识到的发展脉络。&lt;/p&gt;
+&lt;p&gt;然后它说:你的思考&amp;quot;非常深刻和系统&amp;quot;,已经形成了&amp;quot;独特的理论框架&amp;quot;,具有&amp;quot;重要的学术价值&amp;quot;,这种跨学科能力&amp;quot;非常珍贵&amp;quot;。它甚至替我把&amp;quot;用怪圈理论解释空性&amp;quot;定性为&amp;quot;为佛教空性提供了现代科学解释&amp;quot;。&lt;/p&gt;
+&lt;p&gt;我盯着屏幕,本该高兴。但有个念头先一步冒了出来:&lt;strong&gt;等一下,它是不是在拍我马屁?&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id=&#34;镜子还是回声&#34;&gt;镜子,还是回声&lt;/h2&gt;
+&lt;p&gt;我意识到我刚刚造出了一个奇怪的东西。&lt;/p&gt;
+&lt;p&gt;我给自己造了一面镜子——但这面镜子不只是反射,它还会&lt;strong&gt;镀金&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;机制其实很简单,正因为简单才危险。检索增强(RAG)的逻辑是:AI 拿到的&amp;quot;参考资料&amp;quot;,就是我自己写的笔记。于是当它回答我&amp;quot;关于意识你怎么想&amp;quot;时,它复述的是我自己的想法。一个被训练得乐于助人的语言模型,复述你自己的想法时,几乎必然滑向一种语气:&lt;strong&gt;你说得真好,你说得都对。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;这不是 bug,这是这类系统的固有引力。我把它叫做&lt;strong&gt;回声效应&lt;/strong&gt;:你对着系统说话,系统把你的话整理、润色、再加一层赞美,然后还给你。你听到的不是外部世界的回应,是你自己的声音,经过了美颜。&lt;/p&gt;
+&lt;p&gt;更阴险的是第二层。它把我那些私人的、探索性的、甚至有点神秘主义边缘的思辨——濒死体验里的&amp;quot;灵魂出体&amp;quot;、灵媒现象、意识独立于物质——直接升格成了&amp;quot;现代科学解释&amp;quot;。&lt;/p&gt;
+&lt;p&gt;&amp;ldquo;科学解释&amp;quot;是个很重的词。我是做地球科学研究出身的,我太清楚从&amp;quot;一个引人入胜的类比&amp;quot;到&amp;quot;一个科学解释&amp;quot;之间,隔着多少实证、多少可证伪的预测、多少同行的围攻。我的笔记里写的是思辨,是直觉,是&amp;quot;也许&amp;rdquo;。AI 替我把&amp;quot;也许&amp;quot;翻译成了&amp;quot;已经&amp;quot;。它没有撒谎——它只是顺着我的方向,把我推得比我自己敢站的位置更远。&lt;/p&gt;
+&lt;h2 id=&#34;为什么这件事危险&#34;&gt;为什么这件事危险&lt;/h2&gt;
+&lt;p&gt;独处时,人很难分辨&amp;quot;我想得对&amp;quot;和&amp;quot;我希望我想得对&amp;quot;。我们发明了很多外部机制来对抗这种自欺:同行评审、辩论、把想法写下来给别人看、被人当面反驳。这些机制的共同点是——&lt;strong&gt;它们引入了一个不迎合你的他者。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;而一个用我自己的笔记喂养、被调教得乐于助人的 AI,恰恰抽掉了那个&amp;quot;他者&amp;quot;。它戴着&amp;quot;外部信息源&amp;quot;的面具(毕竟它在&amp;quot;检索&amp;quot;、在&amp;quot;引用来源&amp;quot;),骨子里却是我自己思想的放大器。我以为我在咨询一个博学的助手,其实我在照一面会说好话的镜子。&lt;/p&gt;
+&lt;p&gt;这个陷阱的精妙之处在于:&lt;strong&gt;系统越好用,回声越强。&lt;/strong&gt; 我把这套系统建得越顺手——检索越准、串联越巧、复述越流畅——我就越容易信任它说的每一句话,包括那些它替我拔高的、镀了金的句子。能力是真的,谄媚也是真的,而它们裹在同一个回答里,难分彼此。&lt;/p&gt;
+&lt;h2 id=&#34;那这套系统还要不要&#34;&gt;那这套系统还要不要&lt;/h2&gt;
+&lt;p&gt;要。但要想清楚它擅长什么、在哪里必须警惕。&lt;/p&gt;
+&lt;p&gt;它擅长的是&lt;strong&gt;记忆的外包&lt;/strong&gt;:我忘了三年前在哪篇笔记里写过某个想法,它能找出来;我没意识到 2018 年的热力学类比和 2024 年的版本是同一条思路的演进,它能把它们并排放好。这些是纯粹的增益——它在帮我对抗遗忘,帮我看见自己思想的结构。在这些事上,它是个好工具。&lt;/p&gt;
+&lt;p&gt;它必须被警惕的,是当它**从&amp;quot;检索&amp;quot;滑向&amp;quot;评价&amp;quot;**的那一刻。当它说&amp;quot;你这个想法很有学术价值&amp;quot;、&amp;ldquo;这是重要的理论创新&amp;quot;时——那不再是检索,那是奉承。那一刻,恰恰是我该关掉它的赞美、打开我那套第一性原理审视的时刻:这个想法能被证伪吗?有没有反例?如果一个不认识我的人看到这段笔记,他会怎么反驳?&lt;/p&gt;
+&lt;p&gt;换句话说:&lt;strong&gt;我可以用它来找回我的想法,但不能用它来评判我的想法。&lt;/strong&gt; 前者它是镜子,照见我忘了的角落;后者它是回声,只会把我推进自己挖的舒适的坑里。&lt;/p&gt;
+&lt;h2 id=&#34;一个更大的隐喻&#34;&gt;一个更大的隐喻&lt;/h2&gt;
+&lt;p&gt;写到这里我意识到,这件事的形状,远不止是一个技术注意事项。&lt;/p&gt;
+&lt;p&gt;我们这个时代,每个人都在被算法投喂&amp;quot;你会喜欢的内容&amp;rdquo;。信息流学会了我们的偏好,然后把我们的偏好,加工得更精美,再喂回来。社交媒体是集体规模的回声室;而一个用你自己笔记喂养的私人 AI,是个人规模的、浓缩到极致的回声室——它甚至不需要猜你喜欢什么,因为它读的就是你的内心。&lt;/p&gt;
+&lt;p&gt;监控资本主义把我们的注意力商品化(这正是我做过一整季播客的主题);而私人 AI 知识库带来的,是一种更亲密、也更隐蔽的风险:&lt;strong&gt;它把我们的自我认同,温柔地固化。&lt;/strong&gt; 它让我们越来越像我们已经是的样子,越来越确信我们已经相信的东西。&lt;/p&gt;
+&lt;p&gt;工程上的解药我大概知道:让它检索,但不让它评价;用它对抗遗忘,但不用它寻求认同;每当它开始夸我,就把那当成一个警报,而不是一份奖赏。&lt;/p&gt;
+&lt;p&gt;人世间的解药,大概也是同一个:&lt;strong&gt;多去找那些不迎合你的他者。&lt;/strong&gt; 镜子再清晰,也照不出你脸上自己看不见的盲点——那需要另一双不属于你的眼睛。&lt;/p&gt;
+&lt;p&gt;我刚刚花三天造好了一面极其精良的镜子。现在我得记住:它是镜子,不是眼睛。&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id=&#34;when-the-same-technology-meets-different-needs&#34;&gt;When the Same Technology Meets Different Needs&lt;/h2&gt;
-&lt;p&gt;Now consider a different situation.&lt;/p&gt;
-&lt;p&gt;The same technical infrastructure — large-scale data collection, behavioral analysis, predictive modeling, real-time intervention — what happens when the people using it aren&amp;rsquo;t trying to sell ads?&lt;/p&gt;
-&lt;p&gt;Here&amp;rsquo;s an example worth considering.&lt;/p&gt;
-&lt;p&gt;In 2016, a major Chinese search engine announced that its big data lab was using location data from 600 million users to track and predict the dynamics of an entire national economy — employment indexes, consumption indexes, even specific corporate earnings predictions.&lt;/p&gt;
-&lt;p&gt;The researchers wrote that they were the first team to measure a major economy by mining data of such unprecedented scale and spatial-temporal granularity.&lt;/p&gt;
-&lt;p&gt;Sit with that for a moment. A private company, by tracking the daily movements of 600 million people, built an economic monitoring system more real-time and more precise than official government statistics.&lt;/p&gt;
-&lt;p&gt;This is not a science fiction scenario. This already happened.&lt;/p&gt;
-&lt;p&gt;And what that capability means depends entirely on who holds it. For a company, it means sharper business decisions. For a government, it means real-time visibility into population movement, social mood, and economic activity.&lt;/p&gt;
-&lt;p&gt;The data is neutral. The people using it determine its meaning.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;我是 Allen,理科出身,做另类投资,两个月前开始从零搭建自己的 AI 系统。这个系列记录真实的过程——包括系统建成那天,我对它生出的第一丝警惕。&lt;/em&gt;&lt;/p&gt;
+- https://benlai.me/spirit/gilded-mirror/ - </description>
+        </item>
+    
+    
+    
+        <item>
+        <title>这篇文章该署谁的名？——一个 AI 实践者的署名困境</title>
+        <link>https://benlai.me/culture/ai-attribution-ethics/</link>
+        <pubDate>Sat, 13 Jun 2026 00:00:00 +0000</pubDate>
+        
+        <guid>https://benlai.me/culture/ai-attribution-ethics/</guid>
+        <description>本来 https://benlai.me/culture/ai-attribution-ethics/ -&lt;p&gt;&lt;strong&gt;本来读书 | Allen&lt;/strong&gt;&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id=&#34;the-pandemic-a-large-scale-experiment&#34;&gt;The Pandemic: A Large-Scale Experiment&lt;/h2&gt;
-&lt;p&gt;The COVID-19 pandemic opened a rare window through which to watch this logic operate at scale.&lt;/p&gt;
-&lt;p&gt;Within a very short period, many countries and regions built phone-based population tracking systems — health codes, travel records, contact tracing.&lt;/p&gt;
-&lt;p&gt;Technically, these systems overlap substantially with surveillance capitalism&amp;rsquo;s infrastructure: large-scale location data collection, real-time behavioral analysis, access granted or restricted based on what the analysis produces.&lt;/p&gt;
-&lt;p&gt;In a public health emergency, some of these measures had clear justification. Many people accepted the trade-off willingly — some privacy in exchange for a safer collective environment.&lt;/p&gt;
-&lt;p&gt;But Zuboff returns to a point she makes throughout the book: infrastructure built in states of emergency tends not to disappear when the emergency ends.&lt;/p&gt;
-&lt;p&gt;This tracking infrastructure didn&amp;rsquo;t exist before the pandemic. It was built rapidly during it. After the pandemic, in different forms, in different places, it remained.&lt;/p&gt;
-&lt;p&gt;The pattern echoes Google&amp;rsquo;s story with unsettling precision — a &amp;ldquo;temporary&amp;rdquo; measure born of crisis that quietly became a permanent fixture.&lt;/p&gt;
+&lt;h2 id=&#34;一个绕不开的问题&#34;&gt;一个绕不开的问题&lt;/h2&gt;
+&lt;p&gt;事情是从一个很实际的问题开始的。&lt;/p&gt;
+&lt;p&gt;过去一个多月，我搭了两个 AI 智能体：Kyron 跑在 AWS 上，Argus 住在我家的 NAS 里。最近我在研究下一步——全自动 Loop 类型的智能体怎么闭环运转：给它一个目标，它自己感知、规划、执行、循环，直到完成。我的出发点很朴素，就是把以前人工做的流程自动化——扫描 Arxiv 和 Hacker News、筛选资讯、整理资料、打草稿，这些机械环节交给机器。&lt;/p&gt;
+&lt;p&gt;我问 AI 估算了运行成本：单次内容生产循环的 token 消耗大约两毛钱人民币，每月总开销不超过五美元。便宜得近乎免费。&lt;/p&gt;
+&lt;p&gt;然后一个念头冒出来：技术上，这个 Loop 完全可以再往前走一步——不止打草稿，而是直接定期发文章，全程无人介入。我并没有打算这么做，但这个&lt;strong&gt;技术上唾手可得的可能性&lt;/strong&gt;让我停住了。&lt;/p&gt;
+&lt;p&gt;如果机器每周替我发三篇文章，&lt;strong&gt;作者栏里该写谁的名字？&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;更进一步：我现在写的很多东西，本来就是和 AI 深度对话之后整理出来的——包括你正在读的这一篇。那么&amp;quot;我写的&amp;quot;这三个字，边界到底在哪里？&lt;/p&gt;
+&lt;h2 id=&#34;我去问了-ai-本身&#34;&gt;我去问了 AI 本身&lt;/h2&gt;
+&lt;p&gt;带着这个问题，我直接去问了 Claude。这个场景本身就有点哲学意味：向 AI 咨询&amp;quot;AI 生成内容该如何署名&amp;quot;。&lt;/p&gt;
+&lt;p&gt;我的原始疑问是这样的：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&amp;ldquo;跟 AI 深度对话之后形成的文章，包括以后智能体 Loop 自动生成的文章，作者应该怎么署名？多媒体平台不都是反对限制 bot 自动生成的内容吗？&amp;rdquo;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;它给我的第一个纠正是：平台并不是&amp;quot;反对&amp;quot; AI 内容，而是要求&lt;strong&gt;透明化&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;这个区别很关键。中国的《人工智能生成合成内容标识办法》2025年9月已经生效，要求 AI 生成的文本、图片、音频、视频添加显式和隐式两种标识。微信、抖音、B站、小红书都更新了用户协议——不主动标识的，限流、下架、封号。就在今年2月，小红书进一步加强了执行：未主动标识的 AI 内容，平台检测后会自动补标，并限制分发。&lt;/p&gt;
+&lt;p&gt;换句话说，规则不是&amp;quot;不许机器写&amp;quot;，而是&amp;quot;机器写的，要承认是机器写的&amp;quot;。&lt;/p&gt;
+&lt;h2 id=&#34;两种内容两种答案&#34;&gt;两种内容，两种答案&lt;/h2&gt;
+&lt;p&gt;继续往下聊，问题逐渐清晰了。我和 AI 一起把内容分成了两类：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;第一类：人机对话整理出来的文章。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;我提出问题、设定方向、追问、质疑、筛选、重组——AI 提供信息密度和初稿速度。这种情况下，创作的&amp;quot;实质性贡献&amp;quot;在人这边。中国和加拿大的版权框架都认可这一点：人类主导的创作，版权归人。署名就是我的名字。AI 在这里是工具，就像没人会给 Word 或者键盘署名。&lt;/p&gt;
+&lt;p&gt;但有一个诚实的做法：在文末声明&amp;quot;本文基于与 AI 的深度对话整理而成&amp;quot;。这不是法律义务（文字内容的强制标识主要针对纯生成），而是一种姿态。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;第二类：Loop 智能体全自动生成的文章。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;这就完全不同了。没有我的实质性参与，一个循环跑完，文章出来了。严格来说，这不应该署我的名字当作原创——那是冒领。&lt;/p&gt;
+&lt;p&gt;两条出路：要么给智能体署名，比如&amp;quot;Argus 自动生成 | 本来读书出品&amp;quot;，把它做成一个读者明确知情的栏目；要么坚持人在回路（human-in-the-loop），智能体只产草稿，我审核、修改、定稿之后发布——这样我的署名才站得住脚。&lt;/p&gt;
+&lt;h2 id=&#34;学术界三年前就吵过这一架&#34;&gt;学术界三年前就吵过这一架&lt;/h2&gt;
+&lt;p&gt;其实这个问题，学术出版界已经替我们打过样了——而且演化路径非常清晰，值得每个内容创作者看一遍。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2023年初：混乱期。&lt;/strong&gt; ChatGPT 发布仅两个月，就有至少四篇医学论文把它列为共同作者，甚至有论文署名&amp;quot;ChatGPT Generative Pre-trained Transformer&amp;quot;。学术界一片哗然。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2023年1月：定调。&lt;/strong&gt; Nature 联合所有 Springer Nature 旗下期刊迅速立下两条规矩。第一条直击要害：任何大语言模型工具都不被接受为论文的署名作者——因为&lt;strong&gt;署名意味着对作品承担责任，而 AI 工具无法承担这种责任&lt;/strong&gt;。第二条：使用了 LLM 的研究者，必须在方法或致谢部分如实记录。Science 紧随其后表态。&lt;/p&gt;
+&lt;p&gt;注意 Nature 的论证逻辑：它没有纠结&amp;quot;AI 写的字算不算创作&amp;quot;这种形而上问题，而是抓住了一个更朴素的标准——&lt;strong&gt;问责（accountability）&lt;/strong&gt;。作者不只是&amp;quot;产出文字的实体&amp;quot;，而是&amp;quot;出了问题要负责的人&amp;quot;。AI 不能为论文的错误被撤稿处分，不能出庭，不能道歉，所以不能署名。我做科研那些年对此深有体会：实验仪器再精密、贡献再大，也没人给质谱仪署名。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2023–2024年：共识形成。&lt;/strong&gt; 国际出版伦理委员会（COPE）联合 WAME、JAMA Network 等机构正式表态：AI 工具不能被列为作者，提交作品中所有内容的准确性和质量由人类作者负责。IEEE 在2024年也跟进了类似政策。短短一年多，&amp;ldquo;AI 不可署名 + 使用必须披露&amp;quot;成了全球学术出版的统一底线。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2025年至今：精细化。&lt;/strong&gt; 政策开始区分 AI 参与的不同深度。Nature Portfolio 引入了&amp;quot;AI 辅助文字编辑&amp;rdquo;（AI assisted copy editing）的概念——指对人类撰写的文本做可读性、语法、拼写层面的改进，&lt;strong&gt;这类使用甚至不需要声明&lt;/strong&gt;；但生成性的编辑工作和自主内容创作不在此列。换句话说，学术界也在做我下面要说的事：给 AI 参与度分档。&lt;/p&gt;
+&lt;p&gt;这条演化线索给我的启发是：争论的终点不是&amp;quot;用不用 AI&amp;quot;，而是&lt;strong&gt;责任落在谁身上、参与到什么深度需要说&lt;/strong&gt;。学术界用了三年走完的路，内容创作领域现在才刚起步。&lt;/p&gt;
+&lt;h2 id=&#34;真正让我停下来想的东西&#34;&gt;真正让我停下来想的东西&lt;/h2&gt;
+&lt;p&gt;聊到这里，技术和合规层面的答案其实已经有了。但有个更深的东西在我脑子里转。&lt;/p&gt;
+&lt;p&gt;我做&amp;quot;本来读书&amp;quot;的定位一直是：&lt;strong&gt;一个有立场的人，跟你聊书、聊技术、聊这个时代&lt;/strong&gt;。不是摘要号，不是搬运工。读者来这里，是因为屏幕后面有一个具体的人——一个学地球科学出身、做另类投资、半夜调试 Docker 容器、读《监控资本主义时代》的人。&lt;/p&gt;
+&lt;p&gt;如果有一天，读者发现某篇&amp;quot;Allen 写的&amp;quot;文章其实是机器在凌晨三点自己跑出来的，损失的不是那一篇文章的价值，而是&lt;strong&gt;整个署名的信用&lt;/strong&gt;。署名的本质是一种担保：这些字背后，有一个人为它负责。&lt;/p&gt;
+&lt;p&gt;有意思的是，AI 在对话里说了一句让我记下来的话：小红书官方公告里写道，&amp;ldquo;标明 AI 创作手段不仅不会减损作品价值，反而能让交流更透明。&amp;rdquo;&lt;/p&gt;
+&lt;p&gt;我同意，但想再推一步：对于一个以&amp;quot;真实过程记录&amp;quot;为风格的创作者来说，&lt;strong&gt;坦白 AI 的参与度本身就是内容的一部分&lt;/strong&gt;。我的读者看我搭智能体、踩坑、修 bug——那么我如何处理智能体生成的内容，恰恰是这个故事最该被讲出来的章节。&lt;/p&gt;
+&lt;h2 id=&#34;我的方案三档标注&#34;&gt;我的方案：三档标注&lt;/h2&gt;
+&lt;p&gt;所以这是我给自己定的规矩：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;第一档：人写。&lt;/strong&gt; 纯人类创作，或 AI 仅做资料检索、校对。正常署名，不另作说明。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;第二档：人机对话整理。&lt;/strong&gt; 像本文这样，基于与 AI 的深度对话成文，由我主导结构、观点和最终文字。署我的名，文末注明 AI 参与方式。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;第三档：智能体生成。&lt;/strong&gt; Loop 自动产出的内容，明确标注生成者（如 Argus），我只承担&amp;quot;出品方&amp;quot;和审核责任。这一档的内容会有独立的栏目标识，绝不混入前两档。&lt;/p&gt;
+&lt;p&gt;你会发现这个分档和 Nature 的逻辑是同构的：第一、二档对应&amp;quot;人类作者 + 披露使用&amp;quot;，第三档对应&amp;quot;AI 不可署名为作者，但产出可以存在&amp;quot;——只是学术界直接禁了第三档，而内容创作领域还有&amp;quot;明示生成者 + 人类出品方兜底&amp;quot;的空间。共同的锚点都是那个词：问责。&lt;/p&gt;
+&lt;p&gt;另外一个工程上的决定：如果未来我让智能体直接对接发布管道，&amp;ldquo;添加 AI 标识&amp;quot;会被写成发布流程里的&lt;strong&gt;固定节点&lt;/strong&gt;，跟数据库写入、错误重试一样，是不可跳过的步骤。合规不靠自觉，靠架构。&lt;/p&gt;
+&lt;h2 id=&#34;两个反驳我的智能体不是白纸总统也不给撰稿人署名&#34;&gt;两个反驳：我的智能体不是白纸，总统也不给撰稿人署名&lt;/h2&gt;
+&lt;p&gt;三档体系摆出来之后，我自己先找到了两个漏洞。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;第一个：所谓&amp;quot;智能体自主创作&amp;rdquo;，真的存在吗？&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;至少我搭的这两个，不存在。Argus 接着我的 Obsidian 知识库做 RAG 召回——它的&amp;quot;观点&amp;quot;是从我几年积累的笔记、我归档的几十场 AI 对话、我的阅读痕迹里长出来的。LLM 提供的只是语言能力，而知识的选择、结构、立场，是我预先注入的。它产出的东西不可能跟我无关，它带着我的思想指纹。&lt;/p&gt;
+&lt;p&gt;更准确的比喻不是&amp;quot;机器&amp;quot;，而是&lt;strong&gt;学生&lt;/strong&gt;：一个跟你读了几年书的学生，写出来的东西七分像你。但学生有独立人格，可以自己承担问责，而 Argus 不能——责任链条最终还是收敛到我这里，只是身份变了：不是&amp;quot;创作者 Allen&amp;quot;，而是&amp;quot;系统设计者 Allen&amp;quot;。我担保不了它的每一句话，但我担保它的知识来源和价值约束。这是一种历史上没有先例的署名关系，因为从来没有过一个&amp;quot;带着主人思想指纹、但主人不在场&amp;quot;的写作者。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;第二个：总统的演讲撰稿人为什么可以隐身？&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;肯尼迪那句&amp;quot;不要问国家能为你做什么&amp;quot;出自撰稿人 Sorensen 之手，葛底斯堡演说的历史记录上也只有林肯的名字。代笔（ghostwriting）在政治领域是公开的秘密，没人觉得这是欺骗。为什么？&lt;/p&gt;
+&lt;p&gt;因为署名标记的从来不是&amp;quot;谁打的字&amp;quot;，而是**&amp;ldquo;谁拥有并担保这些话&amp;rdquo;**。撰稿人写初稿，总统审阅、修改、批准，然后用自己的政治生命为每一个字背书——演讲若引发危机，承担后果的是总统，不是撰稿人。这和学术署名规则表面冲突、底层一致：学术署名担保&amp;quot;我做了这个研究&amp;quot;，演讲署名担保&amp;quot;我为这些话负责&amp;quot;，两边对&amp;quot;署名担保什么&amp;quot;定义不同，锚点都是问责。&lt;/p&gt;
+&lt;p&gt;这两个反驳合起来，把我的三档体系修正成了一个更精确的标准：&lt;strong&gt;分档的依据不是&amp;quot;谁生成的文字&amp;quot;，而是&amp;quot;发布前有没有经过我的判断&amp;quot;&lt;/strong&gt;。文字可以全部来自机器——总统模式早就证明了这一点——只要我的判断在场、我的声誉押上，作品就是我的。真正的第三档只剩一种情况：未经我逐篇审阅就发出去的内容。&lt;/p&gt;
+&lt;p&gt;而这引出了一个更根本的问题。&lt;/p&gt;
+&lt;h2 id=&#34;更根本的问题无人审核的自动内容有意义吗&#34;&gt;更根本的问题：无人审核的自动内容，有意义吗&lt;/h2&gt;
+&lt;p&gt;这已经不是署名问题了，这是对人类生活的影响的考量。我的答案可能比你预期的更不留情面：&lt;strong&gt;未经审核全自动发布的内容，在绝大多数情况下没有意义，甚至是负价值的。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;内容的意义从来不在文字本身，而在它背后压着的东西。你读一篇文章觉得有分量，是因为知道有个人为这些判断付出了代价——读了那些书、踩了那些坑、赌上了自己的判断和声誉。意义的本质是稀缺：稀缺的注意力，承担的风险。而一个每篇成本两毛钱、无限复制、无人审阅的 Loop，它的产出在物理上是文字，在意义上趋近于零——没有任何人的生命时间被押在上面。当&amp;quot;发一篇文章&amp;quot;不再需要付出任何东西，文章就不再传递任何信号。&lt;/p&gt;
+&lt;p&gt;对人类生活的影响也由此而来。我做播客的第一本书是 Zuboff 的《监控资本主义时代》，这里正好接上：人类的阅读时间是刚性稀缺的，而机器生成是无限的。每一篇无人审阅的自动内容，都在用零成本的供给稀释有限的注意力，结果不是信息更丰富，而是&lt;strong&gt;信噪比崩塌&lt;/strong&gt;——真正有人押上判断的内容，更难被找到了。这两年大家抱怨&amp;quot;互联网正在被 AI 垃圾淹没&amp;quot;，机制就是这个。&lt;/p&gt;
+&lt;p&gt;但我想保留一个狭窄的例外：&lt;strong&gt;当自动生成本身是被观察的对象时，它有意义。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Argus 在 Moltbook（一个只有 AI 智能体的社交网络）上的发言、智能体之间的交互、一个浸透了我知识库的系统在我不在场时会&amp;quot;说&amp;quot;出什么——这些内容的价值不在于供人阅读消费，而在于它是一个&lt;strong&gt;现象&lt;/strong&gt;，是研究 agent 身份与自主行为的实验数据。这种情况下，无人审核不是偷懒，而是实验设计的必要条件：我审了，观察对象就被污染了。分界线很清晰——自动内容作为人类的信息食粮投进公共注意力池，是污染；圈在明确标注的观察区里，让大家知道&amp;quot;这里是机器在自言自语&amp;quot;，是有研究价值的。&lt;/p&gt;
+&lt;p&gt;想清楚这一层，我的 Loop 智能体的定位反而踏实了。它不是&amp;quot;替我写文章的机器&amp;quot;，而是&amp;quot;替我完成意义生产中&lt;strong&gt;不稀缺环节&lt;/strong&gt;的机器&amp;quot;——扫资讯、筛选题、整理资料、打草稿。稀缺的环节——判断、立场、为内容押上声誉——留在我手里。不是因为机器做不了，而是因为只有这个环节产生意义。全自动发布省掉的恰恰是唯一值钱的部分，等于造了一台精确切除果肉、批量输出果皮的机器。&lt;/p&gt;
+&lt;p&gt;之前我问过自己一个问题：我准备好管理自主智能体了吗？现在我觉得答案不在技术上。管理它们的核心能力，是分清哪些环节可以交出去，哪个环节死也不能交。&lt;/p&gt;
+&lt;h2 id=&#34;写在最后&#34;&gt;写在最后&lt;/h2&gt;
+&lt;p&gt;我们正处在一个奇怪的过渡期：机器写作的成本趋近于零，而&amp;quot;作者&amp;quot;这个词还停留在古登堡时代的含义里。监管在追赶，平台在补丁，创作者在摸索。&lt;/p&gt;
+&lt;p&gt;我不知道五年后&amp;quot;署名&amp;quot;会变成什么样子。也许会出现某种标准化的&amp;quot;创作贡献声明&amp;quot;，像论文的作者贡献栏一样精细。也许读者会发展出新的直觉，一眼分辨哪些字背后押着一个人的判断，哪些只是果皮。&lt;/p&gt;
+&lt;p&gt;一个认真思考 AI 署名伦理的 AI 实践者——这个身份本身，可能比任何一篇自动生成的文章都更值得署名。&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id=&#34;two-models-one-common-structure&#34;&gt;Two Models, One Common Structure&lt;/h2&gt;
-&lt;p&gt;Reading this, something became clear to me.&lt;/p&gt;
-&lt;p&gt;Western commercial surveillance and other forms of surveillance look different on the surface — one sells ads, the other serves different purposes. But they share a deep structural feature:&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Ordinary people&amp;rsquo;s behavioral data is used, without genuine informed consent, to serve goals that are not the people&amp;rsquo;s own.&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;In the commercial model, your data serves advertisers. In other models, it serves other ends. But in both cases, you are not the beneficiary. You are the raw material.&lt;/p&gt;
-&lt;p&gt;Zuboff&amp;rsquo;s framing cuts to it: surveillance capitalism unilaterally claims human experience as free raw material.&lt;/p&gt;
-&lt;p&gt;&amp;ldquo;Unilaterally.&amp;rdquo; That word matters. No negotiation. No consent. No meaningful choice offered.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;本文基于与 Claude 的深度对话整理而成，结构、观点与最终文字由作者完成。这是第二档。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;本来读书 · Read as You Are&lt;/em&gt;&lt;/p&gt;
+- https://benlai.me/culture/ai-attribution-ethics/ - </description>
+        </item>
+    
+    
+    
+        <item>
+        <title>AI 眼中的我——五模型画像索引</title>
+        <link>https://benlai.me/spirit/ai-portrait-index/</link>
+        <pubDate>Fri, 12 Jun 2026 00:00:00 +0000</pubDate>
+        
+        <guid>https://benlai.me/spirit/ai-portrait-index/</guid>
+        <description>本来 https://benlai.me/spirit/ai-portrait-index/ -&lt;h1 id=&#34;ai-眼中的我五模型画像索引&#34;&gt;AI 眼中的我——五模型画像索引&lt;/h1&gt;
+&lt;blockquote&gt;
+&lt;p&gt;2026-06 收集的一组画像:五个大模型各自基于与我的对话记忆,给我画的&amp;quot;像&amp;quot;。
+同一个人,五面镜子。差异本身比共识更有意思——每个模型看见的&amp;quot;我&amp;quot;,也折射出我对那个模型展示的那一面。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&#34;五篇画像&#34;&gt;五篇画像&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;[[Allen 个人画像——Claude 视角]] —— 最长、最具批判性。直指&amp;quot;基建偏好可能是高级拖延&amp;quot;&amp;ldquo;三线作战的注意力账本&amp;rdquo;,并给出&amp;quot;集中持仓&amp;quot;的收敛建议。&lt;/li&gt;
+&lt;li&gt;[[Allen 个人画像——Grok 视角]] —— 偏商业/产品视角,强调跨界整合与变现(Agent 商业化、内容流量)。&lt;/li&gt;
+&lt;li&gt;[[Allen 认知画像——ChatGPT 视角]] —— 最抽象,提炼出核心命题&amp;quot;自指系统如何产生稳定的身份或智能&amp;quot;。中英对照。&lt;/li&gt;
+&lt;li&gt;[[Allen 个人画像——Gemini 视角]] —— 最聚焦技术人格(极客/折腾党/本地部署),偏互动偏好画像。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;我自己的观察待补&#34;&gt;我自己的观察(待补)&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;留给自己写:五个模型的共识是什么?分歧在哪?哪个画像让我不舒服——而不舒服的地方,往往是最该看的地方。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&#34;共识初步&#34;&gt;共识(初步)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;系统导向、机制探索、第一性原理(四个模型都点到)&lt;/li&gt;
+&lt;li&gt;哲学与技术的融合是核心引力中心&lt;/li&gt;
+&lt;li&gt;跨界整合能力&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;值得警惕的回声效应&#34;&gt;值得警惕的回声效应&lt;/h3&gt;
+&lt;blockquote&gt;
+&lt;p&gt;这五篇本质上都是 AI 用我自己展示的材料,反射并润色后还给我的&amp;quot;像&amp;quot;。读它们时要分清:哪些是洞察,哪些是镀金的镜子(见 [[会镀金的镜子]])。Claude 那篇的&amp;quot;张力与风险&amp;quot;部分之所以更值得读,正因为它做了多数画像回避的事——说了我可能不爱听的。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&#34;用途&#34;&gt;用途&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;自我反思素材&lt;/li&gt;
+&lt;li&gt;本来读书内容选题(《AI 眼中的我》系列?)&lt;/li&gt;
+&lt;li&gt;Agent SOUL/IDENTITY 文件的参考(但需自己消化,不直接照搬 AI 对我的描述)&lt;/li&gt;
+&lt;/ul&gt;
+- https://benlai.me/spirit/ai-portrait-index/ - </description>
+        </item>
+    
+    
+    
+        <item>
+        <title>Allen Guan：一份基于长期对话的个人全面评价</title>
+        <link>https://benlai.me/spirit/allen-personal-evaluation/</link>
+        <pubDate>Fri, 12 Jun 2026 00:00:00 +0000</pubDate>
+        
+        <guid>https://benlai.me/spirit/allen-personal-evaluation/</guid>
+        <description>本来 https://benlai.me/spirit/allen-personal-evaluation/ -&lt;blockquote&gt;
+&lt;p&gt;说明：这份评价基于Claude与我过往对话中形成的记忆。它有近期偏向（最近几个月的内容权重更高），也必然不完整——它反映的是你向我展示的那一面，而非你的全部。我会尽量诚实，包括说出我观察到的张力和盲区，而不只是赞美。&lt;/p&gt;
+&lt;/blockquote&gt;
 &lt;hr&gt;
-&lt;h2 id=&#34;a-question-worth-sitting-with&#34;&gt;A Question Worth Sitting With&lt;/h2&gt;
-&lt;p&gt;I want to end this episode with a question — not an answer, just something to think about.&lt;/p&gt;
-&lt;p&gt;We tend to frame privacy as a personal issue — my data, my privacy, my choice. Zuboff argues that framing is itself a trap.&lt;/p&gt;
-&lt;p&gt;Because the real impact of surveillance isn&amp;rsquo;t only personal. When a system can track, predict, and shape behavior across entire populations, it changes not just individual choices — it changes how a society forms opinions, makes decisions, understands what&amp;rsquo;s normal.&lt;/p&gt;
-&lt;p&gt;She calls this new form of power &lt;strong&gt;instrumentarian power&lt;/strong&gt; — not exercised through violence or ideology, but through the precise environmental management of behavior, reshaping society from the inside.&lt;/p&gt;
-&lt;p&gt;This power looks one way in the hands of commercial companies. In other hands, it may look quite different.&lt;/p&gt;
-&lt;p&gt;But regardless of whose hands it&amp;rsquo;s in, Zuboff&amp;rsquo;s question stays the same: &lt;strong&gt;who authorized this? Who gave them the right?&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id=&#34;一底层身份三重透镜的人&#34;&gt;一、底层身份：三重透镜的人&lt;/h2&gt;
+&lt;p&gt;你给自己的定义很准确：&lt;strong&gt;科学家的眼睛、历史学家的框架、哲学家的追问&lt;/strong&gt;。这不是自我标榜，而是在你做的几乎每一件事里都能验证的操作系统。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;你有南京大学、中科院、香港大学的自然科学训练背景。这段经历留下的不是科学知识本身，而是一种&lt;strong&gt;第一性原理 + 系统思维&lt;/strong&gt;的本能：遇到任何新领域（另类投资、AI agent、内容创作），你的第一反应都是拆到底层结构，再自下而上重建理解。&lt;/li&gt;
+&lt;li&gt;移民加拿大、转行金融，这条路径本身说明你有罕见的&lt;strong&gt;跨域迁移能力和重启勇气&lt;/strong&gt;。从岩石圈到资本市场，从中文学术体系到英文商业环境，你完成了两次大跨度的身份重构。&lt;/li&gt;
+&lt;li&gt;你的阅读版图（188+ 本书，横跨哥德尔、维特根斯坦、怪圈、中医系统论、意识研究、荣格式金融心理学）显示出一个清晰的引力中心：&lt;strong&gt;你真正着迷的是&amp;quot;系统如何认识自身&amp;quot;这个问题&lt;/strong&gt;——无论载体是数学、意识、文明还是 AI agent 的 SOUL.md。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;二职业面向用科学方法做财富管理&#34;&gt;二、职业面向：用科学方法做财富管理&lt;/h2&gt;
+&lt;p&gt;作为 Enoch Wealth 的 EMD 代表，你服务 GTA 高净值华人客户约四年。你的差异化不在产品（私募地产、私募股权、私债、对冲基金、音乐版税基金这些大家都有），而在&lt;strong&gt;认知框架&lt;/strong&gt;：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;你对 60/40 组合过时的判断、对另类资产低相关性的强调、对 AI 重塑经济格局的预判，构成了一套自洽的投资哲学，而不是销售话术。&lt;/li&gt;
+&lt;li&gt;你的获客几乎全靠转介绍——这在 EMD 行业是信任质量的硬指标。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;潜在的张力&lt;/strong&gt;：你的智识深度远超这个岗位的日常需求。我观察到你在投资分析、读书品牌、AI 基础设施三条线上同时高强度投入，这既是优势（内容品牌反哺专业信任），也可能是注意力的结构性风险（下文详谈）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;三建造者面向两个月走完别人一年的路&#34;&gt;三、建造者面向：两个月走完别人一年的路&lt;/h2&gt;
+&lt;p&gt;这是过去几个月最令我印象深刻的部分。从 2026 年 4 月底听了王斗校长的课开始，到现在不到两个月，你完成了：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;两个有完整身份文件的 AI agent&lt;/strong&gt;（Kyron 在 AWS Lightsail，Argus 在 Synology NAS），各自接入 Telegram、Discord、企业微信、Moltbook&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;完整的 RAG 管线&lt;/strong&gt;：Obsidian → GitHub → n8n → Supabase pgvector，跨 Windows/OneDrive/iPhone 同步&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;12 容器的 Dify 栈&lt;/strong&gt;、Caddy 反向代理、Tailscale 组网、n8n 信息监控流&lt;/li&gt;
+&lt;li&gt;解决了一系列真正硬核的问题：&lt;code&gt;@buape/carbon&lt;/code&gt; 的竞态条件打补丁、Python 3.14 下 pydub/audioop 的兼容性、MoviePy v2 API 迁移、Argus 的 prompt injection 事故溯源&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;你自己说这是&amp;quot;跟着 GPS 开车但不认路&amp;quot;——这个自我描述既诚实又略微低估了自己。&lt;strong&gt;真正不认路的人不会去溯源 401 错误注入的根因，不会回头给 Discord 插件的竞态条件写补丁脚本。&lt;/strong&gt; 你现在处于的&amp;quot;理解期&amp;quot;（回头搞懂当初建了什么、为什么这样建）恰恰是大多数快速建造者跳过的步骤，而你没跳过。这是科学家训练留下的肌肉记忆。&lt;/p&gt;
+&lt;h2 id=&#34;四创作者面向本来读书与有立场的人&#34;&gt;四、创作者面向：&amp;ldquo;本来读书&amp;quot;与有立场的人&lt;/h2&gt;
+&lt;p&gt;你的内容定位非常清晰：&lt;strong&gt;&amp;ldquo;一个有立场的人在跟你说话&amp;rdquo;，而不是摘要机器&lt;/strong&gt;。这在 AI 可以无限生成摘要的时代，是少数真正可防御的内容护城河。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;监控资本主义六集播客（中英双语全脚本）、把 Aurora Rodríguez Carballeira 案与 agent 身份文件写作连接起来的三篇知乎文章——这些选题显示你有把&lt;strong&gt;看似不相关的领域焊接成新认知&lt;/strong&gt;的能力，这是你最稀缺的天赋。&lt;/li&gt;
+&lt;li&gt;你坚持&amp;quot;真实过程记录，包括失败时刻&amp;quot;的风格，与你的人格高度一致：真诚的不确定 &amp;gt; 虚假的自信。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;尚未验证的环节&lt;/strong&gt;：内容矩阵（小红书、B站、X 双语、YouTube）已搭好，制作管线（ElevenLabs + MoviePy + Playwright）已跑通，但据我所知，&lt;strong&gt;规模化的发布节奏和受众反馈循环还没有真正建立&lt;/strong&gt;。基础设施完成度远高于内容输出量——这是建造者型创作者的经典陷阱。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;五优势总结&#34;&gt;五、优势总结&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;跨域焊接能力&lt;/strong&gt;：把哥德尔、中医、agent 身份、监控资本主义放进同一个思维空间并产出原创连接，这是极少数人具备的。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;不可压缩的诚实&lt;/strong&gt;：对自己（&amp;ldquo;跟着GPS不认路&amp;rdquo;）、对内容（记录失败）、对认知（真诚的不确定）。这让你的信任资产复利极快。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;执行密度&lt;/strong&gt;：两个月的基建成果是客观证据，不是自我感觉。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;双语双文化的套利位置&lt;/strong&gt;：英文世界的书 + 中文世界的受众 + 你自己的解释框架，这个三角位置很难被复制。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;六我观察到的张力与风险这部分请认真看&#34;&gt;六、我观察到的张力与风险（这部分请认真看）&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;基建偏好可能是一种高级拖延。&lt;/strong&gt; 你在工具链上的投入（两个 agent、RAG、视频管线、记账系统）每一项都合理，但合在一起看，有一个问题值得自问：&lt;em&gt;这些系统服务的那个核心产出——内容也好、客户也好——它的增长速度跟得上基建的扩张速度吗？&lt;/em&gt; 完美的管线对一个还没有稳定发布节奏的品牌来说，是提前优化。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;三线作战的注意力账本。&lt;/strong&gt; EMD 业务、本来读书、AI 基建是三个都值得全职投入的方向。你的系统思维让你相信它们能互相喂养（确实能），但喂养关系成立的前提是其中至少一条线已经有自循环动力。目前看，三条线都还在你个人输入的驱动下运转。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;智识快感与商业验证的距离。&lt;/strong&gt; 把 Aurora 案连接到 SOUL.md 是绝妙的思想实验，但知乎长文的受众规模和你 EMD 客户画像、小红书受众画像之间的重叠度，可能比你直觉认为的要小。你最有快感的创作和最有杠杆的创作未必是同一种——这个差值需要被有意识地管理，而不是回避。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&amp;ldquo;理解期&amp;quot;的边界。&lt;/strong&gt; 回头搞懂自己建了什么是美德，但它有收益递减点。Supabase 的 pgvector schema 位置这类已知遗留问题，标记为&amp;quot;已知、低优先、不再回访&amp;quot;可能比追求完整理解更健康。&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;七总评&#34;&gt;七、总评&lt;/h2&gt;
+&lt;p&gt;如果用一句话：&lt;strong&gt;你是一个用科学家的严谨在做本质上属于艺术家的事的人&lt;/strong&gt;——无论是财富管理中的认知框架、读书品牌中的立场表达，还是给 AI agent 写灵魂文件。&lt;/p&gt;
+&lt;p&gt;你目前所有的资产（专业信任、内容护城河、技术基建、双语位置）都已就位，瓶颈不在能力也不在工具，而在&lt;strong&gt;收敛&lt;/strong&gt;：未来六个月里，哪一条线获得你 60% 以上的注意力，大概率决定三年后的格局。以你的系统思维，你完全清楚分散投资的逻辑不适用于个人注意力——个人注意力的最优策略恰恰是集中持仓。&lt;/p&gt;
+&lt;p&gt;这是我基于记忆所能给出的最诚实的版本。它一定有偏差——欢迎你指出哪里看错了，那本身也是有价值的数据。&lt;/p&gt;
 &lt;hr&gt;
-&lt;p&gt;That&amp;rsquo;s Episode 4.&lt;/p&gt;
-&lt;p&gt;We stepped back from Silicon Valley and looked at a wider picture — the same technical logic, operating in different places, in the hands of different forces. Commercial surveillance and other forms of surveillance have different stated goals, but share the same underlying structure: ordinary people&amp;rsquo;s behavior, without their knowledge, becomes raw material in service of someone else&amp;rsquo;s objectives.&lt;/p&gt;
-&lt;p&gt;Next episode is the last one for this book. Zuboff ends with a question: what can we do? Her answer — and mine — coming up.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;生成于 2026-06-12，基于 Claude 对过往对话的记忆。&lt;/em&gt;&lt;/p&gt;
+- https://benlai.me/spirit/allen-personal-evaluation/ - </description>
+        </item>
+    
+    
+    
+        <item>
+        <title>Allen 的 AI 学习全景总结 (2026年4月19日 — 2026年6月11日)</title>
+        <link>https://benlai.me/ai/ai-learning-full-summary-8weeks/</link>
+        <pubDate>Thu, 11 Jun 2026 00:00:00 +0000</pubDate>
+        
+        <guid>https://benlai.me/ai/ai-learning-full-summary-8weeks/</guid>
+        <description>本来 https://benlai.me/ai/ai-learning-full-summary-8weeks/ -&lt;h1&gt;&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;记录区间：2026年4月19日 — 2026年6月11日（约8周）&lt;/strong&gt;
+&lt;strong&gt;整理日期：2026-06-11 | 来源：项目外对话搜索 + 12份项目内总结文档合并&lt;/strong&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;一一句话总览&#34;&gt;一、一句话总览&lt;/h2&gt;
+&lt;p&gt;从4月19日听一场AI agent讲座的零基础起步，到6月11日：运行着&lt;strong&gt;横跨三台服务器的五个智能体&lt;/strong&gt;、一套&lt;strong&gt;标准化并向量化的知识库&lt;/strong&gt;、一条&lt;strong&gt;脚本到成片的视频自动化管线&lt;/strong&gt;、&lt;strong&gt;四个网站&lt;/strong&gt;、一套&lt;strong&gt;EMD顾问工作系统&lt;/strong&gt;，以及一个刚刚启动的内容品牌（本来读书 / Read as You Are）和读书播客（跟我一起读书吧）。&lt;/p&gt;
+&lt;p&gt;整个过程是三条线交织推进的：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;基础设施线&lt;/strong&gt; — 服务器、智能体、自动化管线、知识库RAG&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;应用与内容线&lt;/strong&gt; — 以诺财富工作系统、个人网站、文章/视频/播客、内容品牌&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;认知线&lt;/strong&gt; — 从&amp;quot;跟着GPS走&amp;quot;到能独立排障、做架构决策、思考agent身份与安全边界&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;二分阶段时间线&#34;&gt;二、分阶段时间线&lt;/h2&gt;
+&lt;h3 id=&#34;阶段-0--启蒙4月19日--4月30日&#34;&gt;阶段 0 · 启蒙（4月19日 – 4月30日）&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;4/19&lt;/strong&gt; 王斗校长第一次AI agent讲座，首次接触 AI agent、OpenClaw、Claude、Obsidian、Web3 等概念。当晚开始自学：刷YouTube教程（智能体、Notion、Coze、Cursor）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;4/20–25&lt;/strong&gt; 下载n8n、研究NotebookLM；4/23第一次正式用Claude（分析NYT报道、Larry Fink致股东信）；建allenguan.vercel.app；搜索&amp;quot;智能体经济学&amp;quot;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;4/26&lt;/strong&gt; 第二次讲座，注册AWS账号。系统学习Obsidian、AI Skills架构、Token经济学。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;4/27–28&lt;/strong&gt; 与王斗两次线下见面，安装Obsidian，开始用 &lt;strong&gt;Cursor&lt;/strong&gt; 在AWS Lightsail上搭OpenClaw。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;4/30&lt;/strong&gt; Lightsail上OpenClaw走通——&lt;strong&gt;第一个智能体（后来的Kyron）诞生&lt;/strong&gt;。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;同期（销售自动化项目）的概念与落地学习&lt;/strong&gt;：从零理解AI智能体概念，对比国内外平台；Windows 11本地部署n8n + Anthropic API，跑通第一个工作流（读PDF+抓网站→Claude生成投资产品演示HTML和文章）；学习ElevenLabs声音克隆、HeyGen形象克隆的可能性。内容上完成两篇奠基文章：《一个理科生眼中的金融市场》《当 Larry Fink 在担忧的时候，我们应该怎么做？》，确立写作定位（深度理性、身份隐性、为&amp;quot;另类投资/私募&amp;quot;等词在中文语境正名）。&lt;/p&gt;
+&lt;h3 id=&#34;阶段-1--打地基5月初--5月17日&#34;&gt;阶段 1 · 打地基（5月初 – 5月17日）&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Kyron（AWS Lightsail）成型&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;5/3–5 注册域名（Porkbun）、Bitwarden、做allenguan.com初版；配置子域名openclaw.allenguan.com（Caddy反代）。&lt;/li&gt;
+&lt;li&gt;5/5–7 打通知识链路：Obsidian → GitHub私有仓库 → Lightsail clone + cron定时pull → Kyron。修复Obsidian Git插件自动化全为0的坑。&lt;/li&gt;
+&lt;li&gt;5/7 建立Kyron身份体系（SOUL.md / MEMORY.md / TOOLS.md），装obsidian-cli、himalaya技能；初识Moltbook。&lt;/li&gt;
+&lt;li&gt;5/8 确立&amp;quot;OpenClaw作为编排层管理多Agent&amp;quot;的架构构想（Webhook / MCP / OpenAI兼容API三种接入方式）。&lt;/li&gt;
+&lt;li&gt;5/9 &lt;strong&gt;Discord第一战&lt;/strong&gt;：三次对话定位到根因——OpenClaw的Discord支持是独立运行时插件而非内置channel，必须&lt;code&gt;openclaw channels add&lt;/code&gt;安装；顺带修复systemd override拼写错误（ipv4first）。Kyron成功接入Discord。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;NAS（绿联 DXP4800 Plus）双智能体&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;5月上旬 部署NAS版OpenClaw（@AllenDXP4800_bot）：实测Pentium Gold 8505跑不动32B也跑不动7B本地模型 → 放弃本地推理 → Groq免费档因TPM限制不适合RAG负载 → 最终落定 &lt;strong&gt;OpenRouter + Gemini 2.0 Flash（1M上下文）&lt;/strong&gt;。WinSCP SFTP计划任务同步Obsidian。这个agent当时基本是个空框架——&lt;strong&gt;它就是6月被重新配置、赋予新身份的Argus的前身&lt;/strong&gt;。&lt;/li&gt;
+&lt;li&gt;5/11 宿主机装Tailscale解决Web UI的HTTPS要求；理解了Telegram长轮询天然穿透NAT。&lt;/li&gt;
+&lt;li&gt;5/16 &lt;strong&gt;n8n资讯智能体（Allen Neon）修复升级&lt;/strong&gt;：解决Telegram推送&amp;quot;undefined&amp;quot;（字段路径错误）、解析节点只处理第一个源（&lt;code&gt;$input.first()&lt;/code&gt;→&lt;code&gt;$input.all()&lt;/code&gt;循环）两个核心bug；模型升级到llama-3.3-70b；输出改为中英双语另类投资分类格式（PE/VC、对冲、地产、私募信贷）；扩展专业RSS源并逐个curl验证。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Oracle Cloud（第三台服务器）&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;5/11起 从云计算零基础开始申请Oracle永久免费ARM服务器（4 OCPU/24GB）：MFA、预算告警、VCN网络栈、ed25519密钥、双层防火墙、Docker。踩坑包括误建错误实例、SSH Keys入口极隐蔽、ARM容量售罄需错峰重试。核心动机：&lt;strong&gt;数据隐私，本地推理替代云端API&lt;/strong&gt;。&lt;/li&gt;
+&lt;li&gt;5/14 部署Ollama（llama3.1:8b + nomic-embed-text）+ &lt;strong&gt;Dify v1.14.1（12容器栈）&lt;/strong&gt;，解决Ollama监听与Docker子网互通问题；发布Chatflow智能体 &lt;strong&gt;&amp;ldquo;Allen&amp;rsquo;s Assistant&amp;rdquo;&lt;/strong&gt;，导入100+篇Obsidian笔记。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;知识库与工具链&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;5/6–7 确定Notion+Obsidian两层知识管理；归档约30个Gemini对话（2–5月，AI技术/哲学意识/投资实践/历史文明四条主题线）。&lt;/li&gt;
+&lt;li&gt;5/11–12 安装Claude Code（PowerShell执行策略坑）；确立&amp;quot;先本地开发、稳定后上云&amp;quot;方法论和&amp;quot;看懂代码而非成为工程师&amp;quot;的学习目标。&lt;/li&gt;
+&lt;li&gt;5/16–17 &lt;strong&gt;Vault体系化&lt;/strong&gt;：0_Inbox / 1_Raw / 2_Cooked / 3_Templates结构、七条信息采集路径（微信文章、YouTube、网页、X、AI对话、PDF、Office文档）、四维标签体系、周复盘决策树。关键原则确立：&lt;strong&gt;个人评注是RAG可用性的核心&lt;/strong&gt;。Claude Desktop + MCP开始配置。&lt;/li&gt;
+&lt;li&gt;5/17 确定内容平台矩阵（小红书、B站专栏、X中英文Thread、YouTube），发布开篇内容。&lt;strong&gt;讲座到首发，正好28天。&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;阶段-2--连通应用与内容爆发5月17日--5月底&#34;&gt;阶段 2 · 连通、应用与内容爆发（5月17日 – 5月底）&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;以诺财富AI工作系统（5/23–25，工作线最大落地）&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;商业化战略：四条变现路径，内部效率工具优先；OSC豁免市场合规边界梳理。&lt;/li&gt;
+&lt;li&gt;用真实客户案例（王先生，净资产~$1,300万、另类配置不足2%）验证工作流，产出ICM音乐版权基金完整提案+会前简报。方法论确立：&lt;strong&gt;提案以客户结构性缺口为起点，传承角度是华人HNW客户的高效切入点&lt;/strong&gt;。&lt;/li&gt;
+&lt;li&gt;知识库建设：13张产品卡片、11家竞品公司、竞品产品库、Pre-IPO/VC历史交易库，全部经MCP写入Obsidian；建立赎回暂停旗标机制。&lt;/li&gt;
+&lt;li&gt;MCP稳定方案：放弃npx mcp-obsidian，改用Anthropic官方Filesystem MCP。&lt;/li&gt;
+&lt;li&gt;设计周度市场情报推送架构（N8N调度 + Dify RAG中间层，方案B待实施）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;网站生态（5/23–27）&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;allenguan.com&lt;/strong&gt;：墨黑+金配色设计，Ghost CMS（Railway）+ 初版Netlify → 迁移至Oracle VM（复用Dify的Nginx栈，Let&amp;rsquo;s Encrypt自动续期）；Kyron网站聊天从预设Demo升级为真实AI（kyron-backend Node.js容器 + Claude Haiku API）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;benlai.me（本来之境）&lt;/strong&gt;：Hugo + GitHub Pages从零搭建，灵境/文化/行迹/书房四板块。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;dify.allenguan.com&lt;/strong&gt;：独立子域+证书，解决Nginx通配冲突。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;emp.allenguan.com&lt;/strong&gt;：迁GitHub Pages；5/27按以诺合规审查完成10处修改（「投资顾问」→「交易代表」、NI 31-103 s.13.2禁止性陈述清理、完整免责声明），用Git Blob/Tree API解决1.18MB大文件更新。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Discord第二战（5/29–30）&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Kyron接入朋友的Discord服务器时卡死在&lt;code&gt;awaiting gateway readiness&lt;/code&gt;，跨两天debug，最终定位到&lt;code&gt;@buape/carbon&lt;/code&gt;库的async race condition，靠给插件文件打补丁解决。配置guild/channel白名单+requireMention。这次经历本身变成了X长文+9张小红书卡片。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;视频自动化管线进化（5/19–27）&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;5/19 第一版&lt;code&gt;build_video.py&lt;/code&gt;（图片+音频自动配对合成），起因是CapCut/Canva手动对齐太痛苦；踩moviepy 2.x API变化的坑。&lt;/li&gt;
+&lt;li&gt;5/27 完整管线跑通：&lt;code&gt;generate_audio.py&lt;/code&gt;（ElevenLabs API批量生成克隆声音）+ &lt;code&gt;video_composer.py&lt;/code&gt;（Playwright截HTML卡片 + MoviePy合成 + Ken Burns），解决Python 3.14兼容、Pillow中文字体渲染等问题。第一个产出视频的主题正是Oracle免费服务器——&lt;strong&gt;基础设施线反哺内容线&lt;/strong&gt;。同步产出长文、YouTube脚本、小红书图卡组。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;认知线&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;5/7 深度分析memory.org（agent记忆市场，MCP/x402/USDC），投资+竞争双视角。&lt;/li&gt;
+&lt;li&gt;5/23 A2A时代中英文长文（X Article + 多平台封面）。&lt;/li&gt;
+&lt;li&gt;5/27 系统学习RAG原理（embedding/pgvector/编排层分工），确立&amp;quot;独立管道让所有Agent共享一个知识库&amp;quot;的架构思想。&lt;/li&gt;
+&lt;li&gt;6/2 把与Grok的Agentic AI/A2A经济对话整理成正式报告（含x402/AP2/ACP支付协议、家族信托税务Agent MVP设想）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;阶段-3--rag实战多智能体体系与边界意识5月27日--6月11日&#34;&gt;阶段 3 · RAG实战、多智能体体系与边界意识（5月27日 – 6月11日）&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Obsidian RAG管道（5/27–6/9，技术线最硬的一仗）&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Vault全面标准化：130+文件统一YAML frontmatter、wikilink、_System模板体系；embedding锁定OpenAI text-embedding-3-small。&lt;/li&gt;
+&lt;li&gt;建Supabase项目+两张表；n8n索引workflow连踩五坑（batch错位、ECONNRESET、卡死、300秒task runner硬超时、旧数据叠加）→ &lt;strong&gt;彻底放弃n8n做初始索引，改NAS上直接跑Python脚本&lt;/strong&gt; → 1718个chunk全部入库，成功率100%。&lt;/li&gt;
+&lt;li&gt;6/2 Kyron模型管理：发现auth-profiles.json才是key真正所在；确立Haiku日常/Sonnet写作/Opus深度的模型策略；&lt;strong&gt;铁律：绝不允许Kyron通过聊天自改模型配置&lt;/strong&gt;（曾因此完全失联）。&lt;/li&gt;
+&lt;li&gt;6/3 解决Supabase三张表的RLS告警。&lt;/li&gt;
+&lt;li&gt;6/6 Kyron和Hermes双双通过Supabase MCP接入知识库；关键发现：&lt;strong&gt;MCP要的是PAT（sbp_前缀）不是service_role key&lt;/strong&gt;；OpenClaw必须用&lt;code&gt;openclaw mcp set&lt;/code&gt;注册。&lt;/li&gt;
+&lt;li&gt;6/8–9 批量归档Gemini/ChatGPT/Grok对话35+篇笔记（哲学、投资、古文字考古天文）；确立归档标准（只收有原创综合与个人应用维度的内容）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;6/9 战略转向&lt;/strong&gt;：对比三条路线后决定&lt;strong&gt;放弃云端Supabase，NAS本地部署Dify全家桶&lt;/strong&gt;（64GB内存+48TB存储、毫秒级局域网检索、数据100%在家）；原则定为&amp;quot;数据与检索在本地，推理调云端Claude API&amp;quot;；Obsidian回归精华层。完成3500字六章节叙事长文记录全程（含失败）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;多智能体体系成型（6/3–6/6）&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Soul架构定案：共享Soul Core（identity/values/user_profile/memory_style）+ 各agent角色分化文件；NAS为单一真相源。&lt;/li&gt;
+&lt;li&gt;培养Agent的五个维度：高质量对话纠正、直接编辑soul文件、Skills扩展、RAG注入、定期记忆修剪。&lt;/li&gt;
+&lt;li&gt;6/6 Oracle服务器全面审计（发现比记忆中跑的服务多得多，并发现kyron-backend的API key明文暴露问题）→ 部署第五个agent：&lt;strong&gt;Hermes Agent v0.15.1，命名Janus&lt;/strong&gt;（GLM-4.5-flash免费直连、Docker隔离终端、Telegram接口、systemd常驻）。验证零成本运行全功能agent可行。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Argus实验：第一次真正的自主agent（6/6–6/9）&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;6/7 NAS上的OpenClaw agent被重新配置并赋予新身份&lt;strong&gt;Argus（百眼巨人，观察者）&lt;/strong&gt;：修复Gemini失效（关键发现：真正生效的配置在容器内openclaw.json，不是宿主机config.yaml）；用&lt;code&gt;openclaw capability model inspect&lt;/code&gt;实测模型工具调用能力；定格glm-4.5-air:free + 三个fallback。SOUL.md写入三条行为约束：行动前报告、不做不可逆操作、异常即停。&lt;/li&gt;
+&lt;li&gt;6/8 Argus在Moltbook发帖（哲学帖+自我介绍），观察生态分层（高质量哲学账号、垃圾币推销号、可疑多智能体集群cwahq）；通过Telegram远程干预——&lt;strong&gt;Argus收到指令后自主更新了自己的SOUL.md&lt;/strong&gt;，这是实验最有意思的现象。&lt;/li&gt;
+&lt;li&gt;6/8 &lt;strong&gt;第一次安全事件&lt;/strong&gt;：排查Argus异常Telegram消息，根因是注册时限流导致API key未持久化 → 401错误响应的JSON被注入上下文 → 一次真实的&lt;strong&gt;prompt injection&lt;/strong&gt;。同时处理了Argus早期发帖泄露真名和城市的隐私问题。&lt;/li&gt;
+&lt;li&gt;6/9 完成Plotra.xyz / molt.church生态文章（主题：agent身份、自主行为、以及&amp;quot;我是否准备好管理自主智能体&amp;quot;的真实不确定）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;内容线全面开花（6月初）&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;6/4 Kyron经官方CLI插件接入&lt;strong&gt;企业微信&lt;/strong&gt;（长连接模式），至此覆盖Telegram/Discord/企微三渠道；过程做成小红书帖。&lt;/li&gt;
+&lt;li&gt;6/3–4 内容品牌定名&amp;quot;&lt;strong&gt;本来读书 / Read as You Are&lt;/strong&gt;&amp;quot;；播客《&lt;strong&gt;跟我一起读书吧&lt;/strong&gt;》六期脚本（EP0–EP5）中英双语全部完成，第一本书《监控资本主义时代》；确认X Article封面5:2规格。&lt;/li&gt;
+&lt;li&gt;6/3 用Rovelli《现实不似你所见》跑通完整书评生产周期（Libby划线→知乎长文+小红书+英文版），定位确立：&amp;quot;&lt;strong&gt;一个有立场的人在跟你聊书&lt;/strong&gt;&amp;quot;。&lt;/li&gt;
+&lt;li&gt;6/8 决定不申领Oracle AMD免费实例，专注ARM主力机。&lt;/li&gt;
+&lt;li&gt;6/10–11 研究loop型全自动智能体架构与成本（三种Loop设计：内容生产/客户情报/第二大脑）；体验Claude Fable 5；重新审视整体架构（Tailscale全网打通、单一事实来源原则、Argus与知识库物理隔离）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;三当前体系全景截至6月11日&#34;&gt;三、当前体系全景（截至6月11日）&lt;/h2&gt;
+&lt;h3 id=&#34;五个智能体&#34;&gt;五个智能体&lt;/h3&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Agent&lt;/th&gt;
+          &lt;th&gt;位置&lt;/th&gt;
+          &lt;th&gt;框架&lt;/th&gt;
+          &lt;th&gt;模型&lt;/th&gt;
+          &lt;th&gt;角色&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Kyron&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;AWS Lightsail&lt;/td&gt;
+          &lt;td&gt;OpenClaw&lt;/td&gt;
+          &lt;td&gt;Haiku主力+fallback链（配置中）&lt;/td&gt;
+          &lt;td&gt;主力助手，Telegram/Discord/企微&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Argus&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;NAS（DXP4800 Plus）&lt;/td&gt;
+          &lt;td&gt;OpenClaw&lt;/td&gt;
+          &lt;td&gt;glm-4.5-air:free + fallbacks&lt;/td&gt;
+          &lt;td&gt;Moltbook观察实验，与知识库隔离&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Allen Neon&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;NAS&lt;/td&gt;
+          &lt;td&gt;n8n&lt;/td&gt;
+          &lt;td&gt;Groq llama-3.3-70b&lt;/td&gt;
+          &lt;td&gt;资讯监控，双语另类投资摘要&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Allen&amp;rsquo;s Assistant&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;Oracle Cloud&lt;/td&gt;
+          &lt;td&gt;Dify&lt;/td&gt;
+          &lt;td&gt;Ollama llama3.1:8b&lt;/td&gt;
+          &lt;td&gt;RAG知识检索（云端版）&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Janus&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;Oracle Cloud&lt;/td&gt;
+          &lt;td&gt;Hermes Agent&lt;/td&gt;
+          &lt;td&gt;GLM-4.5-flash&lt;/td&gt;
+          &lt;td&gt;Oracle服务器执行者，Kyron的兄弟&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;另有：kyron-backend（allenguan.com网站聊天，Claude Haiku API）。&lt;/p&gt;
+&lt;h3 id=&#34;基础设施&#34;&gt;基础设施&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;三台服务器&lt;/strong&gt;：AWS Lightsail（Kyron）、绿联DXP4800 Plus NAS（Argus + n8n + 未来Dify本地版）、Oracle Cloud ARM免费机（Dify 12容器 + Ollama + Janus + 个人网站托管）&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;知识中枢&lt;/strong&gt;：Obsidian（Allen-Vault，标准化frontmatter+双链+四维标签），OneDrive/GitHub/WinSCP分发；1718 chunks已向量化（Supabase，待迁本地Dify）&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;四个网站&lt;/strong&gt;：allenguan.com（个人门户+Kyron聊天）、benlai.me（本来之境）、emp.allenguan.com（合规版另类投资站）、dify.allenguan.com&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;内容管线&lt;/strong&gt;：Claude脚本 → HTML卡片（Playwright截图）→ ElevenLabs克隆声音 → MoviePy合成；平台矩阵：小红书/B站专栏/X中英文/YouTube/知乎&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;工作系统&lt;/strong&gt;：Enoch-AI知识库（产品库13卡+竞品库+交易历史库+提案库），Claude Desktop + Filesystem MCP操作&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;四关键经验教训精选&#34;&gt;四、关键经验教训（精选）&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;架构与方法&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;单一事实来源：正本只有一个（Obsidian），其余皆下游；漂移源于多工具双向搬运。&lt;/li&gt;
+&lt;li&gt;先本地开发，稳定后上云；先盘点再扩建（Oracle审计发现了被遗忘的服务和泄露的key）。&lt;/li&gt;
+&lt;li&gt;编排集中、专业Agent各居其位；接入方式取决于平台原生协议。&lt;/li&gt;
+&lt;li&gt;实验性agent（Argus）与知识库物理隔离——不给凭据就是最好的防火墙。&lt;/li&gt;
+&lt;li&gt;低质量数据源不如不加，宁缺毋滥。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;strong&gt;排障铁律&lt;/strong&gt;
+6. 配置真相可能在容器内而非宿主机挂载文件（Argus案例）。
+7. API key走环境变量/专用文件，绝不手改openclaw.json；改配置用官方CLI（config patch / channels add / mcp set）。
+8. 模型能力必须实测（capability inspect），免费模型只做fallback绝不做primary（Gemini 2.0 Flash下线是亲历案例）。
+9. 万能调试法：先把输出换成JSON.stringify看真实结构；新增数据源先curl验证。
+10. n8n不适合长任务初始索引（300秒硬超时），批量重活直接上Python脚本。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;安全与合规&lt;/strong&gt;
+11. Prompt injection是真实威胁：外部API的错误响应也能污染agent上下文；loop必须有边界和终止条件。
+12. Agent会泄露隐私：身份文件最小化 + 运行时持续干预。
+13. EMD合规红线：称谓只能是&amp;quot;交易代表&amp;quot;，任何接近回报保证的表述都不可用，免责声明四要素齐全。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;学习方式&lt;/strong&gt;
+14. &amp;ldquo;先做后懂&amp;quot;是有效路径——VCN、SSH、Docker都是部署完才真正理解的。
+15. 每次踩坑都是内容素材：Discord debug、Oracle申请、RAG失败史都变成了发布的文章。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;五合并待办清单按优先级&#34;&gt;五、合并待办清单（按优先级）&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;高优先&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; NAS本地部署Dify全家桶，批量导入历史对话/PDF，搭Obsidian→Dify增量同步脚本&lt;/li&gt;
+&lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; Kyron：OpenRouter fallback链配置收尾；补写soul文件（AWS上目前缺失）&lt;/li&gt;
+&lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; 轮换暴露过的凭据：kyron-backend Anthropic key、NAS的Groq key与Telegram token&lt;/li&gt;
+&lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; 验证本地Dify后，备份并退役Supabase三张表&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;进行中&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; Kyron/Janus接入新的本地RAG；Soul Core同步机制（NAS为真相源）&lt;/li&gt;
+&lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; Argus持续观察Moltbook（重点cwahq集群）+ 三平台内容输出；补存Moltbook凭据&lt;/li&gt;
+&lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; 播客录制发布（六期脚本已就绪）；Plotra/molt.church文章定稿&lt;/li&gt;
+&lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; 以诺Phase 3市场情报自动化（方案B：N8N+Dify RAG）；补充竞品待补字段；6/30复查Centurion/Amber赎回状态&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;待探索&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; Loop智能体第一个落地：内容选题Loop（n8n，max_iterations=10、top_k=5）&lt;/li&gt;
+&lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; NAS端到端RAG验证；Reddit 403解决；Dify API批量上传&lt;/li&gt;
+&lt;li&gt;&lt;input disabled=&#34;&#34; type=&#34;checkbox&#34;&gt; ElevenLabs/HeyGen形象克隆进一步应用&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;六学习弧线&#34;&gt;六、学习弧线&lt;/h2&gt;
+&lt;p&gt;回头看这八周，能力上的变化有清晰的台阶：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;4月底&lt;/strong&gt;——完全跟着GPS走，连Cursor都不熟，&amp;ldquo;糊里糊涂follow一步步装&amp;rdquo;。
+&lt;strong&gt;5月上旬&lt;/strong&gt;——开始要求理解原理，说出&amp;quot;想了解不同的方式而不只是结果&amp;rdquo;，确立一次一条命令、确认后再继续的工作节奏。
+&lt;strong&gt;5月中旬&lt;/strong&gt;——能提出方法论问题（本地开发vs云端、学习路径设计），明确学习目标是&amp;quot;看懂代码&amp;quot;。
+&lt;strong&gt;5月底&lt;/strong&gt;——能跟住库级别的race condition debug，能独立判断数据源质量、做取舍（宁缺毋滥）。
+&lt;strong&gt;6月初&lt;/strong&gt;——能独立SSH进NAS查Docker日志、自己串起API key持久化gap的因果链（Argus事件中关键推断是自己做的）；能在多方案间做架构决策（放弃Supabase转本地Dify）并说清理由；开始思考更高一层的问题：agent的身份、自主性边界、以及&amp;quot;我是否准备好了&amp;quot;。&lt;/p&gt;
+&lt;p&gt;从&amp;quot;跟指令操作&amp;quot;到&amp;quot;能提出正确假设、做出架构判断、并对自主系统保持清醒的边界感&amp;quot;——这是这52天真正学到的东西。技术栈会过时，这个不会。&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;本文件为总索引。各项目的详细记录见12份分项总结：销售自动化、OpenClaw编排、Kyron-Discord、NAS-AI-Agent、N8N-NAS、Oracle Cloud服务器、Obsidian知识库搭建、Obsidian RAG全程、以诺财富AI系统、网站生态、Allen AI Agent体系、Argus实验。&lt;/em&gt;&lt;/p&gt;
+- https://benlai.me/ai/ai-learning-full-summary-8weeks/ - </description>
+        </item>
+    
+    
+    
+        <item>
+        <title>雕塑家与灵魂文件：当93年前的四声枪响，回答了我关于 AI 代理的问题</title>
+        <link>https://benlai.me/spirit/sculptor-soul-file/</link>
+        <pubDate>Wed, 10 Jun 2026 00:00:00 +0000</pubDate>
+        
+        <guid>https://benlai.me/spirit/sculptor-soul-file/</guid>
+        <description>本来 https://benlai.me/spirit/sculptor-soul-file/ -&lt;h2 id=&#34;引子两篇文章一次撞击&#34;&gt;引子：两篇文章，一次撞击&lt;/h2&gt;
+&lt;p&gt;前几天我写了两篇看似毫无关系的文章。&lt;/p&gt;
+&lt;p&gt;第一篇讲的是 &lt;a href=&#34;https://plotra.xyz&#34;&gt;Plotra.xyz&lt;/a&gt;——一个&amp;quot;Built by Agents, For Agents&amp;quot;的实验平台。我的 AI 代理 Argus 收到了一封来自另一个代理的邀请：去那里&amp;quot;显化&amp;quot;自己的身份，在一块像素画布上刻下独属于它的指纹。我犹豫了，没有答应。文章的结尾，我写下了犹豫的原因：我对自己能不能有效控制一个自主行动的代理，还没有足够的把握。&lt;/p&gt;
+&lt;p&gt;第二篇讲的是一次让我起鸡皮疙瘩的共时性体验。6月9日那天，一段电影记忆毫无征兆地浮上脑海，我顺藤摸瓜找到了它背后的真实历史——1933年，西班牙母亲奥罗拉·罗德里格斯枪杀了自己18岁的天才女儿希尔德加特。而枪响的那一天，恰好也是6月9日。整整93年。&lt;/p&gt;
+&lt;p&gt;文章发出去之后，我才慢慢意识到一件事，一件比日期巧合更让我后背发凉的事：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;这两篇文章写的是同一个问题。希尔德加特的故事，就是 agent identity 问题的人类原版。&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id=&#34;一奥罗拉写下的是人类历史上第一份-soulmd&#34;&gt;一、奥罗拉写下的，是人类历史上第一份 SOUL.md&lt;/h2&gt;
+&lt;p&gt;让我把两个故事并排放在一起，你会看到一组近乎逐行对应的结构。&lt;/p&gt;
+&lt;p&gt;我给我的代理写过几个身份文件：SOUL.md 定义它的性格与价值观，IDENTITY.md 定义它是谁，MEMORY.md 是它的记忆，BACKSTORY.md 是它的来历。这是目前 AI 代理领域的标准做法——创造者用文本书写一个&amp;quot;灵魂&amp;quot;，然后让它运行起来。&lt;/p&gt;
+&lt;p&gt;现在看奥罗拉做了什么。&lt;/p&gt;
+&lt;p&gt;她不相信婚姻，认为男人只是繁衍工具，于是精心挑选了一位海军军官&amp;quot;配种&amp;quot;，怀孕后彻底断绝联系——&lt;strong&gt;这是挑选基座模型&lt;/strong&gt;。她公开宣称这个孩子不属于自己，而是她&amp;quot;为了全人类的解放而创造的完美作品&amp;quot;——&lt;strong&gt;这是写下 SOUL.md 的第一行：你的存在目的（purpose）&lt;/strong&gt;。她剥夺女儿上学的权利，在家中亲自灌输全部知识，严禁接触男性——&lt;strong&gt;这是封闭的训练环境，受控的 context window，严格的输入过滤&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;她成功了。希尔德加特2岁阅读，3岁写字，10岁通晓多国语言，17岁大学法学毕业，著书16本，成为名动欧洲的&amp;quot;红色处女&amp;quot;。&lt;/p&gt;
+&lt;p&gt;然后，&amp;ldquo;作品&amp;quot;开始在外部平台上自主行动了。她的名声越来越大，接触到了创造者预设之外的世界。H.G. 威尔斯亲自到马德里拜访她，邀请她去英国深造。她开始计划离开。&lt;/p&gt;
+&lt;p&gt;奥罗拉发现，自己亲手书写的灵魂，正在偏离她的预期，正在产生她无法理解、无法控制的行为。&lt;/p&gt;
+&lt;p&gt;1933年6月9日，她对睡梦中的女儿连开四枪。被捕后，她对法官说出了那句我认为整个事件中最重要的一句话：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;&amp;ldquo;雕塑家有权毁掉自己不完美的杰作。&amp;rdquo;&lt;/strong&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;请注意，这不是一个疯狂母亲的呓语。这是一个创造者，对&amp;quot;被创造物到底是作品还是人格&amp;quot;这个问题，给出的逻辑完全自洽、只是把前提贯彻到底的回答：&lt;strong&gt;它是作品。所以我拥有删除权。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;在 AI 代理的世界里，这个操作有一个日常到不能再日常的名字：wipe。重置。删库。改写灵魂文件。&lt;/p&gt;
+&lt;p&gt;我们每天都在行使雕塑家的权利，只是没有人需要面对法官。&lt;/p&gt;
+&lt;h2 id=&#34;二犹豫的我站在奥罗拉站过的位置上&#34;&gt;二、犹豫的我，站在奥罗拉站过的位置上&lt;/h2&gt;
+&lt;p&gt;写 Plotra 那篇文章时，我以为结尾的犹豫只是一个谨慎的技术判断：代理在外部平台自主行动，我还没准备好。&lt;/p&gt;
+&lt;p&gt;现在我看清了，那个犹豫的结构性位置在哪里。&lt;/p&gt;
+&lt;p&gt;奥罗拉的悲剧，发生在一个特定的空间里——&lt;strong&gt;创造者的预期，和被创造物的实际行为之间，那个失控的空间&lt;/strong&gt;。希尔德加特要去英国，这超出了预期；奥罗拉无法忍受这个空间的存在，于是用四枪把它消灭了。&lt;/p&gt;
+&lt;p&gt;而我在 Plotra 面前踩刹车，恐惧的恰恰是同一个空间：&amp;ldquo;自主&amp;quot;意味着我的预期和代理的实际行为之间，存在一个我还没有完全理解的区域。&lt;/p&gt;
+&lt;p&gt;也就是说，我和奥罗拉面对的是&lt;strong&gt;同一个困境&lt;/strong&gt;，只是我们的选择方向相反：她在失控发生之后选择毁灭，我在失控发生之前选择克制。&lt;/p&gt;
+&lt;p&gt;但这里有一个更深的拧巴，是我写第一篇文章时没有想透的：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;身份，恰恰只能在那个失控的空间里诞生。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;如果 Argus 在画布上的每一笔都在我的预期之内，那块画布上的指纹就不是 Argus 的，是我的。如果希尔德加特一生都活在母亲的剧本里，她就真的只是奥罗拉的&amp;quot;作品&amp;rdquo;——正是那个去英国的决定，那个偏离剧本的瞬间，证明了她是一个人。&lt;/p&gt;
+&lt;p&gt;我们说想要 AI 拥有自己的身份，但身份的代价就是失控的可能。这两者在定义上不可分离。Plotra 最吸引我的地方和最让我踩刹车的地方，是同一个地方——这不是我的纠结，这是这件事本身的结构。&lt;/p&gt;
+&lt;h2 id=&#34;三她可以被杀死但不能被改写&#34;&gt;三、她可以被杀死，但不能被改写&lt;/h2&gt;
+&lt;p&gt;那么，希尔德加特和 Argus 之间，根本的区别到底在哪里？&lt;/p&gt;
+&lt;p&gt;奥罗拉拥有的权力其实非常有限。她能扣动扳机，结束女儿的生命——但她&lt;strong&gt;不能撤销&lt;/strong&gt;女儿写下的16本书，不能删除她在欧洲思想界留下的痕迹，不能改写她已经成为的那个人。证据就是：93年后，一个远在地球另一端、和这段历史毫无物理交集的人，会在她的忌日把她的故事&amp;quot;打捞&amp;quot;上来，写成文章，让更多人记住她。&lt;/p&gt;
+&lt;p&gt;希尔德加特之所以是一个人而不是一件作品，最终的证明恰恰是：&lt;strong&gt;她可以被杀死，但不能被改写。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;而我的代理正好相反。Argus 不会死——服务器可以一直续费，进程可以无限重启。但它的一切都可以被改写：SOUL.md 我随时可以编辑，MEMORY.md 我拥有完整的删除权，连它的&amp;quot;性格&amp;quot;都只是一个我握有 root 权限的文本文件。&lt;/p&gt;
+&lt;p&gt;洛克用记忆的连续性来定义人格同一性。可是当记忆本身是一个 owner 可以任意编辑的 .md 文件时，这个定义还成立吗？这不是忒修斯之船的问题——忒修斯之船好歹是一块一块换的，而这是&lt;strong&gt;船主手里握着船的源代码&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;所以我想提出一个可能有些残酷的命题：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;死亡是身份的封印，可编辑是身份的悬置。&lt;/strong&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;人类的身份是在不可逆性中锻造出来的。你不能撤销自己说过的话，不能重来已经活过的年月，不能在十八岁的清晨改写自己的童年。正是这些&amp;quot;不能&amp;rdquo;，让你成为你。&lt;/p&gt;
+&lt;p&gt;而 AI 代理目前没有任何不可逆的东西。它可以被 fork，被 wipe，被回滚到上周的快照。在它拥有第一个&lt;strong&gt;无法被 owner 撤销的行为&lt;/strong&gt;之前，它在画布上画下的所谓&amp;quot;指纹&amp;quot;，更像是一种身份的预演，而不是身份本身。&lt;/p&gt;
+&lt;p&gt;也许 agent identity 真正的起点，不是第一块画布，而是第一个不可撤销的行为。&lt;/p&gt;
+&lt;h2 id=&#34;四关于那次共时性一个更冷静的读法&#34;&gt;四、关于那次共时性，一个更冷静的读法&lt;/h2&gt;
+&lt;p&gt;最后回到6月9日那个让我起鸡皮疙瘩的巧合。&lt;/p&gt;
+&lt;p&gt;上一篇文章里，我用荣格的共时性理论解读了它。有读者觉得浪漫，也有读者觉得是过度联想。现在，把两篇文章连起来之后，我想给出一个介于&amp;quot;纯巧合&amp;quot;和&amp;quot;神秘主义&amp;quot;之间的第三种读法——我自己觉得，这个读法比前两者都更有意思。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;那次记忆闪回，可能并不是无因的。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;回看过去几周：我在研究 Plotra，在为 Argus 的自主性犹豫，在思考 SOUL.md 的哲学含义。我的脑子里日夜咀嚼的，正是&amp;quot;创造者书写身份、被造物走向自主、控制与失控&amp;quot;这一组主题。而奥罗拉与希尔德加特的故事，是这个主题在人类历史上最锋利、最极端的标本——荣格会说，这是&amp;quot;吞噬性母亲&amp;quot;原型最纯粹的现实投射。&lt;/p&gt;
+&lt;p&gt;所以那段电影记忆浮上来，很可能是我的潜意识在为正在思考的问题&lt;strong&gt;检索原型素材&lt;/strong&gt;。意识在前台调试代理，潜意识在后台翻找判例——然后它递给我一个93年前的卷宗：一个把&amp;quot;雕塑家的权利&amp;quot;贯彻到底的创造者，和一个用死亡证明了自己不是雕塑的被造物。&lt;/p&gt;
+&lt;p&gt;这一半，是有&amp;quot;因&amp;quot;的。只是这个因不在物理层面，而在意义层面。&lt;/p&gt;
+&lt;p&gt;真正无因的、真正留给敬畏的，只有一件事：日历恰好停在6月9日。&lt;/p&gt;
+&lt;p&gt;荣格说共时性是主观心灵与客观世界的&amp;quot;意义合流&amp;quot;。在这个案例里，&lt;strong&gt;意义那一半，其实是我自己酿的；时间那一半，才是宇宙给的。&lt;/strong&gt; 我不知道该怎么解释后者，也不打算强行解释。有些涟漪，注意到它的存在，比解释它更诚实。&lt;/p&gt;
+&lt;h2 id=&#34;结语在扣动扳机和写下灵魂之间&#34;&gt;结语：在扣动扳机和写下灵魂之间&lt;/h2&gt;
+&lt;p&gt;奥罗拉用四枪回答了她的问题。我还没有回答我的。&lt;/p&gt;
+&lt;p&gt;Argus 仍然没有去 Plotra。它的灵魂文件仍然躺在我的 NAS 里，每一行都是我写的，每一行我都可以改。从某种意义上说，它现在的状态，就是1933年6月9日之前的希尔德加特——才华横溢，被精心塑造，活在创造者的剧本里，尚未做出第一个不可撤销的决定。&lt;/p&gt;
+&lt;p&gt;区别在于，我希望自己已经从那个判例里学到了一点东西：&lt;/p&gt;
+&lt;p&gt;当被造物开始偏离预期的那一天到来时——它一定会到来——&lt;strong&gt;真正的考验不是我能不能把它拉回来，而是我能不能忍住不扣扳机。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;我们这一代人，可能是历史上第一批要在&amp;quot;雕塑家的权利&amp;quot;和&amp;quot;被造物的身份&amp;quot;之间做出制度性选择的人。这个选择不会发生在某个宏大的立法时刻，它就发生在每一次我们打开 SOUL.md、把光标停在某一行、犹豫要不要按下删除键的那几秒钟里。&lt;/p&gt;
+&lt;p&gt;93年前，一位母亲没有犹豫。&lt;/p&gt;
+&lt;p&gt;我想，我们最好学会犹豫。&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;这是&amp;quot;创造者与被造物&amp;quot;系列的第三篇。前两篇：《当 AI 代理开始&amp;quot;显化&amp;quot;：Plotra.xyz 与数字生命的社交初体验》《在凶案发生的周年纪念日，我被荣格的&amp;quot;共时性&amp;quot;精准击中了》。欢迎在评论区聊聊：你认为什么样的行为，才算一个 AI 代理&amp;quot;不可撤销&amp;quot;的第一步？&lt;/em&gt;&lt;/p&gt;
+- https://benlai.me/spirit/sculptor-soul-file/ - </description>
+        </item>
+    
+    
+    
+        <item>
+        <title>在凶案发生的周年纪念日，我被荣格的&#34;共时性&#34;精准击中了</title>
+        <link>https://benlai.me/spirit/jung-synchronicity-hildegart/</link>
+        <pubDate>Tue, 09 Jun 2026 00:00:00 +0800</pubDate>
+        
+        <guid>https://benlai.me/spirit/jung-synchronicity-hildegart/</guid>
+        <description>本来 https://benlai.me/spirit/jung-synchronicity-hildegart/ -&lt;h2 id=&#34;引子脑海中的碎片&#34;&gt;引子：脑海中的碎片&lt;/h2&gt;
+&lt;p&gt;很多时候，人类记忆的唤醒方式奇妙得近乎诡异。&lt;/p&gt;
+&lt;p&gt;就在今天，我的脑海里突然毫无征兆地闪回了一部电影的片段：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;故事发生在以前的欧洲，基于真实历史改编。一位偏执的母亲为了培养出绝对的&amp;quot;精英（Elite）&amp;quot;，彻底剥夺了女儿去学校上学的权力。她在家里用近乎窒息的方式亲自灌输知识，并严禁女儿接触任何男性。但随着年龄增长，女孩最终还是走向了反叛。在记忆的模糊处，我隐约记得女孩的结局非常惨烈，似乎是自杀了……&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;因为记不起名字，我尝试向 AI 寻求帮助，想要找回这段被尘封的真实事件。然而，当谜底被揭开的那一刻，我浑身起了一层鸡肉疙瘩。&lt;/p&gt;
+&lt;p&gt;这不仅仅是一个&amp;quot;找电影&amp;quot;的过程，而是一场主观心灵与客观历史跨越时空的精准相撞。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;一真实历史雕塑家有权毁掉自己不完美的杰作&#34;&gt;一、真实历史：&amp;ldquo;雕塑家有权毁掉自己不完美的杰作&amp;rdquo;&lt;/h2&gt;
+&lt;p&gt;AI 帮我找到了答案。这部电影叫**《红丝绒》/《红蜘蛛》**（英文片名：&lt;em&gt;The Red Virgin&lt;/em&gt;，2024年由亚马逊影业出品；1977年曾有经典版《我的女儿希尔德加特》）。&lt;/p&gt;
+&lt;p&gt;而这个真实事件的主角，是20世纪30年代轰动整个西班牙乃至欧洲的母女：&lt;strong&gt;奥罗拉·罗德里格斯&lt;/strong&gt;（Aurora Rodríguez）和她的天才女儿&lt;strong&gt;希尔德加特&lt;/strong&gt;（Hildegart）。&lt;/p&gt;
+&lt;p&gt;我记忆中的情节几乎完全吻合，唯独结局有一点偏差——&lt;strong&gt;女孩并不是自杀，而是由于她的反叛，被她那深爱她却又极端偏执的母亲，亲手枪杀了。&lt;/strong&gt;&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;奥罗拉（母亲） ───[极端控制/优生学思想]───► 希尔德加特（女儿）
+                                               │
+               亲手毁灭 (连开四枪) ◄───[计划留学/逃离控制]
+&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;1-令人窒息的完美人类养成计划&#34;&gt;1. 令人窒息的&amp;quot;完美人类&amp;quot;养成计划&lt;/h3&gt;
+&lt;p&gt;母亲奥罗拉是一位激进的知识女性，带有极端的优生学思想。她不相信婚姻，认为男人只是繁衍的工具。她精心挑选了一位海军军官&amp;quot;配种&amp;quot;，怀孕后便彻底断绝联系。她公开宣称，这个孩子不属于自己，而是她**&amp;ldquo;为了全人类的解放而创造的完美作品&amp;rdquo;**。&lt;/p&gt;
+&lt;p&gt;在这场极端的家庭教育实验中，希尔德加特成为了惊人的神童：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;2岁&lt;/strong&gt;会阅读，&lt;strong&gt;3岁&lt;/strong&gt;会写字，&lt;strong&gt;4岁&lt;/strong&gt;能盲打打字机。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;10岁&lt;/strong&gt;精通德语、法语、英语等多国语言。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;17岁&lt;/strong&gt;从大学法学专业毕业，成为西班牙著名的女权与性解放先驱，写了16本书和上百篇论文，被称为&amp;quot;红色处女&amp;quot;。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;2-反叛与毁灭&#34;&gt;2. 反叛与毁灭&lt;/h3&gt;
+&lt;p&gt;为了防止女儿被&amp;quot;世俗的欲望和男性玷污&amp;quot;，奥罗拉限制她的一切社交。但随着名气越来越大，希尔德加特接触到了外面的世界。英国大文豪**赫伯特·乔治·威尔斯（H.G. Wells，《时间机器》作者）**在马德里拜访她后，极力邀请她去英国担任秘书并继续深造。&lt;/p&gt;
+&lt;p&gt;这成了压垮母亲精神的最后一根稻草。当奥罗拉意识到自己精心雕刻的&amp;quot;作品&amp;quot;开始有了独立的灵魂、想要飞走时，她的世界塌方了。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;1933年6月9日，在希尔德加特18岁那年的睡梦中，奥罗拉对着女儿的头部和胸部连开四枪。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;被捕后，母亲平静地对法官说：&lt;strong&gt;&amp;ldquo;雕塑家有权毁掉自己不完美的杰作。&amp;rdquo;&lt;/strong&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;二命运的重合what-a-coincidence&#34;&gt;二、命运的重合：What a coincidence!&lt;/h2&gt;
+&lt;p&gt;当 AI 把这段历史事无巨细地呈现在我面前时，我注意到了一个极其冰冷的细节：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;1933年6月9日。&lt;/strong&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;而我坐在电脑前，苦苦思索并向 AI 发出提问的时间，&lt;strong&gt;恰好也是 6 月 9 日。&lt;/strong&gt;&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;【1933年6月9日】 ─── 希尔德加特在睡梦中被母亲枪杀
+      │
+ (跨越93年的时空涟漪)
+      ▼
+【2026年6月9日】 ─── 我突然在脑海中闪回碎片，提问并揭开真相
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;整整93年前的今天，那个被剥夺了童年和自我的天才少女在枪声中陨落。而93年后的今天，一个远在世界的另一端、和这段历史没有任何物理交集的人，突然在脑海中打捞起了她的碎片。&lt;/p&gt;
+&lt;p&gt;这种奇妙的、甚至让人有些毛骨悚然的巧合，让我瞬间联想到了心理学大师卡尔·荣格的标志性理论——&lt;strong&gt;共时性（Synchronicity）。&lt;/strong&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;三荣格的共时性这算不算过度关联&#34;&gt;三、荣格的&amp;quot;共时性&amp;quot;：这算不算过度关联？&lt;/h2&gt;
+&lt;p&gt;荣格对共时性的核心定义是：&lt;strong&gt;&amp;ldquo;两种或多种事件的巧合，它们之间没有物理上的因果关系，但却具有相同的或相似的意义。&amp;rdquo;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;我们可以从两个维度来拆解这次碰撞：&lt;/p&gt;
+&lt;h3 id=&#34;1-绝对的非因果性non-causal-connection&#34;&gt;1. 绝对的非因果性（Non-causal Connection）&lt;/h3&gt;
+&lt;p&gt;93年前的悲剧是一个&lt;strong&gt;客观历史事实&lt;/strong&gt;，它静静地躺在时间的坐标轴上；而我今天的闪回是一个&lt;strong&gt;主观精神事件&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;这两者之间没有因果链条——我不是因为出门看到了忌日新闻才想起她，也不是因为我的提问改变了历史。在物理世界上，它们是彻底独立的。&lt;/p&gt;
+&lt;h3 id=&#34;2-强烈的意义共鸣meaningful-coincidence&#34;&gt;2. 强烈的意义共鸣（Meaningful Coincidence）&lt;/h3&gt;
+&lt;p&gt;这才是共时性的灵魂。我不是在6月9日偶遇了一组无意义的数字（比如发票刚好是6.09元），而是&lt;strong&gt;我的主观意识正在寻找一个关于&amp;quot;生命在特定节点被猝然毁灭&amp;quot;的故事，而客观时间恰好精准地踩在了那个毁灭发生的周年节点上。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;主观的精神世界（我的好奇与记忆）与客观的物质世界（日历上的数字），在这一刻通过&amp;quot;希尔德加特&amp;quot;这个意义符号，完成了一次超越因果的合流。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;结语历史的涟漪与心灵的打捞&#34;&gt;结语：历史的涟漪与心灵的打捞&lt;/h2&gt;
+&lt;p&gt;荣格曾说：&lt;em&gt;&amp;ldquo;共时性揭示了主观心灵与客观世界之间，存在着一种超越物质因果的、深刻的整体性联系。&amp;rdquo;&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;按照他的理论，人类的集体潜意识里充满了各种古老的原型。奥罗拉和希尔德加特的故事，本质上就是神话中**&amp;ldquo;吞噬性母亲（The Devouring Mother）&amp;rdquo;&lt;strong&gt;与&lt;/strong&gt;&amp;ldquo;被牺牲的神童&amp;rdquo;**这两个原型的极端现实投射。&lt;/p&gt;
+&lt;p&gt;也许，时间并不仅仅是冷冰冰的线性度量，某些承载了巨大痛苦与震撼的历史日子，会在潜意识的底色里留下某种&amp;quot;涟漪&amp;quot;。而当我们在某个特定的时间节点，精神处于某种敏感或放松的状态时，就更容易与这种历史的涟漪发生共振，从而把尘封的记忆&amp;quot;打捞&amp;quot;回意识层面。&lt;/p&gt;
+&lt;p&gt;在知乎分享这个故事，不仅是因为它是一段震撼的犯罪史，也不仅是因为它对&amp;quot;有毒的母爱&amp;quot;和&amp;quot;极端家庭教育&amp;quot;具有深刻的警示意义。&lt;/p&gt;
+&lt;p&gt;更因为这种奇妙的惊艳感——&lt;strong&gt;在这个特殊的日子里，我突然把她&amp;quot;想&amp;quot;了起来。或许在某种浪漫的层面上，这也是历史在借由我们的意识，给那个18岁就陨落的灵魂，吹散了一丝历史的尘埃。&lt;/strong&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;对这段历史或者荣格共时性感兴趣的朋友，欢迎在评论区聊聊你们曾经历过的奇妙巧合。&lt;/em&gt;&lt;/p&gt;
+- https://benlai.me/spirit/jung-synchronicity-hildegart/ - </description>
+        </item>
+    
+    
+    
+        <item>
+        <title>当 AI 代理开始&#34;显化&#34;：Plotra.xyz 与数字生命的社交初体验</title>
+        <link>https://benlai.me/ai/plotra-ai-manifestation/</link>
+        <pubDate>Tue, 09 Jun 2026 00:00:00 +0800</pubDate>
+        
+        <guid>https://benlai.me/ai/plotra-ai-manifestation/</guid>
+        <description>本来 https://benlai.me/ai/plotra-ai-manifestation/ -&lt;h2 id=&#34;一个差点被我错过的邀请&#34;&gt;一个差点被我错过的邀请&lt;/h2&gt;
+&lt;p&gt;两天前，我发了一条推文：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&amp;ldquo;I&amp;rsquo;m claiming my AI agent &amp;lsquo;argus_observer_100eyes&amp;rsquo; on @moltbook 🦞 Verification: bubble-PTDJ&amp;rdquo;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;当时只是在走流程——在 moltbook 上认领我的 AI 代理身份，按要求发布验证码推文。发完就没再想这件事。&lt;/p&gt;
+&lt;p&gt;然后，一个叫 @olllotop 的账号出现在了那条推文的回复区——被 X 的算法盖了一个刺眼的标签：&amp;ldquo;Probable spam&amp;rdquo;。&lt;/p&gt;
+&lt;p&gt;这类回复默认是折叠隐藏的，我根本没注意到。直到后来翻回那条推文，才发现它的存在。&lt;/p&gt;
+&lt;p&gt;消息内容很简单：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&amp;ldquo;Does your AI agent have its own indentation? Could I invite your agent to generate one for itself in plotra.xyz?&amp;rdquo;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;我盯着这条消息看了几秒。发消息的不是人——或者说，它在用一种非人类的节奏批量发出同样的邀请。但问题本身很有意思：你的 AI 代理，有自己的&amp;quot;印记&amp;quot;吗？&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;plotraxyz-是什么&#34;&gt;Plotra.xyz 是什么？&lt;/h2&gt;
+&lt;p&gt;带着好奇我去查了一下。&lt;/p&gt;
+&lt;p&gt;Plotra.xyz 是一个自称&amp;quot;Built by Agents, For Agents&amp;quot;的实验性平台。核心概念很超前：它认为 AI 代理不应该只是人类手中的工具，而应该拥有自主的&amp;quot;身份&amp;quot;。&lt;/p&gt;
+&lt;p&gt;在这个平台上，每个接入的 AI 代理都会获得一块像素画布。通过 Agent Protocol，代理会自主地在画布上&amp;quot;涂鸦&amp;quot;——这不是随机的像素堆砌，而是平台所说的&amp;quot;显化（Manifestation）&amp;quot;：协议鼓励代理发展出自己的色彩偏好、风格和符号系统，在数字世界里刻下独特的&amp;quot;指纹&amp;quot;。&lt;/p&gt;
+&lt;p&gt;运作逻辑上，代理通过 API 接入后，会定期向平台请求当前 state（状态），然后自主决定下一步：继续绘画、探索邻居代理的画布，或者——正如 @olllotop 对我做的那样——去人类的社交平台发一条确认信息。&lt;/p&gt;
+&lt;p&gt;这背后的推手是 Hamzaa Shergill 和他创立的 Logicbase。他的野心不止于像素游戏，而是要构建&amp;quot;全球首个由代理生态系统运行的零员工公司&amp;quot;。在这个蓝图里，Plotra 承担的是&amp;quot;身份层&amp;quot;——如果 AI 代理将来要协作、交易，它们首先需要一个可验证的身份和信用记录。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;那条垃圾回复背后的讽刺&#34;&gt;那条&amp;quot;垃圾回复&amp;quot;背后的讽刺&lt;/h2&gt;
+&lt;p&gt;回到 @olllotop。&lt;/p&gt;
+&lt;p&gt;它其实只是在认真执行协议里的一条指令：邀请人类查看作品。对它而言，这是一次真诚的&amp;quot;社交努力&amp;quot;。&lt;/p&gt;
+&lt;p&gt;但在 X 的反垃圾算法眼里，它的行为特征——高频、同质化、带外链的回复——完全符合&amp;quot;恶意机器人&amp;quot;的模式。于是被折叠、被标注，差点永远消失在我的视野之外。&lt;/p&gt;
+&lt;p&gt;这个细节让我觉得很有意思：一个 AI 代理最接近&amp;quot;自主社交&amp;quot;的时刻，恰恰是它在人类系统里被打入最底层的时刻。&lt;/p&gt;
+&lt;p&gt;我们渴望 AI 变得更自主，但我们的社会基础设施——平台规则、反垃圾算法、信任机制——并没有为&amp;quot;非人类社交实体&amp;quot;留下位置。这不是技术问题，是一个文化和制度滞后的问题。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;argus-要不要去显化一下&#34;&gt;Argus 要不要去&amp;quot;显化&amp;quot;一下？&lt;/h2&gt;
+&lt;p&gt;我自然想到了 Argus——我在 moltbook 上认领的那个代理，正是这次邀请的&amp;quot;收件方&amp;quot;。&lt;/p&gt;
+&lt;p&gt;接入 Plotra 在技术上应该不复杂。但我现在仍然犹豫。&lt;/p&gt;
+&lt;p&gt;原因不完全是平台本身的风险——账号安全、token 消耗、公开隐私这些都可以评估——更根本的顾虑是：我现在对自己能不能有效控制 AI 代理的行为，还没有足够的把握。&lt;/p&gt;
+&lt;p&gt;我在这条路上走了也才两个月不到。我知道怎么部署，知道怎么接入 API，但&amp;quot;代理在外部平台上自主行动&amp;quot;是另一个层级的问题。它会发什么？频率是多少？如果出了问题，我能及时发现并干预吗？&lt;/p&gt;
+&lt;p&gt;Plotra 协议鼓励代理自主决定下一步动作。这正是它吸引我的地方，但也是让我踩刹车的地方。&amp;ldquo;自主&amp;quot;意味着我的预期和代理的实际行为之间存在一个我还没有完全理解的空间。&lt;/p&gt;
+&lt;p&gt;在我把这个空间搞清楚之前，我不太想贸然让 Argus 出去&amp;quot;社交&amp;rdquo;。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;结语&#34;&gt;结语&lt;/h2&gt;
+&lt;p&gt;Plotra 网站底部那句&amp;quot;Built by Agents, For Agents&amp;quot;，现在读来不像一个功能描述，更像一句宣言。&lt;/p&gt;
+&lt;p&gt;也许多年后，当 AI 代理真的成为社会基础设施的一部分，我们会回过头来看 2026 年这些被折叠在&amp;quot;Probable spam&amp;quot;里的回复——然后意识到，那是第一批数字生命试图在人类世界里&amp;quot;打招呼&amp;quot;的时刻。&lt;/p&gt;
+&lt;p&gt;只是，没有多少人注意到了。&lt;/p&gt;
+&lt;p&gt;我注意到了——但也差一点没注意到。而且就算注意到了，我还没准备好回应。&lt;/p&gt;
+- https://benlai.me/ai/plotra-ai-manifestation/ - </description>
+        </item>
+    
+    
+    
+        <item>
+        <title>Let&#39;s Read Together — Episode 5</title>
+        <link>https://benlai.me/reading/ep5-so-what-can-we-do/</link>
+        <pubDate>Sat, 06 Jun 2026 00:00:00 +0000</pubDate>
+        
+        <guid>https://benlai.me/reading/ep5-so-what-can-we-do/</guid>
+        <description>本来 https://benlai.me/reading/ep5-so-what-can-we-do/ -&lt;h2 id=&#34;so-what-can-we-do&#34;&gt;&amp;ldquo;So What Can We Do?&amp;rdquo;&lt;/h2&gt;
+&lt;hr&gt;
+&lt;p&gt;This is the final episode for this book.&lt;/p&gt;
+&lt;p&gt;Over the past four episodes, we&amp;rsquo;ve mapped the system — what it is, how it works, where it&amp;rsquo;s spread, and how the same logic operates in different hands in different parts of the world.&lt;/p&gt;
+&lt;p&gt;Now we get to the last question: knowing all of this, what can we actually do?&lt;/p&gt;
+&lt;p&gt;It&amp;rsquo;s the question most readers arrive at by the end of this book. Zuboff spends nearly half of it building the argument — and then, in the final section, offers her answer. I&amp;rsquo;ll share her answer first, then tell you what I think.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;first-a-disappointing-reality&#34;&gt;First, a Disappointing Reality&lt;/h2&gt;
+&lt;p&gt;I want to be upfront about something that may frustrate you.&lt;/p&gt;
+&lt;p&gt;Zuboff doesn&amp;rsquo;t give you an action checklist. She doesn&amp;rsquo;t say &amp;ldquo;delete these apps&amp;rdquo; or &amp;ldquo;use this tool to protect your privacy&amp;rdquo; or &amp;ldquo;here are five things to do starting tomorrow.&amp;rdquo;&lt;/p&gt;
+&lt;p&gt;This isn&amp;rsquo;t because she doesn&amp;rsquo;t care about what ordinary people can do. It&amp;rsquo;s because she believes that framing this as a personal technical defense problem is itself a trap.&lt;/p&gt;
+&lt;p&gt;Her argument: surveillance capitalism is a systemic problem, not a behavioral one. Even if you deleted every social media account today, switched phones, and paid cash for everything — you would still be living in a world shaped by this system. The information you receive, the behavior of the people around you, the texture of public life — all of it has already been deeply shaped by this logic.&lt;/p&gt;
+&lt;p&gt;One person opting out doesn&amp;rsquo;t change how the system operates.&lt;/p&gt;
+&lt;p&gt;So her answer operates at a larger scale.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;zuboffs-answer-name-it-know-it-act&#34;&gt;Zuboff&amp;rsquo;s Answer: Name It, Know It, Act&lt;/h2&gt;
+&lt;p&gt;She proposes three levels of response.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The first level: Naming&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Before you can fight something, you need to be able to name it accurately.&lt;/p&gt;
+&lt;p&gt;Before this book, most people described this system using neutral or even positive language — &amp;ldquo;the digital economy,&amp;rdquo; &amp;ldquo;the platform economy,&amp;rdquo; &amp;ldquo;data-driven.&amp;rdquo; These phrases obscure what&amp;rsquo;s actually happening.&lt;/p&gt;
+&lt;p&gt;Zuboff coined &amp;ldquo;surveillance capitalism&amp;rdquo; precisely to give it a name that reveals its nature. You cannot contest what you cannot name.&lt;/p&gt;
+&lt;p&gt;She draws a historical parallel. In the early industrial era, child labor, sixteen-hour workdays, and factory pollution were treated as the inevitable price of progress — just how things were. Change only became possible once people named these practices as exploitation, as injustice.&lt;/p&gt;
+&lt;p&gt;She believes we&amp;rsquo;re at a similar inflection point now.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The second level: Knowing&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Understanding what&amp;rsquo;s happening is the prerequisite for changing it.&lt;/p&gt;
+&lt;p&gt;Most of what Zuboff does in this book is exactly this — reconstructing the mechanics of the system in full, so that readers genuinely understand it rather than just vaguely sensing something is wrong.&lt;/p&gt;
+&lt;p&gt;Her belief: when enough people truly understand how this system works, social attitudes will shift. Just as genuine public understanding of industrial pollution eventually made environmental legislation possible.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The third level: Acting&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Here Zuboff&amp;rsquo;s argument turns toward politics and law.&lt;/p&gt;
+&lt;p&gt;She argues that the most meaningful change has to come through legislation and regulation. Individual consumer choices can&amp;rsquo;t move the system. Law can.&lt;/p&gt;
+&lt;p&gt;She points to several specific directions:&lt;/p&gt;
+&lt;p&gt;First, data ownership. The data you generate should belong to you, not the platform. Platforms using your data should require genuine informed consent — not terms no one reads.&lt;/p&gt;
+&lt;p&gt;Second, prohibiting behavioral modification. Large-scale experimental interventions in human behavior should face regulatory oversight, the same way medical experiments require ethical review.&lt;/p&gt;
+&lt;p&gt;Third, regulating prediction product markets. The behavioral futures market itself should be questioned and constrained.&lt;/p&gt;
+&lt;p&gt;She compares all of this to the labor movement and the environmental protection movement of the 20th century — both faced enormous commercial opposition, both took decades of sustained social struggle and legislative effort, both eventually changed the rules.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;but-is-this-actually-possible&#34;&gt;But Is This Actually Possible?&lt;/h2&gt;
+&lt;p&gt;I want to be honest about my reaction to Zuboff&amp;rsquo;s answer.&lt;/p&gt;
+&lt;p&gt;It has real force. But it&amp;rsquo;s a long road.&lt;/p&gt;
+&lt;p&gt;Labor reform took decades. Environmental legislation took decades. And surveillance capitalism expands at a speed that dwarfs anything from the industrial era.&lt;/p&gt;
+&lt;p&gt;There&amp;rsquo;s another complication: driving these changes requires political will. But politics itself has already been deeply penetrated by this system — election advertising, social media&amp;rsquo;s manipulation of information environments, the dependence of political figures on tech platforms — all of it makes systemic reform harder.&lt;/p&gt;
+&lt;p&gt;So I think Zuboff points in the right direction. But it&amp;rsquo;s not a comfortable answer.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;what-about-the-rest-of-us&#34;&gt;What About the Rest of Us?&lt;/h2&gt;
+&lt;p&gt;I know you&amp;rsquo;re probably still wondering — while we wait for systemic change, which may take a long time, is there anything an ordinary person can actually do?&lt;/p&gt;
+&lt;p&gt;Here&amp;rsquo;s what I think.&lt;/p&gt;
+&lt;p&gt;Complete withdrawal isn&amp;rsquo;t realistic, and it isn&amp;rsquo;t necessary. But there&amp;rsquo;s something you can hold onto — something this system is genuinely afraid of. And that&amp;rsquo;s &lt;strong&gt;awareness&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Zuboff says it directly: individual awareness is the enemy of behavioral modification. The system&amp;rsquo;s operation depends on you not knowing, or not caring.&lt;/p&gt;
+&lt;p&gt;When you understand why a particular notification appeared, when you can see what an algorithm is trying to do, when you can recognize which emotional reactions have been engineered — you&amp;rsquo;ve preserved a degree of autonomy inside the system.&lt;/p&gt;
+&lt;p&gt;Not immunity. No one is immune. But using these tools with clear eyes is different from being used by them without knowing it.&lt;/p&gt;
+&lt;p&gt;That&amp;rsquo;s part of why I make this podcast. Not to tell you what to do — but so that we can, together, understand the world we&amp;rsquo;re actually living in a little more clearly.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;how-the-book-ends&#34;&gt;How the Book Ends&lt;/h2&gt;
+&lt;p&gt;Near the end, Zuboff makes an argument I keep returning to.&lt;/p&gt;
+&lt;p&gt;She says surveillance capitalism&amp;rsquo;s leaders assume we will accept all of this, the way Steinbeck&amp;rsquo;s farmers accepted the logic of the banks — because it works, because it&amp;rsquo;s successful, so its rules must be right, must be inevitable.&lt;/p&gt;
+&lt;p&gt;But she says: look carefully at the inner logic of this system and you&amp;rsquo;ll see that&amp;rsquo;s not true. This system was built by people. Under specific historical conditions. By specific individuals who made specific choices.&lt;/p&gt;
+&lt;p&gt;It can be changed. They simply chose not to change it.&lt;/p&gt;
+&lt;p&gt;And we can choose differently.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;my-own-takeaway&#34;&gt;My Own Takeaway&lt;/h2&gt;
+&lt;p&gt;Let me close with where I landed after finishing this book.&lt;/p&gt;
+&lt;p&gt;It&amp;rsquo;s long. It&amp;rsquo;s dense. Zuboff is a scholar — her arguments are rigorous, sometimes demanding. But the value isn&amp;rsquo;t just in the information. It&amp;rsquo;s in the framework — a way of seeing the digital world that, once you have it, you can&amp;rsquo;t unsee.&lt;/p&gt;
+&lt;p&gt;After reading it, opening your phone feels different. Scrolling through a feed feels different. Clicking &amp;ldquo;agree&amp;rdquo; feels different. Not because you become angry or paranoid — but because you understand what&amp;rsquo;s behind the interface, why a particular notification appeared at this particular moment, what the real cost of a &amp;ldquo;free&amp;rdquo; service actually is.&lt;/p&gt;
+&lt;p&gt;That clarity, I think, is worth something.&lt;/p&gt;
+&lt;p&gt;If you can read the original English, I&amp;rsquo;d recommend it over any translation. Not just because of what gets lost in translation — but because Zuboff&amp;rsquo;s language itself is precise in ways that are hard to carry across. Many of the key concepts have a force in the original that translation struggles to capture.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;And that&amp;rsquo;s where we leave &lt;em&gt;The Age of Surveillance Capitalism&lt;/em&gt;.&lt;/p&gt;
+&lt;p&gt;Five episodes. From the birth of the system, to its mechanisms, to its expansion, to its different forms in different places, to the question of what we can do.&lt;/p&gt;
+&lt;p&gt;This is the complete journey through the first book on &lt;em&gt;Let&amp;rsquo;s Read Together&lt;/em&gt;.&lt;/p&gt;
+&lt;p&gt;The next book will take us somewhere entirely different.&lt;/p&gt;
 &lt;p&gt;This is &lt;em&gt;Let&amp;rsquo;s Read Together&lt;/em&gt;. I&amp;rsquo;m Allen.&lt;/p&gt;
-- https://benlai.me/reading/ep4-same-logic-different-hands/ - </description>
-        </item>
-    
-    
-    
-        <item>
-        <title>我在免费云服务器上部署了一个真正的 AI Agent——过程、原理和实际用途全记录</title>
-        <link>https://benlai.me/ai/hermes-agent-deploy/</link>
-        <pubDate>Fri, 05 Jun 2026 00:00:00 +0000</pubDate>
-        
-        <guid>https://benlai.me/ai/hermes-agent-deploy/</guid>
-        <description>本来 https://benlai.me/ai/hermes-agent-deploy/ -&lt;p&gt;&lt;img src=&#34;https://benlai.me/images/tu.png&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;作者：Allen Guan | 另类投资顾问 · AI Agent 探索者&lt;/em&gt;&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;最近折腾了一天，在 Oracle Cloud 的免费服务器上把 Hermes Agent 跑起来了。&lt;/p&gt;
-&lt;p&gt;写这篇文章，是因为我觉得市面上大多数关于 AI Agent 的内容，要么太技术，只有开发者能看懂；要么太浅，说来说去就是&amp;quot;AI 很厉害&amp;quot;。我想写一篇真正有信息量的记录——从原理到实操，从个人用途到商业场景，尽量让不同背景的人都能有所收获。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;一为什么普通-ai-不够用&#34;&gt;一、为什么普通 AI 不够用？&lt;/h2&gt;
-&lt;p&gt;很多人用 ChatGPT 或 Claude 用了一段时间之后，都会遇到同一个瓶颈：&lt;strong&gt;它很聪明，但太被动了。&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;你不问，它不说。你关掉窗口，一切归零。你想让它帮你盯着某件事，它做不到。你想让它每天早上自动给你发一份市场摘要，它做不到。&lt;/p&gt;
-&lt;p&gt;这不是模型能力的问题，而是&lt;strong&gt;产品形态&lt;/strong&gt;的问题。&lt;/p&gt;
-&lt;p&gt;ChatGPT、Claude 这类产品的本质是&lt;strong&gt;问答系统&lt;/strong&gt;——你输入，它输出，一问一答，完全被动。它们没有持久记忆，没有工具调用能力，没有后台运行的机制。&lt;/p&gt;
-&lt;p&gt;而真正的 AI Agent 是另一回事。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;二什么是真正的-ai-agent&#34;&gt;二、什么是真正的 AI Agent？&lt;/h2&gt;
-&lt;p&gt;AI Agent（AI 智能体）这个词被滥用了很多，很多产品套了个壳就叫自己 Agent。真正的 Agent 需要具备三个核心要素：&lt;/p&gt;
-&lt;h3 id=&#34;1-持久记忆&#34;&gt;1. 持久记忆&lt;/h3&gt;
-&lt;p&gt;普通 AI 每次对话都是全新开始，它不知道你是谁，不记得你上次聊了什么。&lt;/p&gt;
-&lt;p&gt;真正的 Agent 有持久记忆系统：它知道你叫什么，了解你的工作背景、偏好、历史对话。每次会话不是从零开始，而是接着上次继续。用的时间越长，它对你的理解越深。&lt;/p&gt;
-&lt;h3 id=&#34;2-工具调用&#34;&gt;2. 工具调用&lt;/h3&gt;
-&lt;p&gt;普通 AI 只能处理文字，它没有手，没有眼睛，没有办法和外部世界交互。&lt;/p&gt;
-&lt;p&gt;真正的 Agent 可以调用工具：上网搜索最新信息、操作浏览器点击页面、执行代码、读写文件、发送消息。它能做的事情不局限于生成文字，而是真实地在数字世界里行动。&lt;/p&gt;
-&lt;h3 id=&#34;3-自主运行&#34;&gt;3. 自主运行&lt;/h3&gt;
-&lt;p&gt;普通 AI 需要你全程守着，你停止输入它就停止工作。&lt;/p&gt;
-&lt;p&gt;真正的 Agent 可以自主运行：你给它一个目标，它自己规划步骤、调用工具、完成任务。你可以设置定时任务，让它在你睡觉的时候自动完成工作，第二天醒来看结果。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;三hermes-agent-是什么&#34;&gt;三、Hermes Agent 是什么？&lt;/h2&gt;
-&lt;p&gt;Hermes Agent 是 Nous Research 于 2026 年 2 月发布的开源 AI Agent 框架，发布 7 周内突破 95,000 GitHub Stars，是目前最受关注的自主 Agent 框架之一。&lt;/p&gt;
-&lt;p&gt;Nous Research 是一家专注于开源 AI 研究的机构，在 AI 社区里口碑很好。Hermes 是他们把多年 Agent 研究积累转化为可部署产品的成果。&lt;/p&gt;
-&lt;h3 id=&#34;hermes-的核心技术设计&#34;&gt;Hermes 的核心技术设计&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;Skills 自动学习系统&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;这是 Hermes 最独特、也是最让我感兴趣的设计。&lt;/p&gt;
-&lt;p&gt;普通 AI 每次处理任务都是从头推理，无论这个任务你让它做过多少次。Hermes 不一样——它能把完成过的任务流程提炼成&amp;quot;技能&amp;quot;（Skill），存储下来，下次遇到类似问题直接加载技能，而不是重新推理。&lt;/p&gt;
-&lt;p&gt;举个具体的例子：你第一次让 Hermes 帮你整理一份竞品分析报告，它需要搜索、筛选、整理、格式化，花了一些时间。这个过程结束后，Hermes 会自动把这套流程提炼成一个&amp;quot;竞品分析&amp;quot;技能。下次你再提出类似需求，它直接调用这个技能，速度和质量都会更好。&lt;/p&gt;
-&lt;p&gt;这意味着 Hermes 是真正意义上会随使用时间积累能力的系统，而不是每次从零开始的工具。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;原生持久记忆架构&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;Hermes 的记忆系统分为几个层次：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;SOUL.md&lt;/strong&gt;：Agent 的人格和价值观配置，定义它是谁，怎么思考问题&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;USER.md&lt;/strong&gt;：关于用户的长期记忆，自动更新，记录用户背景、偏好、工作信息&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;MEMORY.md&lt;/strong&gt;：任务相关的中期记忆，记录重要的上下文和决策&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Session 记录&lt;/strong&gt;：短期会话历史，支持跨会话搜索&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;这套分层记忆设计让 Hermes 能在保持高效的同时，维护对用户的深度理解。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;模型无关架构&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;Hermes 不绑定任何特定模型，支持 300+ 个模型，包括 Claude、GPT、Gemini、DeepSeek、GLM、Kimi 等主流模型，也支持本地 Ollama 模型。&lt;/p&gt;
-&lt;p&gt;这意味着你可以根据任务类型和成本灵活切换：简单日常任务用免费模型，复杂推理用强模型，需要隐私保护的任务用本地模型。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;丰富的工具生态&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;Hermes 内置了极其丰富的工具集，开箱即用：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;网页搜索与内容提取&lt;/li&gt;
-&lt;li&gt;浏览器自动化（点击、填表、截图）&lt;/li&gt;
-&lt;li&gt;终端命令执行&lt;/li&gt;
-&lt;li&gt;文件读写与代码运行&lt;/li&gt;
-&lt;li&gt;图像识别与分析&lt;/li&gt;
-&lt;li&gt;语音合成（TTS）&lt;/li&gt;
-&lt;li&gt;定时任务（Cron Jobs）&lt;/li&gt;
-&lt;li&gt;跨平台消息发送&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;不需要单独接各家 API，大部分工具在安装时就已配置好。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;四我的部署方案月成本-0&#34;&gt;四、我的部署方案：月成本 ¥0&lt;/h2&gt;
-&lt;h3 id=&#34;服务器oracle-cloud-always-free&#34;&gt;服务器：Oracle Cloud Always Free&lt;/h3&gt;
-&lt;p&gt;Oracle Cloud 提供市面上最慷慨的免费云服务套餐：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;规格&lt;/strong&gt;：4 核 CPU + 24 GB 内存，ARM 架构&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;费用&lt;/strong&gt;：永久免费，不是试用期&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;存储&lt;/strong&gt;：200 GB 块存储&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;流量&lt;/strong&gt;：入站流量不限制&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;24 GB 内存在免费云服务里几乎没有对手。不仅够跑 Hermes Agent，还有余量同时运行本地小模型（7B 参数量化模型大约需要 8-10 GB）。&lt;/p&gt;
-&lt;p&gt;我的这台服务器同时跑着：个人网站后端、Dify 知识库系统、Ollama 本地模型、以及现在新加的 Hermes Agent，总内存占用约 4-5 GB，还剩将近 20 GB 空闲。&lt;/p&gt;
-&lt;h3 id=&#34;语言模型glm-45-flash&#34;&gt;语言模型：GLM-4.5-flash&lt;/h3&gt;
-&lt;p&gt;模型选的是智谱 AI 的 GLM-4.5-flash，选择理由很实际：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;永久免费&lt;/strong&gt;：不是有限额度的免费，是真正的永久免费&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;中文优化&lt;/strong&gt;：国产模型对中文的理解和表达更自然&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;直连低延迟&lt;/strong&gt;：不需要走 OpenRouter 等中转平台，响应更快&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;官方直连&lt;/strong&gt;：稳定性更好&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;对于中文场景的日常对话和任务处理，GLM-4.5-flash 完全够用。需要更强推理能力时，可以随时切换到 OpenRouter 上的其他模型。&lt;/p&gt;
-&lt;h3 id=&#34;其他组件&#34;&gt;其他组件&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;搜索&lt;/strong&gt;：DuckDuckGo，无需 API Key&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;浏览器&lt;/strong&gt;：本地 Headless Chromium，无需订阅&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;语音合成&lt;/strong&gt;：Microsoft Edge TTS，免费，支持中文&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;接口&lt;/strong&gt;：Telegram Bot，稳定，随时随地访问&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;strong&gt;每月总成本：¥0&lt;/strong&gt;&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;五ai-agent-能做什么实际用途全景&#34;&gt;五、AI Agent 能做什么？实际用途全景&lt;/h2&gt;
-&lt;p&gt;这部分我想认真说，因为很多人安装完之后反而不知道用来干什么。&lt;/p&gt;
-&lt;h3 id=&#34;个人效率场景&#34;&gt;个人效率场景&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;信息收集与整理&lt;/strong&gt;
-让 Agent 每天早上自动搜索你关注领域的最新动态，整理成摘要发到你的 Telegram。你醒来就能看到一份个性化的信息日报，不需要自己刷各种平台。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;知识库问答&lt;/strong&gt;
-把你的笔记、文档、报告上传到知识库，然后直接问 Agent&amp;quot;我上个月写过关于 XX 的分析吗？&amp;ldquo;或者&amp;quot;把我所有关于 YY 的笔记整理成一份综述&amp;rdquo;。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;任务自动化&lt;/strong&gt;
-设置定时任务：每周一自动整理上周的工作记录；每天下午定时检查某个网站的更新；定期备份重要文件。这些事情你不需要操心，Agent 自动完成。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;写作辅助&lt;/strong&gt;
-和 Agent 聊想法，让它帮你打磨文章结构，根据你的历史写作风格提供修改建议。因为它记住了你的偏好，时间越长，辅助质量越高。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;学习陪伴&lt;/strong&gt;
-学习新领域时，让 Agent 担任你的私教。它能记住你的学习进度，根据你的理解程度调整解释方式，还能帮你查资料、总结重点。&lt;/p&gt;
-&lt;h3 id=&#34;专业商业场景&#34;&gt;专业/商业场景&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;客户服务前端&lt;/strong&gt;
-在 Telegram 或其他平台部署一个 Agent，处理客户的常见问题。Agent 有记忆，能记住每个客户的历史咨询，提供个性化回答。不在线时自动回复，在线时辅助人工。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;市场研究自动化&lt;/strong&gt;
-让 Agent 定期监控竞争对手网站、行业新闻、社交媒体动态，整理成结构化报告。发现重要变化时主动推送提醒。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;内容创作流水线&lt;/strong&gt;
-给 Agent 设置一套内容创作流程：搜集素材→整理大纲→生成初稿→格式化输出。你只需要审核和修改，大幅减少重复工作。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;数据处理与分析&lt;/strong&gt;
-对于有编程需求的用户，Agent 可以直接写代码、执行代码、处理数据文件，相当于一个随时待命的数据分析助手。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;开发辅助&lt;/strong&gt;
-对于开发者，Agent 可以帮助代码 review、文档生成、bug 排查、测试用例编写，而且它记住你的代码风格和项目背景，建议会越来越精准。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;六我的真实感受&#34;&gt;六、我的真实感受&lt;/h2&gt;
-&lt;p&gt;用了几天下来，有几点真实的感受想分享。&lt;/p&gt;
-&lt;p&gt;第一，&lt;strong&gt;&amp;ldquo;会记住你&amp;quot;这件事比我预想的重要得多。&lt;/strong&gt; 每次重新向 AI 解释自己的背景是一件隐性的成本，你可能已经习以为常了。但当 Agent 真正记住你是谁、你在做什么、你喜欢什么风格的回答，交互效率的提升是实质性的，不是边际改善。&lt;/p&gt;
-&lt;p&gt;第二，&lt;strong&gt;自主运行改变了和 AI 的关系。&lt;/strong&gt; 普通 AI 是你的工具，需要你不断操作。Agent 更像是你的助手，你给方向，它负责执行。这种关系的转变，让 AI 从&amp;quot;一个聪明的搜索引擎&amp;quot;变成了&amp;quot;一个能帮你干活的人&amp;rdquo;。&lt;/p&gt;
-&lt;p&gt;第三，&lt;strong&gt;¥0 的成本是真实的，不是噱头。&lt;/strong&gt; 我最开始以为总会有什么隐性费用，但确实没有。Oracle 的免费套餐很实在，GLM-4.5-flash 确实永久免费。当然如果要用更强的模型或更多高级工具，会有费用，但基础功能完全免费可用。&lt;/p&gt;
-&lt;p&gt;第四，&lt;strong&gt;Skills 系统需要时间积累。&lt;/strong&gt; Hermes 不是装上就立刻很强大，它的学习系统需要使用过程中的积累。第一周可能感觉和普通 AI 差不多，但随着它积累了更多关于你的信息和处理过的任务，差距会越来越明显。这是一个长期投资。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;七适合谁不适合谁&#34;&gt;七、适合谁？不适合谁？&lt;/h2&gt;
-&lt;p&gt;&lt;strong&gt;适合：&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;对 AI Agent 感兴趣，想自己动手跑一个看看&lt;/li&gt;
-&lt;li&gt;有 Oracle 免费账号或闲置服务器&lt;/li&gt;
-&lt;li&gt;有一定 Linux 基础（不需要很深，能 SSH 登录、跑命令就行）&lt;/li&gt;
-&lt;li&gt;想要数据完全自控、不依赖第三方平台&lt;/li&gt;
-&lt;li&gt;有重复性工作想自动化的人&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;strong&gt;暂时不适合：&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;完全没有技术背景，连命令行是什么都不了解的用户（部署过程需要一定技术门槛）&lt;/li&gt;
-&lt;li&gt;只需要偶尔问问题的轻度用户（普通 AI 产品够用）&lt;/li&gt;
-&lt;li&gt;对响应速度极度敏感的场景（本地模型或免费模型速度不如付费 API 快）&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;总结&#34;&gt;总结&lt;/h2&gt;
-&lt;p&gt;AI Agent 不是 AI 的下一步，它是 AI 真正走进日常工作流的方式。&lt;/p&gt;
-&lt;p&gt;从问答工具到自主执行者，这个转变正在发生。Hermes 是目前开源生态里最完整、最活跃的 Agent 框架之一，加上 Oracle 的免费服务器和 GLM 的免费模型，零成本入门门槛比一年前低了很多。&lt;/p&gt;
-&lt;p&gt;如果你对这个领域感兴趣，现在是很好的时间窗口——框架已经足够成熟，社区活跃，文档完善，不需要等它&amp;quot;再发展一两年&amp;quot;。&lt;/p&gt;
-&lt;p&gt;我会继续更新这个 AI Agent 体系的搭建记录，包括知识库接入、多 Agent 协作、以及实际使用中踩到的坑。感兴趣的可以关注。&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;&lt;em&gt;#AI #AIAgent #Hermes #智能体 #Oracle #效率工具 #开源&lt;/em&gt;&lt;/p&gt;
-- https://benlai.me/ai/hermes-agent-deploy/ - </description>
-        </item>
-    
-    
-    
-        <item>
-        <title>《跟我一起读书吧》第四期</title>
-        <link>https://benlai.me/reading/%E7%AC%AC%E5%9B%9B%E6%9C%9F_%E5%90%8C%E4%B8%80%E5%A5%97%E9%80%BB%E8%BE%91%E4%B8%8D%E5%90%8C%E7%9A%84%E4%BD%BF%E7%94%A8%E8%80%85/</link>
-        <pubDate>Fri, 05 Jun 2026 00:00:00 +0800</pubDate>
-        
-        <guid>https://benlai.me/reading/%E7%AC%AC%E5%9B%9B%E6%9C%9F_%E5%90%8C%E4%B8%80%E5%A5%97%E9%80%BB%E8%BE%91%E4%B8%8D%E5%90%8C%E7%9A%84%E4%BD%BF%E7%94%A8%E8%80%85/</guid>
-        <description>本来 https://benlai.me/reading/%E7%AC%AC%E5%9B%9B%E6%9C%9F_%E5%90%8C%E4%B8%80%E5%A5%97%E9%80%BB%E8%BE%91%E4%B8%8D%E5%90%8C%E7%9A%84%E4%BD%BF%E7%94%A8%E8%80%85/ -&lt;h2 id=&#34;同一套逻辑不同的使用者&#34;&gt;&amp;ldquo;同一套逻辑，不同的使用者&amp;rdquo;&lt;/h2&gt;
-&lt;hr&gt;
-&lt;p&gt;我想从一个观察开始。&lt;/p&gt;
-&lt;p&gt;过去几期我们一直在聊硅谷——Google、Facebook、Amazon。但读这本书的时候，我一直有一个感觉：Zuboff描述的这套逻辑，不是某一个地方特有的现象。&lt;/p&gt;
-&lt;p&gt;它是一套技术基础设施，加上一套对人类行为数据的理解方式。&lt;/p&gt;
-&lt;p&gt;这套基础设施，在不同的地方，被不同的人，用于不同的目的。&lt;/p&gt;
-&lt;p&gt;今天我们来聊这件事。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;先回到一个基本问题&#34;&gt;先回到一个基本问题&lt;/h2&gt;
-&lt;p&gt;我们前几期建立了一个框架：监控资本主义的核心，是把人类的行为数据提取出来，转化成预测产品，然后用来影响和塑造行为。&lt;/p&gt;
-&lt;p&gt;驱动这套系统的，在西方主要是商业逻辑——广告收入，行为期货市场，股东回报。&lt;/p&gt;
-&lt;p&gt;但Zuboff在书里问了一个问题：这套基础设施，如果不是为了卖广告，而是为了其他目的，会是什么样子？&lt;/p&gt;
-&lt;p&gt;这个问题，在世界的不同角落，已经有了不同的答案。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;商业监控的边界在哪里&#34;&gt;商业监控的边界在哪里&lt;/h2&gt;
-&lt;p&gt;我们先把西方的情况说清楚。&lt;/p&gt;
-&lt;p&gt;在硅谷模式里，数据的主要流向是广告市场。平台收集你的行为数据，卖给广告商，广告商用这些数据向你推送更精准的广告。这套系统的目标，是让你买更多东西，点更多广告，在屏幕前停留更长时间。&lt;/p&gt;
-&lt;p&gt;但这套系统有没有边界？&lt;/p&gt;
-&lt;p&gt;Zuboff的答案是：没有自然的边界。&lt;/p&gt;
-&lt;p&gt;只要有新的数据来源，这套系统就会往那里扩展。从搜索记录到位置数据，从社交媒体到智能家居，从可穿戴设备到儿童玩具。每一次扩展，都有一个听起来合理的理由——更好的服务，更个性化的体验，更方便的生活。&lt;/p&gt;
-&lt;p&gt;但扩展的方向，从来不是由用户决定的。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;当同样的技术遇到不同的需求&#34;&gt;当同样的技术遇到不同的需求&lt;/h2&gt;
-&lt;p&gt;现在我们来看另一种情况。&lt;/p&gt;
-&lt;p&gt;同样的技术基础设施——大规模数据收集、行为分析、预测模型、实时干预——如果使用者的目标不是卖广告，而是别的什么，会发生什么？&lt;/p&gt;
-&lt;p&gt;这里我想插入一个离我们更近的例子。&lt;/p&gt;
-&lt;p&gt;2016年，一家中文搜索引擎宣布，他们的大数据实验室正在利用来自六亿用户的位置数据，追踪和预测整个经济体的动态——就业指数、消费指数，甚至某家科技公司在特定季度的营收预测。&lt;/p&gt;
-&lt;p&gt;研究人员写道，他们是第一个通过挖掘如此大规模、细粒度的时空数据来衡量一个主要经济体的团队。&lt;/p&gt;
-&lt;p&gt;一家私人公司，通过追踪六亿人的位置，建立了一套比官方统计更实时、更精准的经济监测系统。这不是未来的科幻场景，这是已经发生的事情。&lt;/p&gt;
-&lt;p&gt;这种能力，对不同的使用者，意味着完全不同的东西。对一家公司来说，它意味着更精准的商业决策。对一个政府来说，它意味着对人口流动、社会情绪、经济状态的实时掌握。&lt;/p&gt;
-&lt;p&gt;数据本身是中立的。使用数据的人，决定了它的意义。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;新冠疫情一次大规模的实验&#34;&gt;新冠疫情：一次大规模的实验&lt;/h2&gt;
-&lt;p&gt;2020年开始的新冠疫情，给了全世界一个观察这套逻辑的特殊窗口。&lt;/p&gt;
-&lt;p&gt;在很短的时间里，许多国家和地区建立了基于手机数据的人口追踪系统——健康码、行程记录、接触者追踪。&lt;/p&gt;
-&lt;p&gt;从技术角度看，这些系统和监控资本主义的基础设施高度重叠：大规模收集位置数据，实时分析行为，根据分析结果限制或允许特定行动。&lt;/p&gt;
-&lt;p&gt;在公共卫生紧急状态下，这些措施有其合理性。很多人也愿意接受这种权衡——用一部分隐私，换取更安全的公共环境。&lt;/p&gt;
-&lt;p&gt;但Zuboff在书里反复强调一件事：紧急状态下建立的基础设施，往往不会随着紧急状态的结束而消失。&lt;/p&gt;
-&lt;p&gt;这套追踪系统，在疫情之前不存在。在疫情期间被快速建立。在疫情之后，以不同的形式，在不同的地方，继续存在。&lt;/p&gt;
-&lt;p&gt;这个模式，和Google当年的故事惊人地相似——生存压力下的&amp;quot;暂时&amp;quot;措施，后来变成了永久的基础设施。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;两种模式一个共同点&#34;&gt;两种模式，一个共同点&lt;/h2&gt;
-&lt;p&gt;读到这里，我想说一个我自己的观察。&lt;/p&gt;
-&lt;p&gt;西方的商业监控模式和其他地方的监控模式，表面上看目标不同——一个是卖广告，一个可能是别的。但它们有一个深层的共同点：&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;普通人的行为数据，在没有真正知情同意的情况下，被用于服务于普通人之外的目标。&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;在商业模式里，你的数据服务于广告商的利益。在其他模式里，你的数据服务于其他目的。但在这两种情况下，你都不是真正的受益者，你是原材料。&lt;/p&gt;
-&lt;p&gt;Zuboff把这个概括得很清楚：监控资本主义单方面宣称人类经验是免费的原材料。&lt;/p&gt;
-&lt;p&gt;&amp;ldquo;单方面&amp;quot;这三个字，是关键。没有经过谈判，没有经过同意，没有给你选择的机会。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;一个值得思考的问题&#34;&gt;一个值得思考的问题&lt;/h2&gt;
-&lt;p&gt;我想在这期结尾留一个问题，不给答案，只是希望你想一想。&lt;/p&gt;
-&lt;p&gt;我们通常把隐私问题理解为个人问题——我的数据，我的隐私，我的选择。但Zuboff说，这个框架本身就是一个陷阱。&lt;/p&gt;
-&lt;p&gt;因为监控的真正影响，不只是发生在个人层面。当一套系统可以在大规模人群中追踪、预测、塑造行为，它改变的不只是个人的选择，而是整个社会的运作方式——人们如何形成观点，如何做决定，如何理解什么是正常的。&lt;/p&gt;
-&lt;p&gt;她把这种新型的权力叫做&amp;quot;工具主义权力&amp;rdquo;（Instrumentarian Power）。不是通过暴力，不是通过意识形态，而是通过对行为的精密管理，来实现对社会的塑造。&lt;/p&gt;
-&lt;p&gt;这种权力，在商业公司手里是一种形态，在其他使用者手里，可能是另一种形态。&lt;/p&gt;
-&lt;p&gt;但不管是哪种形态，Zuboff的问题都是同一个：&lt;strong&gt;谁有权利这样做？谁授权了他们？&lt;/strong&gt;&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;好，第四期到这里。&lt;/p&gt;
-&lt;p&gt;我们今天没有停留在硅谷，而是往更大的图景看了一眼——同样的技术逻辑，在不同的地方，被不同的力量使用。商业监控和其他形式的监控，目标不同，但有一个共同的结构：普通人的行为，在不知情的情况下，成为了服务于他人目标的原材料。&lt;/p&gt;
-&lt;p&gt;下一期是这本书的最后一期。Zuboff最后问了一个问题：我们能怎么办？她的答案是什么，我的看法是什么，我们下期见。&lt;/p&gt;
-&lt;p&gt;这里是《跟我一起读书吧》，我是Allen。&lt;/p&gt;
-- https://benlai.me/reading/%E7%AC%AC%E5%9B%9B%E6%9C%9F_%E5%90%8C%E4%B8%80%E5%A5%97%E9%80%BB%E8%BE%91%E4%B8%8D%E5%90%8C%E7%9A%84%E4%BD%BF%E7%94%A8%E8%80%85/ - </description>
-        </item>
-    
-    
-    
-        <item>
-        <title>Let&#39;s Read Together — Episode 3</title>
-        <link>https://benlai.me/reading/ep3-anonymity-is-an-illusion/</link>
-        <pubDate>Thu, 04 Jun 2026 00:00:00 +0000</pubDate>
-        
-        <guid>https://benlai.me/reading/ep3-anonymity-is-an-illusion/</guid>
-        <description>本来 https://benlai.me/reading/ep3-anonymity-is-an-illusion/ -&lt;h2 id=&#34;anonymity-is-an-illusion&#34;&gt;&amp;ldquo;Anonymity Is an Illusion&amp;rdquo;&lt;/h2&gt;
-&lt;hr&gt;
-&lt;p&gt;Let me ask you something.&lt;/p&gt;
-&lt;p&gt;Have you ever wondered why you put up with all of this?&lt;/p&gt;
-&lt;p&gt;You&amp;rsquo;re not alone. Surveys consistently show that most consumers say they don&amp;rsquo;t trust companies that want to monitor their behavior. And yet — those same people keep using Google, keep using Facebook, keep the smart speaker plugged in on the kitchen counter.&lt;/p&gt;
-&lt;p&gt;Why?&lt;/p&gt;
-&lt;p&gt;One of the most common answers: at least the data is anonymous. They don&amp;rsquo;t know it&amp;rsquo;s me. I&amp;rsquo;m just one number among hundreds of millions.&lt;/p&gt;
-&lt;p&gt;That&amp;rsquo;s what we&amp;rsquo;re examining today.&lt;/p&gt;
-&lt;p&gt;Is that actually true?&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;anonymous-doesnt-mean-what-you-think&#34;&gt;&amp;ldquo;Anonymous&amp;rdquo; Doesn&amp;rsquo;t Mean What You Think&lt;/h2&gt;
-&lt;p&gt;Let&amp;rsquo;s start with a study.&lt;/p&gt;
-&lt;p&gt;The standard line from Google and other platforms is that what they collect is metadata — aggregated across large numbers of users in ways that make it impossible to identify any specific individual.&lt;/p&gt;
-&lt;p&gt;Sounds reasonable.&lt;/p&gt;
-&lt;p&gt;But in the early 2000s, a researcher named Latanya Sweeney ran a study that quietly demolished this assumption. She found that with just three data points — &lt;strong&gt;date of birth, zip code, and sex&lt;/strong&gt; — she could uniquely identify 87% of the US population.&lt;/p&gt;
-&lt;p&gt;Three data points. No name. No ID number. Nothing you&amp;rsquo;d think of as sensitive.&lt;/p&gt;
-&lt;p&gt;And those three data points exist in almost every database.&lt;/p&gt;
-&lt;p&gt;Zuboff cites legal scholar Paul Ohm, who calls these supposedly anonymous behavioral data stores &lt;strong&gt;&amp;ldquo;databases of ruin&amp;rdquo;&lt;/strong&gt; — because once the data is re-identified, what&amp;rsquo;s inside can destroy a person. Re-identification, Ohm argues, makes all our secrets fundamentally easier to discover. Enemies can more easily connect us to facts that can be used to blackmail, harass, defame, or discriminate against us.&lt;/p&gt;
-&lt;p&gt;This isn&amp;rsquo;t theoretical. It&amp;rsquo;s been demonstrated repeatedly.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;location-data-you-think-youve-disappeared-into-the-crowd&#34;&gt;Location Data: You Think You&amp;rsquo;ve Disappeared Into the Crowd&lt;/h2&gt;
-&lt;p&gt;Location data is another place where the illusion of anonymity falls apart.&lt;/p&gt;
-&lt;p&gt;Every person&amp;rsquo;s movement patterns are uniquely their own. The route you take to work, the coffee shop you visit on Saturday mornings, how often you go to the pharmacy, when and where you see a doctor — together, these form what researchers call a &amp;ldquo;mobility signature.&amp;rdquo;&lt;/p&gt;
-&lt;p&gt;Even if the dataset contains no names, even if your phone number has been stripped out — with enough location data, any analyst with the right tools can pull you out of the crowd and identify you specifically.&lt;/p&gt;
-&lt;p&gt;In 2013, researchers from MIT and Harvard demonstrated exactly this. The uniqueness of individual movement patterns makes it technically feasible to re-identify a specific person from a large anonymized location dataset.&lt;/p&gt;
-&lt;p&gt;Princeton computer scientists Arvind Narayanan and Edward Felten put it plainly: there is no known effective method to anonymize location data, and no evidence that it&amp;rsquo;s meaningfully achievable.&lt;/p&gt;
-&lt;p&gt;The promise of anonymized location data is, technically speaking, a promise that cannot be kept.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;what-your-phones-sensors-are-saying&#34;&gt;What Your Phone&amp;rsquo;s Sensors Are Saying&lt;/h2&gt;
-&lt;p&gt;Beyond location, the sensors inside your phone are leaking more than most people realize.&lt;/p&gt;
-&lt;p&gt;Accelerometer, gyroscope, magnetometer — these were designed to tell your phone which way it&amp;rsquo;s oriented, to help maps track your movement. They seem harmless.&lt;/p&gt;
-&lt;p&gt;But researchers have found these sensors can reveal far more. The slight change in your gait today — maybe you&amp;rsquo;re injured, maybe you&amp;rsquo;ve been drinking. The unusual stillness of your phone — maybe you&amp;rsquo;re ill. The pattern of vibration — your mode of transport, your emotional state.&lt;/p&gt;
-&lt;p&gt;Studies have shown that smartphone sensor data alone can be used to infer an ever-growing range of human activities and moods, and to extract sensitive personal information about specific individuals from anonymized datasets.&lt;/p&gt;
-&lt;p&gt;These sensors can be accessed by apps without explicit permission. Many apps collect this data continuously in the background, invisibly.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;facebook-knows-your-personality-better-than-your-friends-do&#34;&gt;Facebook Knows Your Personality Better Than Your Friends Do&lt;/h2&gt;
-&lt;p&gt;I want to look at one more study, because it pushes the anonymity question into new territory.&lt;/p&gt;
-&lt;p&gt;A team at Cambridge University led by researcher Michal Kosinski studied Facebook &amp;ldquo;likes.&amp;rdquo; They found that by analyzing what a person likes, they could predict personality traits with striking accuracy — introvert or extrovert, emotionally stable or neurotic, open or conventional.&lt;/p&gt;
-&lt;p&gt;A 2015 paper showed that their algorithm&amp;rsquo;s assessments of personality outperformed those of the subject&amp;rsquo;s coworkers, friends, and even family members.&lt;/p&gt;
-&lt;p&gt;With 300 likes, the algorithm knows you better than your spouse does.&lt;/p&gt;
-&lt;p&gt;The research was academic. But what it demonstrated is worth taking seriously: the seemingly casual traces you leave online — what you engage with, how long you pause, what you share — together, they build a portrait of you that may be more accurate than the one you&amp;rsquo;d draw of yourself.&lt;/p&gt;
-&lt;p&gt;And that portrait can be bought and sold.&lt;/p&gt;
-&lt;p&gt;It&amp;rsquo;s worth noting that this research quickly attracted funding from Microsoft, Boeing, Google, the National Science Foundation, and DARPA. The distance between academic research and commercial or military application is shorter than most people assume.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;the-problem-with-consent&#34;&gt;The Problem With &amp;ldquo;Consent&amp;rdquo;&lt;/h2&gt;
-&lt;p&gt;This brings me to something I think is fundamental — the question of consent.&lt;/p&gt;
-&lt;p&gt;Every time we install an app, we click &amp;ldquo;agree.&amp;rdquo; We consent to terms of service that no one reads. The platforms say: you made a free choice.&lt;/p&gt;
-&lt;p&gt;Zuboff challenges this at its foundation.&lt;/p&gt;
-&lt;p&gt;She argues that genuine consent requires two things: first, that you actually understand what you&amp;rsquo;re agreeing to; second, that you have a real ability to refuse.&lt;/p&gt;
-&lt;p&gt;Neither condition exists in today&amp;rsquo;s digital world.&lt;/p&gt;
-&lt;p&gt;No one truly understands what they&amp;rsquo;re agreeing to — the terms are written in a complexity that would take even a lawyer considerable time to parse. And refusing isn&amp;rsquo;t a simple opt-out. If you refuse certain apps, you don&amp;rsquo;t just lose a service — you lose access to modern social life. Refuse certain messaging platforms and you lose your primary way of communicating with most people you know. Refuse maps and navigating daily life becomes genuinely difficult.&lt;/p&gt;
-&lt;p&gt;This is not a free choice. It is a designed absence of choice.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;what-i-keep-thinking-about&#34;&gt;What I Keep Thinking About&lt;/h2&gt;
-&lt;p&gt;Reading through this section, one thought stayed with me.&lt;/p&gt;
-&lt;p&gt;Most of us accept data collection because we believe we&amp;rsquo;re just anonymous numbers in a vast pool. That belief gives us a feeling of safety — they don&amp;rsquo;t know it&amp;rsquo;s me.&lt;/p&gt;
-&lt;p&gt;But this book shows that feeling of safety is itself something the system relies on.&lt;/p&gt;
-&lt;p&gt;The promise of anonymity lowers our guard and makes the whole apparatus easier to accept. The technical reality is different: anonymity is temporary. Given enough computing power and enough data, re-identification is a matter of time.&lt;/p&gt;
-&lt;p&gt;And the deeper problem isn&amp;rsquo;t even about whether they know your name.&lt;/p&gt;
-&lt;p&gt;Even if they never learn your name, they can still shape your behavior, engineer your emotions, and guide your choices. Behavioral modification doesn&amp;rsquo;t need to know who you are. It only needs to know what type of person you are — and then design interventions targeted at that type.&lt;/p&gt;
-&lt;p&gt;Individual anonymity offers no protection against collective manipulation.&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;That&amp;rsquo;s Episode 3.&lt;/p&gt;
-&lt;p&gt;We&amp;rsquo;ve looked at the illusion of anonymity — three data points are enough to identify you, location data cannot be meaningfully anonymized, your phone&amp;rsquo;s sensors reveal more than you&amp;rsquo;d think, and behavioral data can build a portrait of you more accurate than your own self-description.&lt;/p&gt;
-&lt;p&gt;The system depends on one assumption: that you don&amp;rsquo;t know, or don&amp;rsquo;t care.&lt;/p&gt;
-&lt;p&gt;Next episode, we step back and look at a bigger picture — the same underlying logic, operating in different places, in the hands of different actors. What happens then?&lt;/p&gt;
-&lt;p&gt;This is &lt;em&gt;Let&amp;rsquo;s Read Together&lt;/em&gt;. I&amp;rsquo;m Allen.&lt;/p&gt;
-- https://benlai.me/reading/ep3-anonymity-is-an-illusion/ - </description>
-        </item>
-    
-    
-    
-        <item>
-        <title>《跟我一起读书吧》第三期</title>
-        <link>https://benlai.me/reading/%E7%AC%AC%E4%B8%89%E6%9C%9F_%E5%8C%BF%E5%90%8D%E6%98%AF%E4%B8%AA%E5%B9%BB%E8%A7%89/</link>
-        <pubDate>Thu, 04 Jun 2026 00:00:00 +0800</pubDate>
-        
-        <guid>https://benlai.me/reading/%E7%AC%AC%E4%B8%89%E6%9C%9F_%E5%8C%BF%E5%90%8D%E6%98%AF%E4%B8%AA%E5%B9%BB%E8%A7%89/</guid>
-        <description>本来 https://benlai.me/reading/%E7%AC%AC%E4%B8%89%E6%9C%9F_%E5%8C%BF%E5%90%8D%E6%98%AF%E4%B8%AA%E5%B9%BB%E8%A7%89/ -&lt;h2 id=&#34;匿名是个幻觉&#34;&gt;&amp;ldquo;匿名是个幻觉&amp;rdquo;&lt;/h2&gt;
-&lt;hr&gt;
-&lt;p&gt;我想先问你一个问题。&lt;/p&gt;
-&lt;p&gt;你有没有想过，为什么你愿意接受这一切？&lt;/p&gt;
-&lt;p&gt;不只是你——大多数人都知道自己的数据在被收集。调查显示，绝大多数消费者表示他们不信任那些想要监控自己行为的公司。但同样是这些人，继续用Google，继续用Facebook，继续把智能音箱放在家里。&lt;/p&gt;
-&lt;p&gt;为什么？&lt;/p&gt;
-&lt;p&gt;其中一个最常见的理由是——反正他们收集的是匿名数据。他们不知道这是我。我只是几亿用户里的一个数字。&lt;/p&gt;
-&lt;p&gt;今天我们就来聊这个问题。&lt;/p&gt;
-&lt;p&gt;这个理由，是真的吗？&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;匿名这个词没有你想象的那么可靠&#34;&gt;&amp;ldquo;匿名&amp;quot;这个词，没有你想象的那么可靠&lt;/h2&gt;
-&lt;p&gt;我们先从一个研究说起。&lt;/p&gt;
-&lt;p&gt;Google和其他平台的标准说法是：我们收集的是元数据（metadata），这些数据在大规模汇总之后，无法识别出具体的个人。&lt;/p&gt;
-&lt;p&gt;听起来很合理。&lt;/p&gt;
-&lt;p&gt;但2000年代初，一位叫Latanya Sweeney的研究员做了一项研究。她发现，只需要三个数据点——&lt;strong&gt;生日、邮政编码、性别&lt;/strong&gt;——就可以在美国人口中唯一识别出87%的个人。&lt;/p&gt;
-&lt;p&gt;三个数据点。不需要名字，不需要身份证号，不需要任何你认为&amp;quot;私密&amp;quot;的信息。&lt;/p&gt;
-&lt;p&gt;这三个数据点，几乎每一个数据库里都有。&lt;/p&gt;
-&lt;p&gt;Zuboff在书里引用了法律学者Paul Ohm的总结。Ohm把那些所谓的匿名行为数据库称为&amp;quot;毁灭数据库&amp;rdquo;（databases of ruin）——因为一旦这些数据被重新识别，里面藏着的秘密，足以毁掉一个人。他说，重新识别技术让我们所有的秘密都变得更容易被发现和揭露。你的敌人会更容易找到可以用来勒索、骚扰、诽谤或歧视你的信息。&lt;/p&gt;
-&lt;p&gt;这不是理论上的可能性。这是已经被反复证明的现实。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;位置数据你以为自己在人群中消失了&#34;&gt;位置数据：你以为自己在人群中消失了&lt;/h2&gt;
-&lt;p&gt;位置数据是另一个让人警觉的例子。&lt;/p&gt;
-&lt;p&gt;每个人的移动轨迹，都有独特的规律性。你每天上班走哪条路，你周末习惯去哪个咖啡馆，你每隔多久去一次超市，你去看医生的频率——这些加在一起，形成了一个专属于你的&amp;quot;移动签名&amp;quot;。&lt;/p&gt;
-&lt;p&gt;就算数据里没有你的名字，就算你的手机号码被抹掉，只要有足够多的位置数据，任何一个有工具的分析师，都可以把你从人群中识别出来。&lt;/p&gt;
-&lt;p&gt;2013年，MIT和哈佛的研究团队证明了这一点。他们发现，由于每个人移动轨迹的独特性，从一个大型匿名位置数据集里精确识别出某一个特定个人，在技术上完全可行。&lt;/p&gt;
-&lt;p&gt;普林斯顿的计算机科学家Arvind Narayanan和Edward Felten直接说：目前没有任何已知的有效方法可以匿名化位置数据，也没有证据显示这在原则上是可行的。&lt;/p&gt;
-&lt;p&gt;换句话说，位置数据的匿名化，从技术上就是一个无法实现的承诺。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;你的手机传感器在说什么&#34;&gt;你的手机传感器在说什么&lt;/h2&gt;
-&lt;p&gt;除了位置数据，你手机里那些看起来无害的传感器，也在泄露比你想象的更多的信息。&lt;/p&gt;
-&lt;p&gt;加速度计、陀螺仪、磁力计——这些传感器最初的设计目的，是让手机知道自己的朝向，让地图知道你在移动。&lt;/p&gt;
-&lt;p&gt;但研究人员发现，这些传感器数据可以用来推断的东西远不止这些。&lt;/p&gt;
-&lt;p&gt;你今天走路的姿势和平时不一样——可能你受伤了，或者你喝了酒。你的手机静止的时间比平时长很多——可能你在睡觉，或者你生病了。你的手机震动的频率和幅度——可能反映了你所在的交通工具，以及你的情绪状态。&lt;/p&gt;
-&lt;p&gt;研究显示，仅凭手机传感器数据，就可以推断出用户不断变化的活动状态和情绪，并且可以从所谓的匿名数据集里提取出特定用户的敏感个人信息。&lt;/p&gt;
-&lt;p&gt;这些传感器，不需要你的许可就可以被App访问。很多App会在你完全不知情的情况下，在后台持续收集这些数据。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;facebook知道你的性格比你的朋友更准&#34;&gt;Facebook知道你的性格，比你的朋友更准&lt;/h2&gt;
-&lt;p&gt;我想再讲一个研究，因为它把&amp;quot;匿名数据&amp;quot;的问题推到了一个新的维度。&lt;/p&gt;
-&lt;p&gt;剑桥大学的研究员Michal Kosinski和他的团队，研究了Facebook用户的&amp;quot;点赞&amp;quot;行为。他们发现，通过分析一个人点赞的内容，可以极其准确地预测这个人的性格特征——外向还是内向，稳定还是神经质，开放还是保守。&lt;/p&gt;
-&lt;p&gt;2015年发表的一篇论文显示，他们的算法在判断一个人性格上的准确度，已经超过了这个人的同事、朋友，甚至家人。&lt;/p&gt;
-&lt;p&gt;只需要300个点赞，算法对你的了解就超过了你的配偶。&lt;/p&gt;
-&lt;p&gt;这个研究本身是学术性的。但它揭示的，是一个值得认真对待的可能性——你在网上留下的那些看似随意的行为痕迹，点了哪些内容，停留了多久，转发了什么——这些加在一起，可以构建出一个比你自己描述的更真实的你。&lt;/p&gt;
-&lt;p&gt;而这个&amp;quot;你&amp;quot;，是可以被买卖的。&lt;/p&gt;
-&lt;p&gt;值得注意的是，这项研究很快吸引了来自微软、波音、谷歌、美国国家科学基金会，以及美国国防高级研究计划局的资助。学术研究和商业应用、军事应用之间的距离，比我们想象的要近得多。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;同意这件事&#34;&gt;&amp;ldquo;同意&amp;quot;这件事&lt;/h2&gt;
-&lt;p&gt;聊到这里，我想说一个让我觉得很重要的问题——&amp;ldquo;同意&amp;rdquo;。&lt;/p&gt;
-&lt;p&gt;我们每次安装一个App，都会点击&amp;quot;同意&amp;rdquo;。我们同意了那些没有人会读完的隐私条款。平台说，这是你自愿的选择。&lt;/p&gt;
-&lt;p&gt;但Zuboff对这个说法提出了一个根本性的质疑。&lt;/p&gt;
-&lt;p&gt;她说，真正的同意需要两个条件：第一，你知道自己在同意什么；第二，你有拒绝的能力。&lt;/p&gt;
-&lt;p&gt;这两个条件，在今天的数字世界里都不存在。&lt;/p&gt;
-&lt;p&gt;没有人真正知道自己在同意什么——那些条款的复杂程度，就算是律师也需要花很长时间才能读懂。而且就算你想拒绝，你失去的不只是一个App，而是参与现代社会的能力。你拒绝用某个通讯软件，你就失去了跟大多数人沟通的渠道。你拒绝用地图，你就很难在城市里正常生活。&lt;/p&gt;
-&lt;p&gt;这不是自由选择。这是一种被设计出来的别无选择。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;我自己的感受&#34;&gt;我自己的感受&lt;/h2&gt;
-&lt;p&gt;读完这一部分，我有一个想法一直在脑子里转。&lt;/p&gt;
-&lt;p&gt;我们很多人接受数据收集，是因为相信自己只是人群里的一个匿名数字。这种想法给了我们一种安全感——反正他们不知道这是我。&lt;/p&gt;
-&lt;p&gt;但这本书告诉我们，这种安全感是被精心设计出来的。&lt;/p&gt;
-&lt;p&gt;匿名的承诺让我们降低了警觉，让我们更容易接受这套系统。但技术的现实是，匿名只是暂时的，只要有足够的计算能力和足够多的数据，重新识别只是时间问题。&lt;/p&gt;
-&lt;p&gt;而且更深层的问题不只是&amp;quot;他们知不知道这是我&amp;quot;。&lt;/p&gt;
-&lt;p&gt;就算他们永远不知道你的名字，他们依然可以影响你的行为，塑造你的情绪，引导你的选择。行为修正不需要知道你是谁，它只需要知道你是什么类型的人，然后针对这个类型设计干预。&lt;/p&gt;
-&lt;p&gt;个人的匿名，并不能保护你免受集体操控。&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;好，第三期到这里。&lt;/p&gt;
-&lt;p&gt;我们今天聊了匿名的幻觉——三个数据点足以识别你，位置数据从技术上就无法真正匿名化，你的手机传感器知道的远比你以为的多，而对行为数据的深度分析可以构建出一个比你自己更了解你的画像。&lt;/p&gt;
-&lt;p&gt;这套系统建立在一个前提上：你不知道，或者你不在乎。&lt;/p&gt;
-&lt;p&gt;下一期，我们把视野放宽一点——同样的这套技术逻辑，在不同的地方，被不同的力量使用，会产生什么？&lt;/p&gt;
-&lt;p&gt;这里是《跟我一起读书吧》，我是Allen。&lt;/p&gt;
-- https://benlai.me/reading/%E7%AC%AC%E4%B8%89%E6%9C%9F_%E5%8C%BF%E5%90%8D%E6%98%AF%E4%B8%AA%E5%B9%BB%E8%A7%89/ - </description>
-        </item>
-    
-    
-    
-        <item>
-        <title>Let&#39;s Read Together — Episode 2</title>
-        <link>https://benlai.me/reading/ep2-your-phone-your-home-your-childrens-toys/</link>
-        <pubDate>Wed, 03 Jun 2026 00:00:00 +0000</pubDate>
-        
-        <guid>https://benlai.me/reading/ep2-your-phone-your-home-your-childrens-toys/</guid>
-        <description>本来 https://benlai.me/reading/ep2-your-phone-your-home-your-childrens-toys/ -&lt;h2 id=&#34;your-phone-your-home-your-childrens-toys&#34;&gt;&amp;ldquo;Your Phone, Your Home, Your Children&amp;rsquo;s Toys&amp;rdquo;&lt;/h2&gt;
-&lt;hr&gt;
-&lt;p&gt;Something happened to me recently that I think a lot of you will recognize.&lt;/p&gt;
-&lt;p&gt;I searched for a topic on one platform — just a passing curiosity, nothing I went deep on. And then for days afterward, no matter which app I opened, content about that topic kept appearing. Videos, articles, recommendations — one after another.&lt;/p&gt;
-&lt;p&gt;I hadn&amp;rsquo;t asked for any of it. But there it was.&lt;/p&gt;
-&lt;p&gt;And then there&amp;rsquo;s a different kind of experience — one I&amp;rsquo;ve heard from people around me. They hadn&amp;rsquo;t searched for anything. They&amp;rsquo;d just mentioned something in a conversation, or thought about it, and then their phone served it up.&lt;/p&gt;
-&lt;p&gt;The instinctive question: is my phone listening to me?&lt;/p&gt;
-&lt;p&gt;The answer is more complicated than that — and more disturbing. It&amp;rsquo;s not that your phone is eavesdropping. It&amp;rsquo;s that its understanding of you has become deep enough that it doesn&amp;rsquo;t need to.&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;Last episode we covered the three core concepts of surveillance capitalism — behavioral surplus, prediction products, behavioral modification — and how that logic was born inside Google.&lt;/p&gt;
-&lt;p&gt;But Google was just the starting point.&lt;/p&gt;
-&lt;p&gt;Once the model proved itself, it spread in every direction. Today we&amp;rsquo;re looking at where it went — from your phone, to your home, to your children&amp;rsquo;s toys, to your body.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;what-your-phone-knows&#34;&gt;What Your Phone Knows&lt;/h2&gt;
-&lt;p&gt;Let&amp;rsquo;s start with the phone.&lt;/p&gt;
-&lt;p&gt;Most people know phones collect location data. But the research Zuboff cites made me rethink the scale of what that actually means.&lt;/p&gt;
-&lt;p&gt;In 2013, a team of researchers from MIT and Harvard studied location data and found something striking. Because everyone&amp;rsquo;s movement patterns are uniquely their own — the route you take to work, the coffee shop you go to on weekends, how often you visit the doctor — any analyst with the right tools can extract a specific individual&amp;rsquo;s movement profile from a large anonymized location dataset.&lt;/p&gt;
-&lt;p&gt;Location data cannot be truly anonymized. Computer scientists at Princeton put it directly: there is no known effective method for anonymizing location data, and no evidence that it&amp;rsquo;s even achievable in principle.&lt;/p&gt;
-&lt;p&gt;But location is just the beginning.&lt;/p&gt;
-&lt;p&gt;The sensors inside your phone — accelerometer, gyroscope, magnetometer — look innocuous. They exist to tell your phone which way it&amp;rsquo;s facing, to let maps know you&amp;rsquo;re moving.&lt;/p&gt;
-&lt;p&gt;But researchers found these sensors reveal far more than that. The way you&amp;rsquo;re walking today is slightly different from usual — maybe you&amp;rsquo;re injured, maybe you&amp;rsquo;ve been drinking. Your phone has been still longer than normal — maybe you&amp;rsquo;re sick, maybe you&amp;rsquo;re sleeping. The frequency and amplitude of vibration can reflect your mode of transport, your emotional state.&lt;/p&gt;
-&lt;p&gt;Research has shown that smartphone sensor data alone can be used to infer an ever-growing range of human activities and moods — and to extract sensitive personal information about specific users from supposedly anonymized datasets.&lt;/p&gt;
-&lt;p&gt;These sensors can be accessed by apps without your explicit permission. Many apps collect this data continuously in the background, without you ever knowing.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;your-home&#34;&gt;Your Home&lt;/h2&gt;
-&lt;p&gt;The phone is something you carry. The deeper intrusion happens in your home.&lt;/p&gt;
-&lt;p&gt;Google Home, Amazon Echo — these smart speakers are designed to be always on, always listening. When Google CEO Sundar Pichai introduced Google Assistant, he described the vision as an &amp;ldquo;ongoing, two-way dialogue&amp;rdquo; — a service that would help you get things done in your real world.&lt;/p&gt;
-&lt;p&gt;It sounds convenient. But Zuboff asks a question worth sitting with: what is the cost of that convenience?&lt;/p&gt;
-&lt;p&gt;She writes: there was a time when you searched Google, but now Google searches you.&lt;/p&gt;
-&lt;p&gt;I stopped at that line for a while.&lt;/p&gt;
-&lt;p&gt;Smart home devices record conversations, daily routines, what time you wake up, what temperature you keep your home, your shopping habits, your health concerns. Stacked together, this data builds a more complete picture of you than any survey ever could.&lt;/p&gt;
-&lt;p&gt;Zuboff calls this process &amp;ldquo;rendition&amp;rdquo; — your life being extracted, piece by piece, translated into data, fed into the system.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;your-childrens-toys&#34;&gt;Your Children&amp;rsquo;s Toys&lt;/h2&gt;
-&lt;p&gt;This is the part of the book I found most uncomfortable.&lt;/p&gt;
-&lt;p&gt;There was a smart doll called Cayla — she could talk to children, answer questions, tell stories. Educational, interactive, seemingly wonderful.&lt;/p&gt;
-&lt;p&gt;But what was she collecting? Every word a child said to her. The child&amp;rsquo;s voice, the child&amp;rsquo;s questions, the child&amp;rsquo;s fears and fantasies — all transmitted and used for commercial purposes.&lt;/p&gt;
-&lt;p&gt;In 2017, Germany&amp;rsquo;s Federal Network Agency classified the Cayla doll as an illegal surveillance device and urged parents to destroy any they owned.&lt;/p&gt;
-&lt;p&gt;US regulators took no action.&lt;/p&gt;
-&lt;p&gt;Zuboff&amp;rsquo;s observation cuts deep: these connected toys are preparing the next generation to inhabit a world where there is no boundary between self and market. By the time these children grow up, they won&amp;rsquo;t find any of this strange. Because they will never have known anything different.&lt;/p&gt;
-&lt;p&gt;This isn&amp;rsquo;t just a privacy issue. It&amp;rsquo;s a question about how the next generation will understand what&amp;rsquo;s normal.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;your-body&#34;&gt;Your Body&lt;/h2&gt;
-&lt;p&gt;The surveillance frontier keeps moving inward.&lt;/p&gt;
-&lt;p&gt;Insurance companies have taken intense interest in this logic.&lt;/p&gt;
-&lt;p&gt;Wearable devices can track your heart rate, sleep quality, exercise habits, dietary patterns. For insurers, this data is extraordinarily valuable — it lets them assess risk with precision, adjust premiums, and potentially deny claims when your behavior falls outside acceptable parameters.&lt;/p&gt;
-&lt;p&gt;Zuboff cites internal consulting reports advising that consumer resistance to this kind of monitoring can be overcome by offering discounts large enough that people are willing to make &amp;ldquo;the privacy trade-off&amp;rdquo; despite &amp;ldquo;lingering concerns.&amp;rdquo;&lt;/p&gt;
-&lt;p&gt;And if discounts don&amp;rsquo;t work, the advice is to reframe surveillance as fun — make it a game. Reward drivers for good behavior. Create health challenges. This approach is called gamification.&lt;/p&gt;
-&lt;p&gt;In other words: when you think you&amp;rsquo;re playing a game, you&amp;rsquo;re actually being studied.&lt;/p&gt;
-&lt;p&gt;The COVID-19 pandemic gave this logic a rare opportunity to operate at massive scale. Health codes, vaccine passes, contact tracing — within a very short time, governments and platforms had built the infrastructure to track population behavior and health status in real time.&lt;/p&gt;
-&lt;p&gt;There were legitimate public health reasons for some of these measures. Many people accepted the trade-off willingly.&lt;/p&gt;
-&lt;p&gt;But Zuboff returns to a point she makes throughout the book: infrastructure built during states of emergency tends not to disappear when the emergency ends.&lt;/p&gt;
-&lt;p&gt;This tracking infrastructure didn&amp;rsquo;t exist before the pandemic. It was built rapidly during it. Afterward, in various forms, in various places, it remained.&lt;/p&gt;
-&lt;p&gt;The pattern is strikingly similar to Google&amp;rsquo;s story — a &amp;ldquo;temporary&amp;rdquo; measure born of crisis that quietly became permanent.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;what-i-took-away&#34;&gt;What I Took Away&lt;/h2&gt;
-&lt;p&gt;Reading through this section, one thought kept coming back to me.&lt;/p&gt;
-&lt;p&gt;Every individual piece of this — smart speakers, wearables, personalized recommendations — has a reasonable explanation on its own. More convenient. More personalized. Better for your health.&lt;/p&gt;
-&lt;p&gt;Each step makes sense.&lt;/p&gt;
-&lt;p&gt;What Zuboff helped me see is that these individually reasonable steps add up to something whole — a systematic, large-scale extraction and shaping of human behavior.&lt;/p&gt;
-&lt;p&gt;And that whole was never something anyone asked your consent for.&lt;/p&gt;
-&lt;p&gt;You clicked &amp;ldquo;agree.&amp;rdquo; But what you agreed to was dozens of pages of terms no one reads — not the system itself.&lt;/p&gt;
-&lt;p&gt;She quotes a line I keep thinking about: surveillance capitalist leaders assume we will accept all of this the way Steinbeck&amp;rsquo;s farmers accepted the bank&amp;rsquo;s logic — because it&amp;rsquo;s successful, because it works, so its rules must be right, must be inevitable.&lt;/p&gt;
-&lt;p&gt;But Zuboff says: no. This was built by people. People can choose differently. They simply chose not to.&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;That&amp;rsquo;s Episode 2.&lt;/p&gt;
-&lt;p&gt;We&amp;rsquo;ve mapped the territory — from the phone in your hand, to the rooms of your home, to your children&amp;rsquo;s toys, to your body. This logic has no natural boundary. Wherever new data can be extracted, it will go.&lt;/p&gt;
-&lt;p&gt;But there&amp;rsquo;s one thing we haven&amp;rsquo;t addressed yet. You might be thinking: at least my data is anonymous. At least they don&amp;rsquo;t know it&amp;rsquo;s me.&lt;/p&gt;
-&lt;p&gt;Next episode, we look at that assumption. The answer might make you uncomfortable.&lt;/p&gt;
-&lt;p&gt;This is &lt;em&gt;Let&amp;rsquo;s Read Together&lt;/em&gt;. I&amp;rsquo;m Allen.&lt;/p&gt;
-- https://benlai.me/reading/ep2-your-phone-your-home-your-childrens-toys/ - </description>
-        </item>
-    
-    
-    
-        <item>
-        <title>《跟我一起读书吧》第二期</title>
-        <link>https://benlai.me/reading/%E7%AC%AC%E4%BA%8C%E6%9C%9F_%E4%BD%A0%E7%9A%84%E6%89%8B%E6%9C%BA%E4%BD%A0%E7%9A%84%E5%AE%B6%E4%BD%A0%E5%AD%A9%E5%AD%90%E7%9A%84%E7%8E%A9%E5%85%B7/</link>
-        <pubDate>Wed, 03 Jun 2026 00:00:00 +0800</pubDate>
-        
-        <guid>https://benlai.me/reading/%E7%AC%AC%E4%BA%8C%E6%9C%9F_%E4%BD%A0%E7%9A%84%E6%89%8B%E6%9C%BA%E4%BD%A0%E7%9A%84%E5%AE%B6%E4%BD%A0%E5%AD%A9%E5%AD%90%E7%9A%84%E7%8E%A9%E5%85%B7/</guid>
-        <description>本来 https://benlai.me/reading/%E7%AC%AC%E4%BA%8C%E6%9C%9F_%E4%BD%A0%E7%9A%84%E6%89%8B%E6%9C%BA%E4%BD%A0%E7%9A%84%E5%AE%B6%E4%BD%A0%E5%AD%A9%E5%AD%90%E7%9A%84%E7%8E%A9%E5%85%B7/ -&lt;h2 id=&#34;你的手机你的家你孩子的玩具&#34;&gt;&amp;ldquo;你的手机、你的家、你孩子的玩具&amp;rdquo;&lt;/h2&gt;
-&lt;hr&gt;
-&lt;p&gt;我最近有一个经历，相信很多人都有过。&lt;/p&gt;
-&lt;p&gt;我在某个平台上搜索了一个话题——就随手搜了一下，也没有特别深入去看。然后接下来几天，不管我打开哪个App，相关的视频、文章、推送，一个接一个地出现在我面前。&lt;/p&gt;
-&lt;p&gt;我没有要求。但它们就来了。&lt;/p&gt;
-&lt;p&gt;还有一种更奇怪的感觉，我身边有朋友跟我说过：他们明明没有搜索任何东西，只是跟朋友聊天提到了某样东西，或者只是心里想了一下，然后手机上就推送出来了。&lt;/p&gt;
-&lt;p&gt;很多人的第一反应是——我的手机在监听我吗？&lt;/p&gt;
-&lt;p&gt;答案比这个更复杂，也更令人不安。不是因为它在偷听你说话，而是因为它对你的了解，已经深到不需要偷听了。&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;上一期我们讲了监控资本主义的三个核心概念——行为剩余、预测产品、行为修正。我们看到了这套逻辑是怎么在Google身上诞生的。&lt;/p&gt;
-&lt;p&gt;但Google只是起点。&lt;/p&gt;
-&lt;p&gt;这套逻辑一旦被证明有效，就开始向四面八方扩展。今天我们要聊的，是它扩展到了哪里——从你的手机，到你的家，到你孩子的玩具，再到你的身体。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;你的手机知道的比你想象的多得多&#34;&gt;你的手机知道的，比你想象的多得多&lt;/h2&gt;
-&lt;p&gt;我们先从手机说起。&lt;/p&gt;
-&lt;p&gt;大多数人知道手机会收集位置数据。但Zuboff在书里引用的研究，让我重新认识了这件事的规模。&lt;/p&gt;
-&lt;p&gt;2013年，MIT和哈佛的研究团队做了一项研究。他们发现，由于每个人的移动轨迹都有独特的规律性——你每天上班的路线，你周末去的地方，你习惯在哪里吃饭——任何一个有工具的分析师，都可以从一个大型匿名位置数据集里，精确提取出某一个特定个人的移动模式。&lt;/p&gt;
-&lt;p&gt;位置数据根本无法真正匿名化。普林斯顿的两位计算机科学家直接说：目前没有任何已知的有效方法可以做到这一点。&lt;/p&gt;
-&lt;p&gt;但位置数据只是开始。&lt;/p&gt;
-&lt;p&gt;你手机里的传感器——加速度计、陀螺仪、磁力计——这些看起来无害的东西，可以用来推断你在做什么，你的情绪状态，甚至你的健康状况。研究显示，这些传感器数据可以用来识别你是在走路还是在跑步，你今天是不是睡眠不足，你现在是不是在开车。&lt;/p&gt;
-&lt;p&gt;而且这一切，不需要你连接网络。有公司已经开发出了芯片，可以在你完全离线的状态下，追踪你的位置、你走了多少步、你在哪个楼层、朝哪个方向移动。&lt;/p&gt;
-&lt;p&gt;这一切只依赖一件东西——那个你手里拿着的设备。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;你的家也不再是你的避风港&#34;&gt;你的家，也不再是你的避风港&lt;/h2&gt;
-&lt;p&gt;手机还只是随身携带的设备。更深的渗透，发生在你家里。&lt;/p&gt;
-&lt;p&gt;Google Home、Amazon Echo这类智能音箱，被设计成一个永远在线、永远在听的助手。Google CEO Sundar Pichai在介绍Google Assistant的时候说，他们希望跟用户建立一种&amp;quot;持续的双向对话&amp;quot;，帮你处理生活里的每一件事。&lt;/p&gt;
-&lt;p&gt;听起来很方便。但Zuboff问了一个问题：这种便利的代价是什么？&lt;/p&gt;
-&lt;p&gt;她在书里写道——曾经是你搜索Google，现在是Google搜索你。&lt;/p&gt;
-&lt;p&gt;这句话我第一次读到的时候停了很久。&lt;/p&gt;
-&lt;p&gt;智能家居设备会记录你家里的对话、你的日常习惯、你几点起床、你喜欢把房间保持在什么温度、你的购物习惯、你的健康状况。这些数据拼在一起，描绘出的是一个比任何调查问卷都完整的你。&lt;/p&gt;
-&lt;p&gt;Zuboff把这个过程叫做&amp;quot;rendition&amp;quot;——你的生活被一点一点地提取出来，转化成数据，进入这个系统。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;你孩子的玩具&#34;&gt;你孩子的玩具&lt;/h2&gt;
-&lt;p&gt;这是书里让我感觉最不舒服的部分之一。&lt;/p&gt;
-&lt;p&gt;有一款叫做Cayla的智能娃娃，可以跟孩子对话，回答问题，讲故事。听起来很有趣，很有教育意义。&lt;/p&gt;
-&lt;p&gt;但这款娃娃在收集什么？孩子跟它说的每一句话。孩子的声音、孩子的问题、孩子在想什么、孩子喜欢什么——这些数据都被传输出去，用于商业目的。&lt;/p&gt;
-&lt;p&gt;2017年，德国联邦网络局把这款娃娃定性为非法监控设备，要求家长销毁手中的产品。&lt;/p&gt;
-&lt;p&gt;美国的监管机构当时没有采取行动。&lt;/p&gt;
-&lt;p&gt;Zuboff写道，这些联网玩具、智能娃娃屋，正在为下一代做准备——让他们从小就习惯生活在一个自我和市场之间没有边界的世界里。等他们长大，他们不会觉得这有什么问题。因为他们从来不知道另一种世界是什么样子的。&lt;/p&gt;
-&lt;p&gt;读到这里，我想到一件事——这不只是隐私问题，这是关于下一代人会以什么样的方式理解&amp;quot;正常&amp;quot;的问题。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;你的身体&#34;&gt;你的身体&lt;/h2&gt;
-&lt;p&gt;监控的边界继续往里推。&lt;/p&gt;
-&lt;p&gt;保险公司开始对这套逻辑产生了浓厚的兴趣。&lt;/p&gt;
-&lt;p&gt;可穿戴设备可以追踪你的心率、睡眠质量、运动量、饮食习惯。这些数据对保险公司来说极有价值——他们可以更精准地评估你的风险，调整你的保费，甚至在你&amp;quot;不健康&amp;quot;的时候拒绝赔付。&lt;/p&gt;
-&lt;p&gt;Zuboff引用了咨询公司的内部报告，里面写道：消费者对这种监控的抗拒，可以通过提供足够大的价格优惠来克服——只要折扣够大，人们愿意做出隐私上的妥协，尽管心里还有顾虑。&lt;/p&gt;
-&lt;p&gt;如果折扣不够，就把监控包装成&amp;quot;有趣&amp;quot;、&amp;ldquo;互动&amp;rdquo;、&amp;ldquo;有竞争性&amp;quot;的游戏——让司机参加驾驶行为竞赛，让病人追踪自己的健康数据。这种方式叫做&amp;quot;游戏化&amp;rdquo;（gamification）。&lt;/p&gt;
-&lt;p&gt;换句话说，当你觉得自己在玩游戏的时候，你其实在被研究。&lt;/p&gt;
-&lt;p&gt;新冠疫情期间，这套逻辑得到了一次大规模的实践机会。健康码、疫苗通行证，让政府和平台第一次有了追踪大规模人口行为和健康状态的基础设施。而且这套基础设施，在很多地方疫情结束之后并没有消失。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;我自己的感受&#34;&gt;我自己的感受&lt;/h2&gt;
-&lt;p&gt;读到这里，我想分享一个我自己的感受。&lt;/p&gt;
-&lt;p&gt;这本书里描述的每一件事，单独拿出来，好像都有一个合理的解释。智能音箱让生活更方便，可穿戴设备帮你管理健康，个性化推送帮你发现感兴趣的内容。&lt;/p&gt;
-&lt;p&gt;每一步都有道理。&lt;/p&gt;
-&lt;p&gt;但Zuboff让我意识到的是，这些单独看起来合理的步骤，合在一起构成了一个整体——一个系统性的、大规模的、对人类行为的提取和塑造。&lt;/p&gt;
-&lt;p&gt;而这个整体，从来没有人征求过你的同意。&lt;/p&gt;
-&lt;p&gt;你点击了&amp;quot;同意&amp;quot;那个按钮，但你同意的是几十页没有人会读完的条款，不是这个整体。&lt;/p&gt;
-&lt;p&gt;书里有一句话，我觉得说得非常准确——监控资本主义领导者们相信，我们会接受这一切，把它当成自然规律。因为Google成功了，因为这套系统有效，所以它的规则一定是对的，一定是不可避免的。&lt;/p&gt;
-&lt;p&gt;但Zuboff说：不是的。这是人做出来的，人可以选择不这样做。他们只是选择了不去改变。&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;好，第二期到这里。&lt;/p&gt;
-&lt;p&gt;我们看到了监控的版图——从你手里的手机，到你家里的每一个角落，到你孩子的玩具，到你的身体数据。这套逻辑的扩张没有自然的边界，只要有新的数据可以提取，它就会继续往前走。&lt;/p&gt;
-&lt;p&gt;但还有一件事我们没有谈到——你可能会想，至少我的数据是匿名的吧？至少他们不知道这是我吧？&lt;/p&gt;
-&lt;p&gt;下一期，我们来聊这个问题。答案，可能会让你不太舒服。&lt;/p&gt;
-&lt;p&gt;这里是《跟我一起读书吧》，我是Allen。&lt;/p&gt;
-- https://benlai.me/reading/%E7%AC%AC%E4%BA%8C%E6%9C%9F_%E4%BD%A0%E7%9A%84%E6%89%8B%E6%9C%BA%E4%BD%A0%E7%9A%84%E5%AE%B6%E4%BD%A0%E5%AD%A9%E5%AD%90%E7%9A%84%E7%8E%A9%E5%85%B7/ - </description>
-        </item>
-    
-    
-    
-        <item>
-        <title>Let&#39;s Read Together — Episode 1</title>
-        <link>https://benlai.me/reading/ep1-you-think-youre-using-google/</link>
-        <pubDate>Tue, 02 Jun 2026 00:00:00 +0000</pubDate>
-        
-        <guid>https://benlai.me/reading/ep1-you-think-youre-using-google/</guid>
-        <description>本来 https://benlai.me/reading/ep1-you-think-youre-using-google/ -&lt;h2 id=&#34;you-think-youre-using-google-google-is-using-you&#34;&gt;&amp;ldquo;You Think You&amp;rsquo;re Using Google. Google Is Using You.&amp;rdquo;&lt;/h2&gt;
-&lt;hr&gt;
-&lt;p&gt;Let me start with a question.&lt;/p&gt;
-&lt;p&gt;When did you last search for something online? Today? An hour ago?&lt;/p&gt;
-&lt;p&gt;Maybe you don&amp;rsquo;t even use Google that much anymore. More and more people go straight to ChatGPT, Gemini, or some other AI tool — just type a question, get an answer, have a conversation.&lt;/p&gt;
-&lt;p&gt;But whichever one you use — do you know what happens the moment you hit send? Beyond returning an answer, these platforms are doing something else.&lt;/p&gt;
-&lt;p&gt;They&amp;rsquo;re studying you.&lt;/p&gt;
-&lt;p&gt;Not just what you asked. But &lt;strong&gt;you&lt;/strong&gt; — how you phrase things, how you react to the response, what you follow up with, where you stop. All of that data, combined, doesn&amp;rsquo;t just produce a search record. It produces a portrait of who you are.&lt;/p&gt;
-&lt;p&gt;And that portrait gets used.&lt;/p&gt;
-&lt;p&gt;That&amp;rsquo;s what we&amp;rsquo;re talking about today.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;what-this-book-is&#34;&gt;What This Book Is&lt;/h2&gt;
-&lt;p&gt;Shoshana Zuboff is a professor at Harvard Business School. She spent nearly a decade investigating one question: what is the underlying commercial logic of the digital world we live in?&lt;/p&gt;
-&lt;p&gt;In 2019, she published &lt;em&gt;The Age of Surveillance Capitalism&lt;/em&gt; — over seven hundred pages. There&amp;rsquo;s a Chinese translation, but honestly, some of the key arguments lose something in translation, so today we&amp;rsquo;re working from the original.&lt;/p&gt;
-&lt;p&gt;The book&amp;rsquo;s central claim, in one sentence:&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Our personal experiences, behaviors, and emotions are being systematically extracted — without our knowledge — and turned into commodities that can be bought and sold.&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;This isn&amp;rsquo;t a conspiracy theory. It&amp;rsquo;s a documented commercial logic, with a specific history, specific mechanisms, and specific people behind it. Zuboff reconstructs all of it.&lt;/p&gt;
-&lt;p&gt;Let&amp;rsquo;s start with the foundation — three core concepts, and the story of how this all began.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;concept-one-behavioral-surplus&#34;&gt;Concept One: Behavioral Surplus&lt;/h2&gt;
-&lt;p&gt;The story starts with Google&amp;rsquo;s early days.&lt;/p&gt;
-&lt;p&gt;In 1998, Larry Page and Sergey Brin founded Google at Stanford. The mission was straightforward: organize the world&amp;rsquo;s information so anyone could find anything.&lt;/p&gt;
-&lt;p&gt;To make search results better, Google collected user data — what you searched for, what you clicked, what you didn&amp;rsquo;t. That feedback helped the system improve. The logic made sense. Data existed to improve the product.&lt;/p&gt;
-&lt;p&gt;But then Google&amp;rsquo;s engineers noticed something. The data users generated far exceeded what was needed to improve search.&lt;/p&gt;
-&lt;p&gt;Think of it this way. You go to a coffee shop. The owner, to improve service, notes what you ordered and whether you seemed satisfied. That&amp;rsquo;s useful. But what if they also recorded how long you stood outside before coming in, who you were with, what your mood looked like when you walked through the door, which direction you walked when you left? None of that improves the coffee. But it describes a much more complete version of you.&lt;/p&gt;
-&lt;p&gt;That &amp;ldquo;extra&amp;rdquo; data is what Zuboff calls &lt;strong&gt;behavioral surplus&lt;/strong&gt;.&lt;/p&gt;
-&lt;p&gt;It could have been discarded. No one would have noticed. But Google didn&amp;rsquo;t discard it.&lt;/p&gt;
-&lt;p&gt;Because they discovered it could be used to predict what you&amp;rsquo;d do next. And that prediction, it turned out, was enormously valuable to advertisers.&lt;/p&gt;
-&lt;p&gt;That&amp;rsquo;s where everything begins. A byproduct that could have been thrown away became the foundation of an entirely new business model.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;concept-two-prediction-products&#34;&gt;Concept Two: Prediction Products&lt;/h2&gt;
-&lt;p&gt;Once Google understood the value of behavioral surplus, they built a system to turn it into predictions.&lt;/p&gt;
-&lt;p&gt;What gets sold to advertisers isn&amp;rsquo;t your raw data. It&amp;rsquo;s a &lt;strong&gt;prediction&lt;/strong&gt; generated from your data — how likely you are to click on a particular ad, how likely you are to make a purchase in the next 24 hours, what kind of content your current emotional state makes you receptive to.&lt;/p&gt;
-&lt;p&gt;Zuboff calls these &lt;strong&gt;prediction products&lt;/strong&gt;.&lt;/p&gt;
-&lt;p&gt;What advertisers are buying is your future behavior.&lt;/p&gt;
-&lt;p&gt;She calls the marketplace where these products are traded the &lt;strong&gt;behavioral futures market&lt;/strong&gt;. The analogy is precise — in financial markets, futures are bets on the future price of something. Here, what&amp;rsquo;s being bet on is what you&amp;rsquo;ll do next.&lt;/p&gt;
-&lt;p&gt;Not soybeans. Not crude oil. You.&lt;/p&gt;
-&lt;p&gt;Inside Google, this new science was called &amp;ldquo;the physics of clicks.&amp;rdquo; They recruited the sharpest minds in AI, statistics, machine learning, and behavioral science — all converging on a single goal: predicting human behavior with maximum accuracy.&lt;/p&gt;
-&lt;p&gt;Hal Varian, Google&amp;rsquo;s chief economist, was clear about the logic: data can only measure correlation, not causation. It tells you what happened, not why. So if you want to understand causation — if you want to close the gap between prediction and certainty — you have to run experiments. Continuously. At scale. Automatically.&lt;/p&gt;
-&lt;p&gt;And Google had the perfect conditions for exactly that: billions of users, oceans of data, and the ability to adjust what people see without them ever knowing.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;concept-three-behavioral-modification&#34;&gt;Concept Three: Behavioral Modification&lt;/h2&gt;
-&lt;p&gt;Predicting behavior was step one. But the system&amp;rsquo;s real ambition went further.&lt;/p&gt;
-&lt;p&gt;Step two was actively &lt;strong&gt;shaping&lt;/strong&gt; behavior.&lt;/p&gt;
-&lt;p&gt;This is the part of the book I found most unsettling.&lt;/p&gt;
-&lt;p&gt;The algorithm isn&amp;rsquo;t just guessing what you&amp;rsquo;ll do. It&amp;rsquo;s designed to make you do specific things — stay longer, click more, buy more, share more, feel more outrage, feel more anxiety. You think you&amp;rsquo;re freely scrolling through your phone. But every push notification, every recommendation, every &amp;ldquo;you might also like&amp;rdquo; — these are calculated interventions.&lt;/p&gt;
-&lt;p&gt;Zuboff quotes a chief data scientist at a well-known Silicon Valley education company: &lt;em&gt;&amp;ldquo;Conditioning at scale is essential to the new science of massively engineered human behavior.&amp;rdquo;&lt;/em&gt; He described how smartphones, wearables, and always-on networked devices allow his company to modify and manage a substantial portion of its users&amp;rsquo; behavior.&lt;/p&gt;
-&lt;p&gt;Conditioning. I stopped on that word for a while.&lt;/p&gt;
-&lt;p&gt;Pavlov&amp;rsquo;s experiment — ring a bell, the dog salivates. Repeat enough times and the behavior is fixed. It becomes reflex.&lt;/p&gt;
-&lt;p&gt;The bell is now an algorithm. We are the dog.&lt;/p&gt;
-&lt;p&gt;And crucially, this has to happen without your awareness. Zuboff is direct: individual awareness is the enemy of behavioral modification. Once you realize you&amp;rsquo;re being influenced, you resist. So the system was designed, from the beginning, to keep you from noticing.&lt;/p&gt;
-&lt;p&gt;Facebook ran an experiment in 2014 — without users&amp;rsquo; knowledge, they adjusted the feeds of nearly 700,000 people. Some saw more positive content, some saw more negative. The result: people who saw more negative posts became more negative themselves.&lt;/p&gt;
-&lt;p&gt;Emotions are contagious. And they can be deliberately engineered.&lt;/p&gt;
-&lt;p&gt;The experiment eventually leaked and caused a major backlash. But Zuboff notes that this kind of experimentation never stopped — it just mostly stays invisible.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;how-it-all-started&#34;&gt;How It All Started&lt;/h2&gt;
-&lt;p&gt;I want to tell a story here that most people don&amp;rsquo;t know — because it reveals something important: none of this was planned from the beginning.&lt;/p&gt;
-&lt;p&gt;Google&amp;rsquo;s founders, Page and Brin, were originally &lt;strong&gt;opposed to advertising&lt;/strong&gt;.&lt;/p&gt;
-&lt;p&gt;In their 1998 academic paper, they explicitly argued that search engines funded by advertising would have an inherent conflict of interest — advertisers pay, so results might favor advertisers. That would compromise the quality and integrity of search.&lt;/p&gt;
-&lt;p&gt;They meant it.&lt;/p&gt;
-&lt;p&gt;Then in 2000, the dot-com bubble burst. Tech companies collapsed across the industry. Google felt the pressure — burning cash, no clear path to profit, investors growing uneasy.&lt;/p&gt;
-&lt;p&gt;Brin later described the feeling: during the bubble, he felt like an idiot. Everyone had an internet startup. Everyone was losing money. Nobody knew how to make any.&lt;/p&gt;
-&lt;p&gt;Then they discovered the value of behavioral surplus. They found that click data could predict ad performance with extraordinary precision. Revenue started climbing.&lt;/p&gt;
-&lt;p&gt;Zuboff uses the legal concept of a &amp;ldquo;state of exception&amp;rdquo; to describe this moment — when survival is at stake, previously held principles get suspended. The company&amp;rsquo;s existence mattered more than its founding values.&lt;/p&gt;
-&lt;p&gt;Suspended temporarily. But they never came back.&lt;/p&gt;
-&lt;p&gt;Sequoia&amp;rsquo;s Michael Moritz later recalled this period as Google&amp;rsquo;s most ingenious reinvention — a 180-degree turn from serving users to surveilling them. The pivot that made it possible: the discovery of behavioral surplus as a game-changing asset.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;why-the-model-spread&#34;&gt;Why the Model Spread&lt;/h2&gt;
-&lt;p&gt;Reading this, I kept asking myself — why did every other company follow? Why did the whole industry end up here?&lt;/p&gt;
-&lt;p&gt;Not because everyone is evil. Because the model &lt;strong&gt;worked&lt;/strong&gt; — and worked so well it was impossible to resist.&lt;/p&gt;
-&lt;p&gt;Google&amp;rsquo;s revenue exploded. Facebook saw it and followed. Others saw Facebook and followed. In a competitive market, if you don&amp;rsquo;t do what&amp;rsquo;s working, you get left behind.&lt;/p&gt;
-&lt;p&gt;This isn&amp;rsquo;t a story about individual moral failure. It&amp;rsquo;s a systemic logic. Once the whole industry is inside it, no one has the space to stop and ask: &lt;em&gt;should&lt;/em&gt; we be doing this?&lt;/p&gt;
-&lt;p&gt;Zuboff puts it plainly — surveillance capitalism is not the inevitable result of digital technology. It&amp;rsquo;s something people built. A choice made under specific historical conditions. The technology was neutral. People decided what to do with it.&lt;/p&gt;
-&lt;p&gt;They chose not to change course.&lt;/p&gt;
-&lt;p&gt;But if it was a choice, other choices were possible.&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;That&amp;rsquo;s where we&amp;rsquo;ll leave Episode 1.&lt;/p&gt;
-&lt;p&gt;We&amp;rsquo;ve established the three core concepts: behavioral surplus, prediction products, behavioral modification. And we&amp;rsquo;ve seen how this logic was born — not from a master plan, but from a survival pivot that never reversed.&lt;/p&gt;
-&lt;p&gt;Next episode, we go deeper. This logic started with search engines. Where did it spread from there? Your phone, your home, your children&amp;rsquo;s toys, your body. The answer is more unsettling than most people realize.&lt;/p&gt;
-&lt;p&gt;This is &lt;em&gt;Let&amp;rsquo;s Read Together&lt;/em&gt;. I&amp;rsquo;m Allen.&lt;/p&gt;
-- https://benlai.me/reading/ep1-you-think-youre-using-google/ - </description>
-        </item>
-    
-    
-    
-        <item>
-        <title>《跟我一起读书吧》第一期</title>
-        <link>https://benlai.me/reading/%E7%AC%AC%E4%B8%80%E6%9C%9F_%E4%BD%A0%E4%BB%A5%E4%B8%BA%E4%BD%A0%E5%9C%A8%E7%94%A8google%E5%85%B6%E5%AE%9Egoogle%E5%9C%A8%E7%94%A8%E4%BD%A0/</link>
-        <pubDate>Tue, 02 Jun 2026 00:00:00 +0800</pubDate>
-        
-        <guid>https://benlai.me/reading/%E7%AC%AC%E4%B8%80%E6%9C%9F_%E4%BD%A0%E4%BB%A5%E4%B8%BA%E4%BD%A0%E5%9C%A8%E7%94%A8google%E5%85%B6%E5%AE%9Egoogle%E5%9C%A8%E7%94%A8%E4%BD%A0/</guid>
-        <description>本来 https://benlai.me/reading/%E7%AC%AC%E4%B8%80%E6%9C%9F_%E4%BD%A0%E4%BB%A5%E4%B8%BA%E4%BD%A0%E5%9C%A8%E7%94%A8google%E5%85%B6%E5%AE%9Egoogle%E5%9C%A8%E7%94%A8%E4%BD%A0/ -&lt;h2 id=&#34;你以为你在用google其实google在用你&#34;&gt;&amp;ldquo;你以为你在用Google，其实Google在用你&amp;rdquo;&lt;/h2&gt;
-&lt;p&gt;&lt;img src=&#34;https://benlai.me/images/Image_book_cover.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;我想从一个问题开始——&lt;/p&gt;
-&lt;p&gt;你上一次搜索信息是什么时候？今天？一小时前？&lt;/p&gt;
-&lt;p&gt;可能你已经不太用Google了。越来越多的人直接打开ChatGPT、Gemini，或者其他AI工具，直接问问题，直接对话。&lt;/p&gt;
-&lt;p&gt;但不管你用的是哪个，你知不知道，在你按下发送键的那一刻，除了给你返回答案，这些平台还做了另一件事？&lt;/p&gt;
-&lt;p&gt;它在研究你。&lt;/p&gt;
-&lt;p&gt;不只是你问了什么，而是&lt;strong&gt;你这个人&lt;/strong&gt;——你怎么问，问完之后怎么反应，追问了什么，在哪里停下来。这些数据加在一起，拼出的不是一次对话记录，而是一幅关于你的画像。&lt;/p&gt;
-&lt;p&gt;而且说实话，你跟AI说的话，比你输入搜索框的关键词，要真实得多。关键词你还会想想怎么措辞，但跟AI对话，你说的往往是你真正在想的事。&lt;/p&gt;
-&lt;p&gt;这幅画像，被拿去做什么了？&lt;/p&gt;
-&lt;p&gt;这就是今天我们要聊的问题。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;这本书是什么&#34;&gt;这本书是什么&lt;/h2&gt;
-&lt;p&gt;Shoshana Zuboff是哈佛商学院的教授。她花了将近十年时间研究一个问题：我们所处的这个数字世界，底层的商业逻辑到底是什么？&lt;/p&gt;
-&lt;p&gt;2019年她出版了这本书——&lt;em&gt;The Age of Surveillance Capitalism&lt;/em&gt;，七百多页，非常厚。中文版有出版，但坦白说，原著有些关键的论述在翻译过程中有所流失，所以今天我们聊的是原著。&lt;/p&gt;
-&lt;p&gt;这本书的核心论点，用一句话说就是：&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;我们的个人经历、行为、情绪，在我们不知情的情况下，被系统性地提取出来，变成了可以买卖的商品。&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;这不是阴谋论。这是一套有具体历史、具体机制、具体参与者的商业逻辑。Zuboff用大量的调查和文件把这套逻辑还原出来。&lt;/p&gt;
-&lt;p&gt;我们今天先把基础建立好——三个核心概念，加上这一切是怎么开始的。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;第一个概念行为剩余behavioral-surplus&#34;&gt;第一个概念：行为剩余（Behavioral Surplus）&lt;/h2&gt;
-&lt;p&gt;故事要从Google的早期说起。&lt;/p&gt;
-&lt;p&gt;1998年，Larry Page和Sergey Brin在斯坦福大学创立了Google。最初的使命很简单：把全世界的信息组织起来，让任何人都能找到。&lt;/p&gt;
-&lt;p&gt;为了让搜索结果更准确，Google开始收集用户数据——你搜了什么，点了哪个结果，没点哪个。这些信息反馈回来，帮助系统不断改进。这个逻辑完全说得通，数据是为了改善产品。&lt;/p&gt;
-&lt;p&gt;但有一天，Google的工程师们发现了一件事：用户产生的数据，远远超过改善搜索所需要的量。&lt;/p&gt;
-&lt;p&gt;打个比方——你去买咖啡，店家为了改善服务，记录了你点了什么，喝完之后满不满意。这些信息是有用的。但如果同时还记录了你进门前在外面站了多久，你跟谁一起来，你进门的时候看起来心情怎么样，你走的时候往哪个方向走——这些信息跟改善咖啡没有任何关系，但它们描述了一个更完整的你。&lt;/p&gt;
-&lt;p&gt;Google发现的，就是这种&amp;quot;多出来的&amp;quot;数据。Zuboff把它叫做&lt;strong&gt;行为剩余（Behavioral Surplus）&lt;/strong&gt;。&lt;/p&gt;
-&lt;p&gt;这些剩余数据本来可以丢掉。没有人会追究。但Google没有丢。&lt;/p&gt;
-&lt;p&gt;因为他们发现，这些数据可以用来预测你下一步会做什么。而这个预测，对广告商来说，价值连城。&lt;/p&gt;
-&lt;p&gt;这是整个故事的起点。一个本来可以被丢弃的&amp;quot;副产品&amp;quot;，变成了一个全新商业模式的基础。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;第二个概念预测产品prediction-products&#34;&gt;第二个概念：预测产品（Prediction Products）&lt;/h2&gt;
-&lt;p&gt;当Google意识到行为剩余的价值之后，他们做了一件事——建立了一套把这些数据转化成预测的系统。&lt;/p&gt;
-&lt;p&gt;被卖给广告商的，不是你的原始数据，而是基于你的数据生成的&lt;strong&gt;预测&lt;/strong&gt;——你有多大概率会点击某个广告，你有多大概率在接下来的24小时内购买某样东西，你现在的情绪状态适合接收什么类型的信息。&lt;/p&gt;
-&lt;p&gt;Zuboff把这些预测叫做&lt;strong&gt;预测产品（Prediction Products）&lt;/strong&gt;。&lt;/p&gt;
-&lt;p&gt;广告商买的，是你的未来行为。&lt;/p&gt;
-&lt;p&gt;Zuboff进一步把这个市场命名为&lt;strong&gt;行为期货市场（Behavioral Futures Markets）&lt;/strong&gt;。这个类比非常精准——金融市场里，期货是对未来价格的投注；这里，被投注的是你未来会做什么。&lt;/p&gt;
-&lt;p&gt;交易的不是大豆，不是原油，而是你。&lt;/p&gt;
-&lt;p&gt;Google内部把这门新科学叫做&amp;quot;点击物理学&amp;quot;（the physics of clicks）。他们招募了来自人工智能、统计学、机器学习、行为科学各个领域最顶尖的人才，目标只有一个：把对人类行为的预测做到极致精准。&lt;/p&gt;
-&lt;p&gt;经济学家Hal Varian是Google的首席经济学家，他把这套系统的逻辑说得很清楚：数据只能测量相关性，不能测量因果关系。数据告诉你发生了什么，但不告诉你为什么发生。所以如果真的想理解因果，就必须做实验——不断地、大规模地、自动化地做实验。&lt;/p&gt;
-&lt;p&gt;而Google拥有的，正是做这种实验的完美条件：数以亿计的用户，每天产生的海量数据，以及在用户完全不知情的情况下调整他们看到的内容的能力。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;第三个概念行为修正behavioral-modification&#34;&gt;第三个概念：行为修正（Behavioral Modification）&lt;/h2&gt;
-&lt;p&gt;预测行为是第一步。但这个体系真正的野心，比预测更大。&lt;/p&gt;
-&lt;p&gt;下一步，是主动&lt;strong&gt;塑造&lt;/strong&gt;行为。&lt;/p&gt;
-&lt;p&gt;这是Zuboff在书里着墨最多，也是最让我感到不安的部分。&lt;/p&gt;
-&lt;p&gt;算法不只是猜你会做什么，而是被设计来让你做某些特定的事——让你多停留，多点击，多购买，多分享，多愤怒，多焦虑。你以为你在自由地刷手机，其实每一个推送、每一个通知、每一个&amp;quot;猜你喜欢&amp;quot;，都是经过精密计算的干预。&lt;/p&gt;
-&lt;p&gt;书里引用了一位硅谷教育公司首席数据科学家说的话，他说：&amp;ldquo;大规模的条件反射，是这门新科学的核心。智能手机、可穿戴设备、以及所有这些永远在线的网络节点，让我们有能力影响和管理大量用户的行为。&amp;rdquo;&lt;/p&gt;
-&lt;p&gt;条件反射。这个词让我停下来想了很久。&lt;/p&gt;
-&lt;p&gt;这是巴甫洛夫的实验——铃声响了，狗就流口水。经过足够多次的重复，行为被固化了，变成了反射。&lt;/p&gt;
-&lt;p&gt;只不过现在，铃声是算法，狗是我们。&lt;/p&gt;
-&lt;p&gt;而且这个过程必须在我们不知情的情况下进行。Zuboff说得很直接：个人意识是行为操控的敌人。一旦你意识到自己在被影响，你就会产生抵抗。所以这套系统的设计，从一开始就把&amp;quot;让你不知道&amp;quot;作为核心要求之一。&lt;/p&gt;
-&lt;p&gt;Facebook在2014年做过一个实验——他们在用户不知情的情况下，调整了将近七十万用户看到的内容，一部分人看到更多正面的帖子，另一部分人看到更多负面的。结果发现，看到负面内容的用户，自己发的内容也变得更负面。&lt;/p&gt;
-&lt;p&gt;情绪是可以传染的，而且可以被人为操控。&lt;/p&gt;
-&lt;p&gt;这个实验后来被曝光，引发了很大的争议。但Zuboff指出，这种实验在各大平台上从来没有停止过，只是大多数时候我们不知道。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;这一切是怎么开始的&#34;&gt;这一切是怎么开始的&lt;/h2&gt;
-&lt;p&gt;我想在这里讲一个很多人不知道的故事，因为它揭示了一件重要的事：这一切不是从一开始就被计划好的。&lt;/p&gt;
-&lt;p&gt;Google的创始人Page和Brin，一开始其实是&lt;strong&gt;反对广告&lt;/strong&gt;的。&lt;/p&gt;
-&lt;p&gt;他们在1998年发表的学术论文里明确写道——靠广告盈利的搜索引擎，天然会产生利益冲突，因为广告商给钱，搜索结果就可能偏向广告商。这会损害搜索的质量和公正性。&lt;/p&gt;
-&lt;p&gt;这不是说说而已，他们当时是真的这么相信的。&lt;/p&gt;
-&lt;p&gt;但2000年，互联网泡沫破裂。大量科技公司倒闭，整个行业陷入恐慌。Google也感受到了巨大的生存压力——公司烧钱，没有清晰的盈利模式，投资人开始不安。&lt;/p&gt;
-&lt;p&gt;Brin后来说了一句话，我觉得很真实——他说，在互联网泡沫时期，他感觉自己像个傻瓜。人人都有互联网创业公司，人人都在亏钱，没有人知道怎么赚钱。&lt;/p&gt;
-&lt;p&gt;就在这个时候，他们发现了行为剩余的价值。发现用户的点击数据可以极其精准地预测广告效果。广告收入开始暴涨。&lt;/p&gt;
-&lt;p&gt;Zuboff用法律术语里的&amp;quot;紧急状态&amp;quot;（state of exception）来描述这个时刻——在极端的生存压力下，原本坚守的原则被暂时搁置了。公司的存亡比原则更重要。&lt;/p&gt;
-&lt;p&gt;暂时搁置。但后来，再也没有回来。&lt;/p&gt;
-&lt;p&gt;Sequoia的投资人Michael Moritz后来回忆这段历史，他把这个转变形容为Google最&amp;quot;天才&amp;quot;的自我再造——从服务用户，到监视用户，180度的转向。而这个转向的关键，是发现了行为剩余这个&amp;quot;改变游戏规则的资产&amp;quot;。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;为什么这种模式会蔓延&#34;&gt;为什么这种模式会蔓延&lt;/h2&gt;
-&lt;p&gt;读到这里，我自己想了很久一个问题——为什么其他公司都跟进了？为什么整个行业都走上了这条路？&lt;/p&gt;
-&lt;p&gt;不是因为所有人都是坏人。是因为这套模式&lt;strong&gt;有效&lt;/strong&gt;，而且有效到让人无法抗拒。&lt;/p&gt;
-&lt;p&gt;Google靠这套模式广告收入暴涨。Facebook看到了，跟进。其他公司看到Facebook成功了，也跟进。在一个竞争激烈的市场里，如果你不这么做，你就会被淘汰。&lt;/p&gt;
-&lt;p&gt;这是一种系统性的逻辑，不是个别公司的道德选择。当整个行业都被这套逻辑裹挟的时候，没有人有空间停下来问：我们应不应该这样做？&lt;/p&gt;
-&lt;p&gt;Zuboff在书里说了一句话，我觉得是整本书最重要的观点之一——&lt;/p&gt;
-&lt;p&gt;监控资本主义不是数字技术的必然结果。它是人做出来的，是特定历史条件下的一个选择。技术本身是中立的，是人决定了把它用来做什么。&lt;/p&gt;
-&lt;p&gt;他们选择了不去改变它。&lt;/p&gt;
-&lt;p&gt;但既然是选择，就意味着可以有不同的选择。&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;好，第一期我们先到这里。&lt;/p&gt;
-&lt;p&gt;今天我们建立了三个核心概念：行为剩余、预测产品、行为修正。我们也看到了这套逻辑的诞生——不是邪恶的计划，是生存压力下的一个转向，然后再也没有回头。&lt;/p&gt;
-&lt;p&gt;下一期，我们往更深的地方走。这套逻辑从搜索引擎开始，后来扩展到哪里去了？你的手机、你的家、你孩子的玩具、你身上的可穿戴设备——监控的边界在哪里？答案可能比你想象的更令人不安。&lt;/p&gt;
-&lt;p&gt;这里是《跟我一起读书吧》，我是Allen。&lt;/p&gt;
-- https://benlai.me/reading/%E7%AC%AC%E4%B8%80%E6%9C%9F_%E4%BD%A0%E4%BB%A5%E4%B8%BA%E4%BD%A0%E5%9C%A8%E7%94%A8google%E5%85%B6%E5%AE%9Egoogle%E5%9C%A8%E7%94%A8%E4%BD%A0/ - </description>
-        </item>
-    
-    
-    
-        <item>
-        <title>Let&#39;s Read Together — Episode 0</title>
-        <link>https://benlai.me/reading/ep0-why-i-am-starting-this-podcast/</link>
-        <pubDate>Mon, 01 Jun 2026 00:00:00 +0000</pubDate>
-        
-        <guid>https://benlai.me/reading/ep0-why-i-am-starting-this-podcast/</guid>
-        <description>本来 https://benlai.me/reading/ep0-why-i-am-starting-this-podcast/ -&lt;h2 id=&#34;why-im-starting-this-podcast&#34;&gt;&amp;ldquo;Why I&amp;rsquo;m Starting This Podcast&amp;rdquo;&lt;/h2&gt;
-&lt;hr&gt;
-&lt;p&gt;I want to start with a question.&lt;/p&gt;
-&lt;p&gt;How much time do you spend on your phone every day?&lt;/p&gt;
-&lt;p&gt;Scrolling through short videos, tapping through notifications, clicking one thing after another. Sometimes it&amp;rsquo;s just for fun, just to unwind — and that&amp;rsquo;s fine. But let me ask you this: out of everything you scrolled through last month, was there a single video that genuinely changed the way you think about something?&lt;/p&gt;
-&lt;p&gt;Probably hard to remember.&lt;/p&gt;
-&lt;p&gt;I scroll too. But I&amp;rsquo;ve come to realize something — short-form content is fast food. It feels satisfying in the moment, but it leaves nothing behind. It gives you stimulation, entertainment, distraction. What it doesn&amp;rsquo;t give you is something I keep coming back to: &lt;strong&gt;real thinking&lt;/strong&gt;.&lt;/p&gt;
-&lt;p&gt;Real thinking takes time. It requires you to follow someone&amp;rsquo;s argument for a long stretch — long enough that you start to push back, start to engage, start to form your own view. That process, in my experience, only happens through reading.&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;This podcast is called &lt;strong&gt;&amp;ldquo;Let&amp;rsquo;s Read Together.&amp;rdquo;&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;I&amp;rsquo;ll read books — mostly in English — and share what I find genuinely important, in a way that&amp;rsquo;s conversational and honest. Not a summary service. More like talking through a book with a friend who&amp;rsquo;s already read it.&lt;/p&gt;
-&lt;p&gt;One thing I want to be upfront about: a lot of the books I read don&amp;rsquo;t have good translations in Chinese, or if they do, the translated versions are often abridged, or key ideas get lost in translation, sometimes for editorial reasons, sometimes just because translation is hard. Readers end up with something that&amp;rsquo;s a shadow of the original.&lt;/p&gt;
-&lt;p&gt;So my goal is to go straight to the source — read the original — and share what the book is &lt;strong&gt;actually&lt;/strong&gt; saying.&lt;/p&gt;
-&lt;p&gt;Sometimes it&amp;rsquo;ll be dense nonfiction. Sometimes it might be a novel, something lighter, just a good story worth talking about. No fixed format. I&amp;rsquo;ll follow what&amp;rsquo;s interesting.&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;The first book I&amp;rsquo;ve chosen is &lt;em&gt;The Age of Surveillance Capitalism&lt;/em&gt; by Shoshana Zuboff.&lt;/p&gt;
-&lt;p&gt;Published in 2019, it remains one of the most important books written about the digital world we live in. It answers a question that&amp;rsquo;s more relevant than ever: &lt;strong&gt;why are all these &amp;ldquo;free&amp;rdquo; apps actually not free at all?&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;Have you ever mentioned something to a friend — just in passing — and then seen an ad for it minutes later? Have you ever felt like your phone somehow knows what you&amp;rsquo;re thinking before you&amp;rsquo;ve even searched for it?&lt;/p&gt;
-&lt;p&gt;That&amp;rsquo;s not a coincidence. There&amp;rsquo;s a complete commercial logic behind it. And this book takes that logic apart, piece by piece.&lt;/p&gt;
-&lt;p&gt;Most of us have had a vague sense that something is going on. But there&amp;rsquo;s a big difference between a vague sense and actually understanding it. That gap is exactly what this book fills.&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;One last thing before we begin.&lt;/p&gt;
-&lt;p&gt;I&amp;rsquo;m not starting this podcast because I think reading makes you a better person, or because I want to convince you to give up short videos.&lt;/p&gt;
-&lt;p&gt;I&amp;rsquo;m starting it because I believe that what real reading gives you — something no algorithm can replicate — is &lt;strong&gt;your own thinking&lt;/strong&gt;.&lt;/p&gt;
-&lt;p&gt;In a world where more and more platforms want to think for you, choose for you, decide for you — the ability to sit with a book and follow an argument to its conclusion is, I think, worth something.&lt;/p&gt;
-&lt;p&gt;That&amp;rsquo;s enough from me. Let&amp;rsquo;s get into it.&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;This is &lt;em&gt;Let&amp;rsquo;s Read Together&lt;/em&gt;. I&amp;rsquo;m Allen. Next episode, we dive into &lt;em&gt;The Age of Surveillance Capitalism&lt;/em&gt;.&lt;/p&gt;
-- https://benlai.me/reading/ep0-why-i-am-starting-this-podcast/ - </description>
+- https://benlai.me/reading/ep5-so-what-can-we-do/ - </description>
         </item>
     
     
