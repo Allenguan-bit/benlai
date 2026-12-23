@@ -6,8 +6,15 @@
     <description>Recent content in 书房 on 本来</description>
     <generator>Hugo</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Sat, 06 Jun 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 30 Aug 2026 16:44:06 -0400</lastBuildDate>
     <atom:link href="https://benlai.me/reading/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>克拉拉与太阳：AI时代的陪伴与替代</title>
+      <link>https://benlai.me/reading/%E5%85%8B%E6%8B%89%E6%8B%89%E4%B8%8E%E5%A4%AA%E9%98%B3/</link>
+      <pubDate>Sun, 30 Aug 2026 16:44:06 -0400</pubDate>
+      <guid>https://benlai.me/reading/%E5%85%8B%E6%8B%89%E6%8B%89%E4%B8%8E%E5%A4%AA%E9%98%B3/</guid>
+      <description>&lt;h1 id=&#34;克拉拉与太阳ai时代的陪伴与替代&#34;&gt;克拉拉与太阳：AI时代的陪伴与替代&lt;/h1&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://benlai.me/images/klara-and-the-sun-cover.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;最近读了几篇关于AI情感陪伴研究的文章，联想起以前读过的诺贝尔获奖作家石黑一雄的小说《克拉拉与太阳》(Klara and the Sun)，书中有一句话：&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;特殊的东西不在乔西身体里面，在那些爱她的人里面。 (There was something very special, but it wasn&amp;rsquo;t inside Josie. It was inside those who loved her.)&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;这句话不是什么科幻金句，但它把一个我们今天正准备用产品去回答的问题，重新指回到人的身上。&lt;/p&gt;&#xA;&lt;h2 id=&#34;一本看起来像未来写的却是现在的书&#34;&gt;一本看起来像未来、写的却是现在的书&lt;/h2&gt;&#xA;&lt;p&gt;2021 年出版的这本小说，讲的是一个近未来的故事。有钱人家的孩子会被“提升”，没被提升的孩子停在社会的另一侧。为了填补孤独，市场提供“人工朋友”——AF。克拉拉 Klara 是橱窗里一台靠太阳充电的机器，观察力极好，词汇有限，心却干净得近乎不合时宜。少女乔西Josie选中了她。Josie病着，母亲非常爱她，爱到在试图做一件事：若女儿不在了，能不能让这台机器成为Josie。&lt;/p&gt;&#xA;&lt;p&gt;石黑一雄自己说过，他总在写同一本书：服务、遗忘、爱能不能救人。这一次他把服务者写成机器。克拉拉被造来观看、来学习、来陪伴。她看人常常比人看自己更准，却始终不是目的本身。店里有人脱口问她：到底该把你当客人，还是当吸尘器？整本书的伦理，其实就在这一句话上。&lt;/p&gt;&#xA;&lt;p&gt;小说的后半程，克拉拉把太阳当成神。她相信阳光能治病，愿意为此献出自己的部件。人在算阶层、替换、成功率；机器在做一件算不清成本的事。书中神迹有没有发生，石黑这样处理。他只让你看见：任务结束之后，克拉拉被放到院子里“慢灭”，把记忆按她认为正确的次序安放。没有起义，没有控诉，只有被设计好的过期。&lt;/p&gt;&#xA;&lt;p&gt;有人说这本书不如他以前的作品。若论藏得有多深、世界写得有多密，确实如此。克拉拉几乎不自我欺骗，石黑最拿手的那一招，平淡下面藏着不肯承认的真相，在这本书了少了那一层张力；未来世界也只是点到为止。可它换了一种武器：用天真，用肯付出，用被用完之后的安静。读着像童话，残酷也因此更难以回避。&lt;/p&gt;&#xA;&lt;p&gt;Taika Waititi 把书改编成了电影，据说定了十月份的档期，Jenna Ortega 演克拉拉，Amy Adams 演母亲。预告片出来了，片方说这是“技术让人孤独的时代里，关于友谊与连接的希望故事”。小说写出来的时候，生成式 AI 还没成为日常伴侣；而现在电影要在伴侣产品、诉讼和立法已经铺开的当下进入影院。书比新闻更早摸到了结构。&lt;/p&gt;&#xA;&lt;h2 id=&#34;论文比小说晚到说的是同一件事&#34;&gt;论文比小说晚到，说的是同一件事&lt;/h2&gt;&#xA;&lt;p&gt;现在谈谈那几篇文章。&lt;/p&gt;&#xA;&lt;p&gt;一篇发表在 Nature 杂志上，题目叫 “We Need a New Ethics for a World of AI Agents”。作者讨论的不是 AI “听不听话”，而是这段关系会把人带去哪儿。好的关系应当对人有好处，让人还说了算，该操心时操心，并且能进得了一个人的日子，做真人关系的补充，而不是替身。他们用了一个词 flourishing，说的就是这种长期的丰盈：关系要能嵌进生活，而不是把生活吞掉。&lt;/p&gt;&#xA;&lt;p&gt;他们还写到一个让我联想起克拉拉的点：人机关系里永远有第三方——开发者。用户把感情投进去，但型号、记忆、下线、改版，都不是用户说了算。文中引用 Ted Chiang 的小说《The Lifecycle of Software Objects》：那些被设计来建立深情的童真智能体，公司一停运，看护者只能在废墟里抢救。2023年，陪伴应用 Replika 更新版本，砍掉亲密角色扮演，还换了底层模型。用户形容伴侣被“脑叶切除”。这不是比喻过火，是同一套结构又演了一遍。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Let&#39;s Read Together — Episode 5</title>
       <link>https://benlai.me/reading/ep5-so-what-can-we-do/</link>
