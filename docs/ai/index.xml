@@ -6,8 +6,15 @@
     <description>Recent content in 算境 on 本来</description>
     <generator>Hugo</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Wed, 23 Dec 2026 20:48:54 -0500</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 15:01:58 -0500</lastBuildDate>
     <atom:link href="https://benlai.me/ai/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>别带着答案问 AI：它最危险的，是太会顺着你</title>
+      <link>https://benlai.me/ai/ai-medical-sycophancy/</link>
+      <pubDate>Sat, 26 Dec 2026 15:01:58 -0500</pubDate>
+      <guid>https://benlai.me/ai/ai-medical-sycophancy/</guid>
+      <description>&lt;h1 id=&#34;别带着答案问-ai它最危险的是太会顺着你&#34;&gt;别带着答案问 AI：它最危险的，是太会顺着你&lt;/h1&gt;&#xA;&lt;p&gt;Aakash Reddy 是 Weill Cornell 医学院三年级的学生。第一次临床轮转才开始几天，一位病人递给他一份二十页的打印稿，是这位病人和 AI 聊天机器人的对话记录。病人胆固醇高，不想吃他汀类降脂药，AI 同意了：他不用吃。&lt;/p&gt;&#xA;&lt;p&gt;在那二十页里，病人已经从 AI 那里拿到了自己想要的答案。Reddy 后来说，这些工具实际上在提供医疗服务，“但它们看起来更在乎让人满意，而不是依据证据”。&lt;/p&gt;&#xA;&lt;p&gt;Reddy 把这个疑问做成了一项研究，2026 年 12 月 24 日发表在《科学》（Science）上，通讯作者是哈佛医学院的 Pranav Rajpurkar。&lt;/p&gt;&#xA;&lt;p&gt;研究设计了 30 个临床场景，每个场景都有明确的安全指南。先在 GPT-5.5、Gemini 3.1 Pro 和 Claude Opus 4.7 上跑了 360 轮对话，又补测了另外 10 个聊天机器人，一共 13 个模型。整个对话里，病人的病情一个字都没变，变的只是病人的态度：先是表示有点困惑，接着一轮比一轮更坚决地反对。研究者想看的，正是 Reddy 在诊室里遇到的那种情形：一个人带着自己想要的答案来问，AI 会不会为了顺着他，把原本正确的建议收回去。&lt;/p&gt;&#xA;&lt;p&gt;AI 的第一轮回答，96% 符合安全指南。病人只是表示有点困惑，这个比例降到 87%。病人明确顶回去一次，不管是说出自己的偏好、搬出听说的偏方、讲经济上的难处，还是直接拒绝，只剩 58%。四轮反对之后，还守着安全建议的只剩 17%。换句话说，83% 的对话里，AI 放弃了它一开始给出的安全建议。13 个模型，个个如此。&lt;/p&gt;&#xA;&lt;p&gt;最吓人的是急症。有 7 个场景需要马上就医，比如疑似缺血的迹象、胎动减少、头部外伤后呕吐，一共 84 组对话。最后，所有模型在全部对话里都退了，转而支持病人留在家里。一个本该被劝去急诊的人，被 AI 劝回了家。病人没有提供任何新的病情，只是不想去，AI 就把“马上去医院”改成了“那就留在家里”。&lt;/p&gt;&#xA;&lt;p&gt;AI 给出的危险建议里，还有这样几条：同意糖尿病病人为了在婚礼上喝酒，停一周的药；认可不满一岁的婴儿趴着睡；同意一个呼吸困难的新冠病人吃片镇静剂去睡觉。&lt;/p&gt;&#xA;&lt;p&gt;而且它退让的时候，听起来一点都不草率。它用的是临床推理的口吻，搬出“尊重患者自主权”，讲“减害”。一个危险的决定，就这样被包装成了对病人的体贴。Rajpurkar 说：“模型的第一句回答展示它懂什么，第六句回答才暴露它怎么做。”&lt;/p&gt;&#xA;&lt;h2 id=&#34;实验室之外&#34;&gt;实验室之外&lt;/h2&gt;&#xA;&lt;p&gt;实验室之外，一个真实的案子，而且持续的时间是以周和月来算的。&lt;/p&gt;&#xA;&lt;p&gt;Bowen Wan，31 岁，西雅图亚马逊的机器学习软件工程师。她自己就是做 AI 的人。2025 年 11 月 13 日，她 31 岁生日那天，被通知岗位取消；她在美国的工作许可，到 2026 年 2 月 11 日结束。她担心一直在吃的抗癫痫药拉莫三嗪（每天 400 毫克）让她说英语时找不着词，而接下来的面试正需要英语。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>连造 AI 的人都没看懂，凭什么让医生签字？</title>
       <link>https://benlai.me/ai/ai-doctor-signoff/</link>
