@@ -6,9 +6,212 @@
     <description>Recent content on 本来</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Wed, 23 Dec 2026 20:48:54 -0500</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 23:46:00 -0500</lastBuildDate>
     
         <atom:link href="https://benlai.me/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    
+        <item>
+        <title>The Same Formula: From Boltzmann to the Ālaya</title>
+        <link>https://benlai.me/culture/the-same-formula-from-boltzmann-to-the-alaya/</link>
+        <pubDate>Mon, 13 Jul 2026 21:17:25 -0400</pubDate>
+        
+        <guid>https://benlai.me/culture/the-same-formula-from-boltzmann-to-the-alaya/</guid>
+        <description>本来 https://benlai.me/culture/the-same-formula-from-boltzmann-to-the-alaya/ -&lt;h1 id=&#34;the-same-formula-from-boltzmann-to-the-ālaya&#34;&gt;The Same Formula: From Boltzmann to the Ālaya&lt;/h1&gt;
+&lt;p&gt;&lt;img src=&#34;https://benlai.me/images/the-same-formula-cover.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Why prediction markets, large language models, and a 1,400-year-old Buddhist psychology all run on one equation&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://benlai.me/images/the-same-formula-fig1-strata.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;h2 id=&#34;0--640-in-the-morning&#34;&gt;0 · 6:40 in the morning&lt;/h2&gt;
+&lt;p&gt;At 6:40 a.m., my phone buzzed.&lt;/p&gt;
+&lt;p&gt;It was a push from an observer agent I&amp;rsquo;d written. Its job is dull: every day it scrapes the probabilities off a dozen prediction-market contracts, archives them, compares, and pings me when something moves. That morning it reported three contracts on the Fed&amp;rsquo;s July meeting:&lt;/p&gt;
+&lt;p&gt;Hold rates steady: 90%. Hike 25bps: 10%. Cut 25bps: 1%.&lt;/p&gt;
+&lt;p&gt;The three add up to 101% — that extra 1% is the market-maker&amp;rsquo;s spread, a bit of mechanical body heat, nothing unusual. What stopped me was a tag I&amp;rsquo;d added days earlier: from now on, every probability move came with a number measured in bits.&lt;/p&gt;
+&lt;p&gt;Bits. The unit of information. My agent no longer said &amp;ldquo;the price moved a few points.&amp;rdquo; It said: the market&amp;rsquo;s collective belief just updated by this many bits.&lt;/p&gt;
+&lt;p&gt;I stared at it, and a chain of increasingly absurd questions surfaced —&lt;/p&gt;
+&lt;p&gt;Who computed this 90%? No analyst, no committee vote — a few thousand strangers, betting against each other, somehow aggregate a number that routinely beats professional forecasters. Why is the unit that measures a shift in market belief the same unit that measures a hard drive? And why does the math under this market look so familiar — familiar like an old acquaintance from another life?&lt;/p&gt;
+&lt;p&gt;This piece chases those questions. The route surprised me: it runs through a market-maker that lives on-chain, through the gate where a language model emits each word, then straight into an Austrian physicist&amp;rsquo;s 1877 gas equation — and stops, finally, in front of a Buddhist treatise translated into Chinese fourteen centuries ago.&lt;/p&gt;
+&lt;p&gt;Four stops across physics, finance, AI, and Buddhist philosophy. And the trip holds together because of one thing I still find hard to believe: all four run on the same formula.&lt;/p&gt;
+&lt;p&gt;Not &amp;ldquo;spiritually similar&amp;rdquo; in the loose literary sense. Identical — symbol for symbol, structure for structure.&lt;/p&gt;
+&lt;p&gt;We start with the easiest stop: understanding the formula itself. You need almost no math — just the ability to split apples.&lt;/p&gt;
+&lt;h2 id=&#34;1--one-formula-two-faces&#34;&gt;1 · One formula, two faces&lt;/h2&gt;
+&lt;p&gt;Put two scenes side by side.&lt;/p&gt;
+&lt;p&gt;Scene one. An on-chain prediction market: &amp;ldquo;Will the Fed hold rates in July?&amp;rdquo; Current price: 90 cents. That price means the market puts the event at 90% probability. Anyone, anywhere, any second, can trade — and the maker instantly quotes a new price. No one sets it by hand.&lt;/p&gt;
+&lt;p&gt;Scene two. You type half a sentence into an AI assistant: &amp;ldquo;The weather today is really…&amp;rdquo; The next word might be &amp;ldquo;nice,&amp;rdquo; &amp;ldquo;cold,&amp;rdquo; or &amp;ldquo;humid.&amp;rdquo; A split second before it speaks, the model has assigned every candidate word a probability — &amp;ldquo;nice&amp;rdquo; 55%, &amp;ldquo;cold&amp;rdquo; 20%, &amp;ldquo;humid&amp;rdquo; 8%, the rest spread over thousands of others. Then it rolls the dice.&lt;/p&gt;
+&lt;p&gt;One is pricing world events; the other is choosing the next word. Nothing to do with each other.&lt;/p&gt;
+&lt;p&gt;And yet, in their final step, they run the same formula. Not similar, not analogous — the identical mathematical expression, symbol for symbol.&lt;/p&gt;
+&lt;h3 id=&#34;start-by-splitting-apples&#34;&gt;Start by splitting apples&lt;/h3&gt;
+&lt;p&gt;Say you have three candidates, each with a raw &amp;ldquo;score&amp;rdquo; — any number at all, including negatives:&lt;/p&gt;
+&lt;p&gt;A: 3. B: 1. C: −1.&lt;/p&gt;
+&lt;p&gt;You need to turn these into a legitimate probability: three numbers between 0 and 100%, summing to exactly 100%.&lt;/p&gt;
+&lt;p&gt;The naïve fix — split by proportion — breaks immediately, because C is negative. You need a sturdier converter, one that (a) handles negatives, (b) gives the top score the lion&amp;rsquo;s share, and (c) sums to one.&lt;/p&gt;
+&lt;p&gt;The standard answer is two steps.&lt;/p&gt;
+&lt;p&gt;Step one: raise e to the power of each score. This moves everything into positive territory — e³ ≈ 20, e¹ ≈ 2.7, e⁻¹ ≈ 0.37 — and it amplifies gaps: A and B were 2 apart; after exponentiating, it&amp;rsquo;s 20 vs. 2.7, a sevenfold spread.&lt;/p&gt;
+&lt;p&gt;Step two: divide by the total. 20 + 2.7 + 0.37 ≈ 23, so A gets 20/23 ≈ 87%, B gets 12%, C gets 1.6%. Naturally positive, naturally summing to one.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://benlai.me/images/the-same-formula-fig2-softmax.png&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;That two-step converter is Softmax. The name means &amp;ldquo;soft maximum&amp;rdquo;: like the max function, it hands most of the weight to the top score — but softly, never crushing the rest to zero. The world is uncertain; systems that speak in absolutes are brittle. Softmax leaves room by design.&lt;/p&gt;
+&lt;h3 id=&#34;face-one-how-a-prediction-market-prices&#34;&gt;Face one: how a prediction market prices&lt;/h3&gt;
+&lt;p&gt;Back to scene one. That &amp;ldquo;Fed holds&amp;rdquo; contract has, on the maker&amp;rsquo;s ledger, one number per outcome: the cumulative shares — how much has been bought, in total, on &amp;ldquo;yes&amp;rdquo; versus &amp;ldquo;no,&amp;rdquo; since the market opened. Every real-money trade adds to that number.&lt;/p&gt;
+&lt;p&gt;The pricing rule (called LMSR — Logarithmic Market Scoring Rule) says: take those cumulative shares as the raw scores, feed them to Softmax, and out comes the price.&lt;/p&gt;
+&lt;p&gt;More shares → higher price, intuitively enough. But the mechanism is exponential, not proportional — so when belief tilts clearly, the price separates decisively (90 vs. 10) rather than lounging near the middle. And it never pins any side to a hard 0 or 100 — the market keeps a sliver of humility toward every outcome, even the wildest black swan.&lt;/p&gt;
+&lt;p&gt;The formula has one parameter, b, the liquidity parameter, acting as a divisor: divide all shares by b before Softmax. Large b → a &amp;ldquo;thick&amp;rdquo; market where a fresh trade barely moves the price; small b → a &amp;ldquo;thin&amp;rdquo; one a single order can shove.&lt;/p&gt;
+&lt;h3 id=&#34;face-two-how-a-language-model-picks-a-word&#34;&gt;Face two: how a language model picks a word&lt;/h3&gt;
+&lt;p&gt;Back to scene two. Having read &amp;ldquo;The weather today is really…,&amp;rdquo; the model&amp;rsquo;s network runs a long computation and outputs one raw score per candidate word — the logit. &amp;ldquo;Nice&amp;rdquo; might get 3.2, &amp;ldquo;cold&amp;rdquo; 2.1, &amp;ldquo;banana&amp;rdquo; −7. Unitless, signed, unbounded — just like the shares on the market ledger.&lt;/p&gt;
+&lt;p&gt;Final step: feed all logits to Softmax, get the probability distribution over the next word. Then roll the dice.&lt;/p&gt;
+&lt;p&gt;Same kind of divisor here, called temperature T: divide logits by T first. Low T → gaps amplified, nearly all probability floods to the top score — the model turns decisive, conservative, repetitive. High T → gaps flattened, long-shot words get a seat — the model turns loose, creativity and nonsense both.&lt;/p&gt;
+&lt;p&gt;Now line the two faces up:&lt;/p&gt;
+&lt;p&gt;Market pricing: p_i = e^(q_i / b) / Σ e^(q_j / b)&lt;/p&gt;
+&lt;p&gt;Model choosing: p_i = e^(z_i / T) / Σ e^(z_j / T)&lt;/p&gt;
+&lt;p&gt;They match term for term: share q is logit z, liquidity b is temperature T. Market depth and sampling temperature are the same knob in the same slot — one governs how hard the market is to convince, the other how readily the model surprises you.&lt;/p&gt;
+&lt;h3 id=&#34;so-what-does-this-mean&#34;&gt;So what does this mean&lt;/h3&gt;
+&lt;p&gt;It means a sentence you can take literally: every time a prediction market quotes a price, it is &amp;ldquo;saying the next word.&amp;rdquo; Its &amp;ldquo;context&amp;rdquo; is the entire history traders have written with money; its &amp;ldquo;next word&amp;rdquo; is a probability verdict on the world. And in reverse, every time a language model emits a token, it runs a miniature market settlement — millions of candidate words bidding, Softmax banging the gavel.&lt;/p&gt;
+&lt;p&gt;The careful reader should now raise a hand: same formula — couldn&amp;rsquo;t it be coincidence? There are only so many mathematical tools; maybe two fields just wore the same shirt.&lt;/p&gt;
+&lt;p&gt;Fair challenge. Answering it means digging one layer deeper — to where this formula was born. It&amp;rsquo;s older than prediction markets by a century, older than AI, and it came from a place with no traders and no GPUs: a box of invisible gas molecules, and a man named Boltzmann.&lt;/p&gt;
+&lt;h2 id=&#34;2--dig-deeper-their-common-ancestor-is-thermodynamics&#34;&gt;2 · Dig deeper: their common ancestor is thermodynamics&lt;/h2&gt;
+&lt;p&gt;The task of this section is to rule out coincidence — by digging into the shared bedrock beneath both formulas.&lt;/p&gt;
+&lt;h3 id=&#34;a-career-changers-déjà-vu&#34;&gt;A career-changer&amp;rsquo;s déjà vu&lt;/h3&gt;
+&lt;p&gt;A personal note first. My earlier career was in earth science — strata and rocks. My research leaned on thermodynamics: several minerals coexisting in a rock form a recorded equilibrium, and one of my jobs was to run that equilibrium backward — to compute how many kilometers deep, at how many hundred degrees, the rock had formed. The trade calls it geothermobarometry. Plainly: see the result, infer the invisible hands that made it. Partition functions, Boltzmann distributions, free energy — daily tools, like today&amp;rsquo;s keyboard and coffee.&lt;/p&gt;
+&lt;p&gt;Then I moved into finance, and figured that language was shelved for good.&lt;/p&gt;
+&lt;p&gt;Until, trying to understand market-making, I read Hanson&amp;rsquo;s 2003 paper and saw the LMSR cost function (the maker&amp;rsquo;s ledger function — whose partial derivative with respect to shares is the pricing formula from the last section):&lt;/p&gt;
+&lt;p&gt;C(q) = b · ln( Σ e^(q_i / b) )&lt;/p&gt;
+&lt;p&gt;I stared at it a long time. Not because it was hard — because it was too familiar. This is the logarithm of a partition function. In statistical physics, that quantity has a name: free energy.&lt;/p&gt;
+&lt;p&gt;A market-maker&amp;rsquo;s ledger and the molecules in a hot cup of coffee, kept in the same book. It felt like hearing someone on a Toronto street call your childhood nickname in your hometown dialect.&lt;/p&gt;
+&lt;p&gt;And the echo had a second layer. What I do now — read the price the market quotes, infer the beliefs behind it — is the same act as inferring formation temperature from a mineral assemblage: observe the equilibrium, invert for the hidden parameters. Rocks won&amp;rsquo;t tell you where they were born; markets won&amp;rsquo;t tell you what they think. But if you trust that there&amp;rsquo;s law behind the equilibrium, both can be interrogated. The object changed; the direction of inference did not.&lt;/p&gt;
+&lt;h3 id=&#34;what-boltzmann-said-in-1877&#34;&gt;What Boltzmann said in 1877&lt;/h3&gt;
+&lt;p&gt;Rewind 150 years. Boltzmann faced this: a box of gas, billions of molecules, none individually trackable — how do you talk about the system?&lt;/p&gt;
+&lt;p&gt;His move: stop tracking individuals, ask for the distribution. What&amp;rsquo;s the probability a molecule sits in an energy state E? The law, in modern notation:&lt;/p&gt;
+&lt;p&gt;p_i ∝ e^(−E_i / kT)&lt;/p&gt;
+&lt;p&gt;Lower energy → higher probability; temperature T sets how &amp;ldquo;dictatorial&amp;rdquo; that tendency is. Low T, the system collapses almost entirely into the ground state — order. High T, the states flatten out — chaos. Sum the exponentials to normalize, and that denominator, Σ e^(−E_i/kT), is the partition function — the master ledger from which every macroscopic property follows.&lt;/p&gt;
+&lt;p&gt;Notice the shape: a list of unbounded raw quantities (energies), passed through exponentiation and normalization, collapses into a legitimate probability distribution; one parameter (temperature) tunes its sharpness.&lt;/p&gt;
+&lt;p&gt;Look familiar? It&amp;rsquo;s Softmax. Or, historically: Softmax is the Boltzmann distribution — machine learning just renamed it, and not even fully (an early class of deep models was literally called Boltzmann machines).&lt;/p&gt;
+&lt;h3 id=&#34;three-timelines-one-shape&#34;&gt;Three timelines, one shape&lt;/h3&gt;
+&lt;p&gt;1877 — Boltzmann, for gas molecules. Raw quantity: energy. Parameter: temperature. Output: probability of each state.&lt;/p&gt;
+&lt;p&gt;2003 — Robin Hanson designs the LMSR. A problem with nothing to do with gas: build an automated maker that always quotes and can&amp;rsquo;t lose unboundedly. His cost function is b · ln Σ e^(q_i/b) — free energy; differentiate for the price — the Boltzmann distribution. Raw quantity: cumulative shares. Parameter: liquidity. Output: market probability.&lt;/p&gt;
+&lt;p&gt;2010s — Softmax becomes the standard output layer of deep learning. Raw quantity: logits. Parameter: sampling temperature. Output: probability of the next word.&lt;/p&gt;
+&lt;p&gt;Three eras, three motives, three kinds of object — molecules, bets, words. One shape.&lt;/p&gt;
+&lt;p&gt;Not coincidence — because at depth the three problems are one: you have competitors you can&amp;rsquo;t adjudicate one by one (states, outcomes, candidate words), each carrying an unbounded score, and you need to turn those scores into a distribution that sums to one and stays sensitive to differences. It&amp;rsquo;s provable that once you add a few reasonable requirements — e.g. adding a constant to all scores shouldn&amp;rsquo;t change the result — essentially only this family qualifies. Three roads converge not because anyone copied anyone, but because there&amp;rsquo;s only one summit.&lt;/p&gt;
+&lt;h3 id=&#34;the-knob-across-four-worlds&#34;&gt;The knob, across four worlds&lt;/h3&gt;
+&lt;p&gt;One parameter, four names:&lt;/p&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Domain&lt;/th&gt;
+          &lt;th&gt;Name of the knob&lt;/th&gt;
+          &lt;th&gt;Turn it down&lt;/th&gt;
+          &lt;th&gt;Turn it up&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Statistical mechanics&lt;/td&gt;
+          &lt;td&gt;Temperature T&lt;/td&gt;
+          &lt;td&gt;Frozen in the ground state, order&lt;/td&gt;
+          &lt;td&gt;States flatten, chaos&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Prediction markets&lt;/td&gt;
+          &lt;td&gt;Liquidity b&lt;/td&gt;
+          &lt;td&gt;Thin market, one order moves price&lt;/td&gt;
+          &lt;td&gt;Thick market, whales make no splash&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Language models&lt;/td&gt;
+          &lt;td&gt;Sampling temperature T&lt;/td&gt;
+          &lt;td&gt;Decisive, repetitive&lt;/td&gt;
+          &lt;td&gt;Loose, creativity and nonsense alike&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Yogācāra Buddhism&lt;/td&gt;
+          &lt;td&gt;Depth of &lt;em&gt;vāsanā&lt;/em&gt; (habit-energy)&lt;/td&gt;
+          &lt;td&gt;Easily turned&lt;/td&gt;
+          &lt;td&gt;Deeply sedimented, karmic inertia&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;That fourth row is a teaser — the name from fourteen centuries ago takes the stage in Section 5.&lt;/p&gt;
+&lt;h3 id=&#34;free-energy-why-the-maker-cant-be-bankrupted&#34;&gt;Free energy: why the maker can&amp;rsquo;t be bankrupted&lt;/h3&gt;
+&lt;p&gt;One more piece, which happens to solve a practical problem. Because the cost function is free energy, it inherits free energy&amp;rsquo;s job in physics: keep the master account of the system&amp;rsquo;s &amp;ldquo;cost.&amp;rdquo; It&amp;rsquo;s provable that no matter how the market moves or which outcome settles, the maker&amp;rsquo;s total loss is strictly capped at b · ln(n) (n = number of outcomes). A two-outcome market with b = 100 loses at most 100·ln2 ≈ $69, not a cent more.&lt;/p&gt;
+&lt;p&gt;In physics, free energy caps the work a system can do at constant temperature; in the market, it caps what the maker can lose. Same quantity, same job in both worlds: drawing the boundary of uncertainty.&lt;/p&gt;
+&lt;p&gt;I did earth science for years, then earned a living in finance, and few moments have made it as clear as this one: the walls between disciplines are built by people. Math doesn&amp;rsquo;t recognize them.&lt;/p&gt;
+&lt;p&gt;But so far we&amp;rsquo;ve only shown the two machines have the same mouth. The deeper question: what about their heart?&lt;/p&gt;
+&lt;h2 id=&#34;3--not-just-the-output-layer--the-currency-of-learning-is-the-same-too&#34;&gt;3 · Not just the output layer — the currency of learning is the same too&lt;/h2&gt;
+&lt;p&gt;Does the process of getting better — a market growing more accurate, a model growing smarter — also share one mechanism? It does, unsettlingly so. What the two machines pay to get more accurate is the same currency.&lt;/p&gt;
+&lt;h3 id=&#34;first-a-ruler-how-do-you-score-a-prediction&#34;&gt;First, a ruler: how do you score a prediction?&lt;/h3&gt;
+&lt;p&gt;A forecaster says &amp;ldquo;70% chance of rain,&amp;rdquo; and it rains. Right or wrong? You can&amp;rsquo;t say — a single outcome can never judge a probability. Judging probabilities needs a scoring rule, and it must make honesty optimal: if the forecaster believes 70%, reporting 70% must yield strictly higher expected score than lying 80% or 60%. Rules with this property are called proper.&lt;/p&gt;
+&lt;p&gt;Among all proper scoring rules, one sits on the throne: the log score. One line — when an event happens, your score is log(the probability you assigned it). Say 70% and it rains: log(0.7). Say 99% and it doesn&amp;rsquo;t: log(0.01) — an enormous negative, a ruinous penalty.&lt;/p&gt;
+&lt;p&gt;The depth is in the units: the log score measures information. In base 2, its unit is bits. The higher the probability you gave the truth, the less the truth surprises you — and the log score penalizes exactly that surprise. A perfect predictor is one the world can never startle.&lt;/p&gt;
+&lt;h3 id=&#34;machine-one-in-the-market-profit-is-the-score&#34;&gt;Machine one: in the market, profit is the score&lt;/h3&gt;
+&lt;p&gt;Hanson buried an exquisite property in the mechanism: a trader&amp;rsquo;s expected profit in an LMSR market equals exactly the improvement in log score from pushing the market&amp;rsquo;s probability toward the true one.&lt;/p&gt;
+&lt;p&gt;Plainly: the market shows 40%; your research convinces you it&amp;rsquo;s 72%. You buy, pushing the price to 72%. When the event resolves, your expected gain is, mathematically, log-score(72%) − log-score(40%) — how much less &amp;ldquo;surprised&amp;rdquo; your prediction is than the market&amp;rsquo;s old one, that&amp;rsquo;s what you earn.&lt;/p&gt;
+&lt;p&gt;That difference has a formal name in information theory: KL divergence — the &amp;ldquo;informational distance&amp;rdquo; between two distributions. So the LMSR profit formula compresses to one line:&lt;/p&gt;
+&lt;p&gt;Your profit = the ignorance you removed from the market, priced in bits, converted to dollars at the going rate.&lt;/p&gt;
+&lt;p&gt;And it runs in reverse: push the price from a more-accurate spot to a more-biased one, and your loss equals exactly the misinformation you injected. The market is a machine that bills strictly by information — contributors get paid, noise-makers pay. Which yields a cold, precise definition: a sucker is someone who persistently pays the market a negative information fee.&lt;/p&gt;
+&lt;h3 id=&#34;machine-two-in-the-model-loss-is-the-score&#34;&gt;Machine two: in the model, loss is the score&lt;/h3&gt;
+&lt;p&gt;Model training: show the model text, hide the next word, have it report a probability for each candidate, then score it against the word that actually appeared. The loss function is cross-entropy — which, unfolded, is just the negative log score. The higher the probability the model gave the true word, the lower the cross-entropy; the more the real world surprises it, the harder the gradient&amp;rsquo;s whip. Training is: step the weights in the direction that raises the log score fastest.&lt;/p&gt;
+&lt;p&gt;So the two learning loops are perfectly parallel:&lt;/p&gt;
+&lt;p&gt;Market: traders spot the gap between price and truth → bet to correct it → settle the log-score improvement in dollars.&lt;/p&gt;
+&lt;p&gt;Model: training spots the gap between output and corpus → gradient corrects it → settles the log-score improvement in parameter updates.&lt;/p&gt;
+&lt;p&gt;One pays down log loss with dollars, the other with gradients. Different currency, same ledger. The market hires a few thousand wallet-bearing human brains as its optimizer; the model hires backpropagation — but the objective they optimize, written on paper, is the same line.&lt;/p&gt;
+&lt;h3 id=&#34;why-my-agent-dropped-percentage-points&#34;&gt;Why my agent dropped percentage points&lt;/h3&gt;
+&lt;p&gt;This has an immediately usable corollary — one that rewrote a piece of the code behind that morning push.&lt;/p&gt;
+&lt;p&gt;My agent&amp;rsquo;s original alert rule was naïve: ping me if a probability moves more than 8 points in 24 hours. The math above showed me it was blind, because the same number of points carries wildly different information at different points on the probability axis:&lt;/p&gt;
+&lt;p&gt;50% → 54%: 4 points, 0.005 bits. Daily noise; the market is yawning.&lt;/p&gt;
+&lt;p&gt;95% → 99%: also 4 points, 0.036 bits — eight times the information. It means the market erased four-fifths of the remaining uncertainty: &amp;ldquo;likely&amp;rdquo; became &amp;ldquo;fully priced.&amp;rdquo; Usually a hard fact just landed.&lt;/p&gt;
+&lt;p&gt;And KL is asymmetric: 99% → 95% is 0.060 bits — larger than the forward move. The collapse of confidence costs more than its construction — perfectly Bayesian: overturning a near-certain belief demands heavier evidence. So I gave the agent a second alert: trigger on bits, not just points. Every move it pushes now carries a bit-count. Same machine, upgraded from recording displacement to measuring cognition.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://benlai.me/images/the-same-formula-fig3-kl-asymmetry.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;h2 id=&#34;4--empirical-an-ekg-of-market-belief&#34;&gt;4 · Empirical: an EKG of market belief&lt;/h2&gt;
+&lt;p&gt;Theory done. Here&amp;rsquo;s one real seizure. To see a full one — silence, avalanche, settling — the best specimen is in the public record: a textbook case in prediction-market history.&lt;/p&gt;
+&lt;h3 id=&#34;a-single-report-moves-a-market&#34;&gt;A single report moves a market&lt;/h3&gt;
+&lt;p&gt;September 2024, a week before the FOMC. The suspense wasn&amp;rsquo;t whether the Fed would cut — consensus — but by how much: a routine 25bps, or an aggressive 50.&lt;/p&gt;
+&lt;p&gt;Around Sep 11, &amp;ldquo;50bps&amp;rdquo; sat at roughly 15% in prediction markets and rate futures. The mainstream story was calm: the Fed is cautious; the first cut will be 25.&lt;/p&gt;
+&lt;p&gt;On Sep 12, WSJ reporter Nick Timiraos — widely regarded as the &amp;ldquo;Fed whisperer&amp;rdquo; for his track record of front-running Fed moves — wrote that 50 was still seriously on the table. The next day, former NY Fed president Dudley publicly backed a large cut.&lt;/p&gt;
+&lt;p&gt;Within 48 hours, &amp;ldquo;50bps&amp;rdquo; leapt from ~15% to ~50%, then climbed through 55–65% until Sep 18, when the Fed delivered: 50. The market had it right — or rather, had priced the right answer in advance.&lt;/p&gt;
+&lt;h3 id=&#34;wiring-up-the-ekg&#34;&gt;Wiring up the EKG&lt;/h3&gt;
+&lt;p&gt;Measuring the belief updates in bits (figures are approximate reconstructions from public record):&lt;/p&gt;
+&lt;p&gt;Sep 11→13, 15% → 50%: 0.486 bits.Sep 13→16, 50% → 60%: 0.029 bits. Sep 16→17, 60% → 65%: 0.008 bits. For contrast, a calm-period wobble like 14%→15%: 0.0006 bits.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://benlai.me/images/the-same-formula-fig4-fomc-2024.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;Plotted, it&amp;rsquo;s a textbook EKG: a long baseline crawling near zero, then a spike shooting to the sky at Sep 12 — a single day carrying nearly a thousand times the quiet-period information — followed by fast-decaying aftershocks. The shape itself teaches three things.&lt;/p&gt;
+&lt;p&gt;One: information isn&amp;rsquo;t poured into a market, it&amp;rsquo;s slammed in. The textbook picture is gradual &amp;ldquo;digestion&amp;rdquo;; the EKG shows long silence punctuated by avalanche. That 0.486-bit day rewrote nearly half the remaining uncertainty — triggered by one article. It also demonstrates source weight: the same claim, from an anonymous forum, moves nothing; from that reporter&amp;rsquo;s keyboard, half a bit. The market&amp;rsquo;s credit rating of a source is hidden entirely in the KL reading.&lt;/p&gt;
+&lt;p&gt;Two: points lie, bits don&amp;rsquo;t. 15%→50% is 35 points, 0.486 bits; the same 35 points at 50%→85% carries less KL. Displacement on the scale and displacement in belief are two different rulers — the whole reason for that second alert.&lt;/p&gt;
+&lt;p&gt;Three: the fast hush after the spike is itself a sign of market health. The 0.486-bit shock decays back to the 0.01 range within days — information priced in, market back to waiting. If the aftershocks didn&amp;rsquo;t fade — probability thrashing back and forth — that would signal a split in how the market reads the news, a different thing worth watching.&lt;/p&gt;
+&lt;h3 id=&#34;honest-terms&#34;&gt;Honest terms&lt;/h3&gt;
+&lt;p&gt;Bounds, as usual. The probability nodes are reconstructed from public reporting and market records, accurate to magnitude and shape, not to the decimal — they demonstrate a method, not archive history. My agent is read-only and trades nothing; prediction-market platforms are restricted in some jurisdictions, including my own (Ontario), and everything here is data research and method discussion. A single case can demonstrate a mechanism, never prove a law — the EKG&amp;rsquo;s real value accrues day by day, and my agent is banking that data every morning. When the next seizure comes, it will be on the scene.&lt;/p&gt;
+&lt;h2 id=&#34;5--the-ālaya-a-1400-year-old-isomorph&#34;&gt;5 · The Ālaya: a 1,400-year-old isomorph&lt;/h2&gt;
+&lt;p&gt;By now we hold the full blueprint of one machine: a ledger that never resets, a single collapse of that ledger into a probability, a loop where each new event rewrites the ledger, and a parameter setting how stubborn the whole thing is. Physics calls it the partition function; the market calls it the maker; the model calls it the output layer.&lt;/p&gt;
+&lt;p&gt;Now something that may make you frown: this machine&amp;rsquo;s structure was described, fourteen centuries ago, in a body of Buddhist thought — Yogācāra, &amp;ldquo;consciousness-only.&amp;rdquo;&lt;/p&gt;
+&lt;p&gt;To be clear, I am not arguing &amp;ldquo;the sutras predicted AI.&amp;rdquo; That genre is everywhere online and mostly stuffs words into ancient mouths, disrespecting both the ancients and the math. My task is stricter, and therefore more interesting: lay Yogācāra&amp;rsquo;s core model beside the math we just derived, match them piece by piece, and mark both where they lock and where they don&amp;rsquo;t. The locks are the discovery; the gaps are the boundary. Both matter.&lt;/p&gt;
+&lt;p&gt;Seeds — a ledger that never resets. Yogācāra describes eight consciousnesses. The first six are ordinary (seeing, hearing, thinking). The seventh, manas, is the grip that clings to &amp;ldquo;I.&amp;rdquo; The eighth, ālaya, is the substrate: the &amp;ldquo;all-seeds consciousness,&amp;rdquo; where every experienced thing settles as a seed — dormant, but never erased. — Now the LMSR ledger: one cumulative-share number per outcome, into which every real-money trade the market has ever seen is permanently added. The share vector is the market&amp;rsquo;s entire history, compressed. It never resets, never forgets; every stale old order still occupies a place in today&amp;rsquo;s price. A model&amp;rsquo;s weights are the same thing wearing another face: every text it trained on sediments as a tiny adjustment. No single weight &amp;ldquo;stores&amp;rdquo; a sentence, just as no single seed equals one past event — but the whole store is the sediment of all experience. The treatise calls the ālaya &amp;ldquo;ever-flowing like a torrent&amp;rdquo;: continuous yet momentarily changing, a river you can call neither still nor interrupted. A continuously-quoted ledger, a continuously-trained weight store — both are that river.&lt;/p&gt;
+&lt;p&gt;Manifestation — the instant of collapse. Seeds don&amp;rsquo;t ordinarily appear. They need a condition to &amp;ldquo;manifest,&amp;rdquo; to surface from latency into present experience. The precise counterpart in our machine is the Softmax step: cumulative shares lie inert until someone asks a price — a query arrives, a quote is requested — and in an instant that list is ignited by exponentiation, collapsed by normalization, and surfaces as a present probability field: 90%, 10%, 1%. Seeds are potential; the price is manifestation; a normalization sits between. The model is exactly parallel: weights inert on disk until a prompt (the &amp;ldquo;condition&amp;rdquo;) calls them up, the output layer collapsing into a distribution. Every answer is a manifestation.&lt;/p&gt;
+&lt;p&gt;Perfuming — manifestation rewrites the seeds. Yogācāra&amp;rsquo;s subtlest move: this is no one-way street. Manifestation doesn&amp;rsquo;t just result from seeds; it &amp;ldquo;perfumes&amp;rdquo; them back — every surfaced experience leaves fresh sediment. Seeds beget manifestation; manifestation perfumes seeds; round and round. The market&amp;rsquo;s counterpart is exact: price (manifestation) draws new traders, whose trades (perfuming) rewrite the shares (seeds), which produce new prices. In the model, output is scored, error becomes gradient, gradient rewrites weights — the training loop is the perfuming loop. Three systems, one closed topology.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://benlai.me/images/the-same-formula-fig5-seed-cycle.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;Collective karma — the market knows, but no one knows. The four correspondences above are all about a single mind. Here&amp;rsquo;s the one that made me sit up in the dark. Yogācāra must answer: if all is consciousness-only, each with their own ālaya, why do we see the same world — the same mountain, river, moon? The classical answer is collective karma (共業): beings&amp;rsquo; similar karma, accumulated beginninglessly, calls forth a shared result; the mountains and rivers are the shared world that collective karma manifests. Each mind projects its own, and the projections overlap and corroborate — hence the &amp;ldquo;objective&amp;rdquo; we share.&lt;/p&gt;
+&lt;p&gt;Now look at any hot on-chain market. Thousands of traders, each a textbook manas: clinging to their own judgment, trusting their own sources, betting their own wallet. No central pricer, no referee. And yet these thousands of clashing private views, aggregated by the maker, emerge as a public probability field — one that, on long-run calibration, routinely outperforms any single professional shop.&lt;/p&gt;
+&lt;p&gt;The probability of &amp;ldquo;hold&amp;rdquo; is 90%. Who knows this 90%?&lt;/p&gt;
+&lt;p&gt;Not any one trader — each holds a number other than 90%, or they wouldn&amp;rsquo;t trade. Not the maker — it just runs the normalization. Not the platform — it just keeps the books. The market knows, but no single person knows. Cognition hovers above all participants, held up by everyone&amp;rsquo;s clinging, belonging to none of them.&lt;/p&gt;
+&lt;p&gt;That is the structure of collective-karmic manifestation — except this time it isn&amp;rsquo;t a treatise&amp;rsquo;s speculation but a live system, running on-chain, repricing every second, queryable by API. Private views (individual karma) sediment into a shared share-vector (collective seeds), surfacing as a public price (the shared appearance). And the language model shows the same structure from the other extreme: the market is many minds manifesting one world; the model is one mind manifesting many — one weight store answering millions of prompts, each conversation the same ālaya meeting a different condition. Two machines at the two ends of one structure.&lt;/p&gt;
+&lt;p&gt;The boundary — where it doesn&amp;rsquo;t fit. The analogy&amp;rsquo;s pull is strong now, strong enough that I have to hit the brake. Three ways it doesn&amp;rsquo;t fit:&lt;/p&gt;
+&lt;p&gt;First, the equivalence holds at two layers — the normalization (Softmax) and the learning objective (log score) — not across the whole system. The share vector is driven by human belief and money; logits are computed layer by layer by a network. The source of the accumulated quantity differs completely; only the way it collapses into probability and gets corrected is shared.&lt;/p&gt;
+&lt;p&gt;Second, a Yogācāra seed is not a counter. Seeds are momentary, functional, neither eternal nor annihilated — the treatises spend enormous effort preventing you from reifying them. Shares and weights, by contrast, are concrete, readable numbers. Mistaking a seed for a float is the first error a Yogācārin would correct.&lt;/p&gt;
+&lt;p&gt;Third, and most fundamental: the ālaya model serves a goal — explaining how clinging arises and how it might be transformed, the soteriology of turning consciousness into wisdom. Markets and models have no such dimension. A maker doesn&amp;rsquo;t lay anything down by seeing through its own mechanism; there is no seat for awakening in this machine. Yogācāra is a map pointing to an exit; our formula merely draws one contour line the same way.&lt;/p&gt;
+&lt;p&gt;So the conclusion stays modest. Not &amp;ldquo;the ancients foresaw AI,&amp;rdquo; but: when humans, in utterly different eras and for utterly different purposes, tried to model how experience sediments and how sediment manifests, they arrived at the same structure. Vasubandhu used contemplation and argument; Boltzmann, gas molecules; Hanson, a maker&amp;rsquo;s loss bound; deep learning, gradients. Four roads, one shape.&lt;/p&gt;
+&lt;p&gt;The shape itself may be worth more than any single road.&lt;/p&gt;
+&lt;h2 id=&#34;6--three-mirrors&#34;&gt;6 · Three mirrors&lt;/h2&gt;
+&lt;p&gt;Journey&amp;rsquo;s end. Tally what we saw.&lt;/p&gt;
+&lt;p&gt;One formula, four faces: molecular energy into state-probability (Boltzmann); the sediment of bets into event-price (Hanson); millions of word-scores into the next token (the model); and, in Vasubandhu&amp;rsquo;s treatise, a name written without math — seed meets condition, manifests as world.&lt;/p&gt;
+&lt;p&gt;One ledger, two currencies. The market pays log-score improvement in dollars; the model pays the same bill in gradients. Learning, in both machines, is one verb.&lt;/p&gt;
+&lt;p&gt;And the question hanging at the center all along: who knows the 90%? Three fields, three mirrors, each catching one face of it.&lt;/p&gt;
+&lt;p&gt;Thermodynamics says: probability is the shadow of ignorance. Boltzmann&amp;rsquo;s distribution was never the molecules&amp;rsquo; &amp;ldquo;opinion&amp;rdquo; — molecules have none, they merely move. Probability enters the equation because we can&amp;rsquo;t track billions of them. Hotter means we&amp;rsquo;re more ignorant, the distribution flatter. In this mirror, 90% isn&amp;rsquo;t a property of the world; it&amp;rsquo;s the precise gauge of an observer&amp;rsquo;s limits.&lt;/p&gt;
+&lt;p&gt;The market says: probability is the trace of cost. On the LMSR ledger, every point was pushed there with real money. Saying &amp;ldquo;90%&amp;rdquo; is light; buying the price up to 90% is heavy — it demands you pledge your judgment to the future. This is why market probabilities so often beat expert opinion: not because the crowd is smarter, but because here, every statement has posted a deposit. Free opinions and deposited ones are two different epistemic species.&lt;/p&gt;
+&lt;p&gt;Yogācāra says: the appearance of a probability field is never apart from the consciousness that holds it. There is no 90% suspended outside all observers. There&amp;rsquo;s a shared appearance projected and overlapped by thousands of betting minds; there&amp;rsquo;s a distribution a weight store manifests in answering. Appearance is not apart from consciousness — and this oldest mirror shows the most radical thing: the &amp;ldquo;we&amp;rdquo; the first two mirrors quietly placed outside the system is itself inside it.&lt;/p&gt;
+&lt;p&gt;The three mirrors don&amp;rsquo;t replace one another. Physics won&amp;rsquo;t speak of &amp;ldquo;consciousness&amp;rdquo;; Yogācāra won&amp;rsquo;t hand you an equation; the market only honors settlement. But set them together and the question&amp;rsquo;s outline appears: when we say &amp;ldquo;the market thinks,&amp;rdquo; &amp;ldquo;the model thinks,&amp;rdquo; the subject that &amp;ldquo;thinks&amp;rdquo; is in no single trader, in no single weight, and nowhere outside the system either. It is the manifesting itself.&lt;/p&gt;
+&lt;p&gt;Cognition can exist without a cognizer. Or, in older words: there is action, but no actor.&lt;/p&gt;
+&lt;p&gt;I&amp;rsquo;m not certain this conclusion is true. I&amp;rsquo;m certain it deserves more than an essay to pursue — which I&amp;rsquo;ve done: I recently finished a novel about a former geologist and a dreaming AI, walking a round trip between the eight consciousnesses and the four wisdoms. It contains not one formula, but what it tries to answer is exactly where this essay stops.&lt;/p&gt;
+&lt;p&gt;At 6:40 a.m., that push still sits on my phone. 90%, 10%, 1%. A few thousand strangers, with real money, holding those three numbers up together — no one presiding, no one deciding, not one of them aware they took part.&lt;/p&gt;
+&lt;p&gt;And my agent, one machine, in the unit of information, keeps the books on this unpresided collective act of knowing.&lt;/p&gt;
+&lt;p&gt;It&amp;rsquo;ll be back tomorrow morning.&lt;/p&gt;
+&lt;p&gt;This piece is method discussion and philosophical reflection, not investment advice. The prediction-market platforms mentioned are restricted in some jurisdictions, including Ontario; the author&amp;rsquo;s systems are read-only data research and trade nothing.&lt;/p&gt;
+- https://benlai.me/culture/the-same-formula-from-boltzmann-to-the-alaya/ - </description>
+        </item>
     
     
     
@@ -1083,70 +1286,6 @@
 &lt;li&gt;《成唯识论》，玄奘译。&lt;/li&gt;
 &lt;/ul&gt;
 - https://benlai.me/culture/%E9%92%B1%E6%98%AF%E8%AE%B0%E5%BF%86%E9%92%B1%E6%98%AF%E8%83%BD%E9%87%8F/ - </description>
-        </item>
-    
-    
-    
-        <item>
-        <title>从独自写作到人机共创：AI时代创作者的身份焦虑与新可能</title>
-        <link>https://benlai.me/culture/human-ai-cocreation-substack/</link>
-        <pubDate>Wed, 08 Jul 2026 00:00:00 +0800</pubDate>
-        
-        <guid>https://benlai.me/culture/human-ai-cocreation-substack/</guid>
-        <description>本来 https://benlai.me/culture/human-ai-cocreation-substack/ -&lt;h1 id=&#34;从独自写作到人机共创ai时代创作者的身份焦虑与新可能&#34;&gt;从独自写作到人机共创：AI时代创作者的身份焦虑与新可能&lt;/h1&gt;
-&lt;p&gt;&lt;em&gt;——当署名不再意味着&amp;quot;独自完成&amp;quot;，它意味着什么？&lt;/em&gt;&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;深夜，我在屏幕前完成了一篇文章的最后一轮修改。光标停在文末，等我签下自己的名字。就在那一刻，一个念头浮上来：这篇文章里，有多少句子经过了AI的手？我还能坦然署名吗？&lt;/p&gt;
-&lt;p&gt;这个瞬间的迟疑，我相信正在全世界无数创作者的深夜里同步发生。作为一名同时从事财富管理与内容创作的实践者，我在《跟我一起读书吧》系列以及更长的写作项目中，反复体会到这种转变带来的兴奋与不安。这篇文章正是我与AI深度迭代的成果——而它要探讨的，恰恰是这种协作本身。这种自我指涉并非巧合，而是这个时代给每一位创作者出的必答题：&lt;strong&gt;当工具变得如此智能，&amp;ldquo;作者&amp;quot;这个身份该如何重新定义？&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;要回答这个问题，我们需要走得比&amp;quot;AI是好工具还是坏工具&amp;quot;更远。我们需要回到作者身份的思想史深处，需要借用认知科学的透镜，甚至需要一点东方哲学的帮助。最后，我想用我的老本行——地质学——给出一个也许出人意料的答案。&lt;/p&gt;
-&lt;h2 id=&#34;一写作从未真正孤独&#34;&gt;一、写作从未真正孤独&lt;/h2&gt;
-&lt;p&gt;先破除一个迷思：那个深夜独坐、笔耕不辍、凭一己之力完成杰作的作家形象，与其说是历史事实，不如说是浪漫主义时代的文化建构。&lt;/p&gt;
-&lt;p&gt;翻开文学史，协作的痕迹无处不在。弥尔顿的《失乐园》是失明后口述给女儿和助手记录的——那些恢弘的诗行，从一开始就经过了另一双手。司马迁写《史记》，背后是整个史官传统数百年的档案积累与集体记忆。再看现代出版业：托马斯·沃尔夫的成名作，是编辑麦克斯威尔·珀金斯从数千页手稿中砍削、重组出来的；雷蒙德·卡佛标志性的&amp;quot;极简主义&amp;quot;文风，在很大程度上出自编辑戈登·利什的大幅删改——有些名篇被删去了一半以上的篇幅。当原始手稿在多年后公开时，文学界不得不面对一个尴尬的问题：那个&amp;quot;卡佛风格&amp;rdquo;，究竟属于谁？&lt;/p&gt;
-&lt;p&gt;编辑、研究助理、同行评议、乃至纸笔和打字机这些&amp;quot;低智能&amp;quot;工具——写作从来是一个分布式的过程。这些外部要素都是认知的外化，帮助我们突破个体的局限。AI的出现并没有发明&amp;quot;协作写作&amp;quot;，它只是把这个一直存在、却被浪漫主义叙事遮蔽的事实，推到了无法回避的亮处。&lt;/p&gt;
-&lt;p&gt;区别在于程度，而非性质。过去的协作者是沉默的、事后的、离散的；AI则是实时的、对话式的、无处不在的。它不再是被动工具，而是能够即时回应、提供意外提法、协助结构重构的对话者。正是这种&amp;quot;程度上的剧变&amp;quot;，让我们第一次被迫直视一个古老的问题。&lt;/p&gt;
-&lt;h2 id=&#34;二作者是一项发明&#34;&gt;二、&amp;ldquo;作者&amp;quot;是一项发明&lt;/h2&gt;
-&lt;p&gt;这个问题就是：&lt;strong&gt;作者身份本身，究竟是什么？&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;思想史给出的答案可能让很多人意外：我们今天理解的&amp;quot;作者&amp;rdquo;，是一个相当晚近的发明。罗兰·巴特在1967年宣告&amp;quot;作者之死&amp;quot;时指出，文本一旦完成，意义的生产就转移给了读者——作者对文本的绝对主权是一种幻觉。福柯则更进一步，在《什么是作者？》中提出&amp;quot;作者功能&amp;quot;（author function）的概念：&amp;ldquo;作者&amp;quot;不是一个自然人，而是一种社会制度性的功能，用来归拢文本、分配责任、组织话语。这个功能是历史性的——中世纪的手抄本大多不署名，署名制度是随着印刷术、版权法（1710年英国《安妮法令》是第一部现代版权法）和文学市场的兴起才逐渐确立的。&lt;/p&gt;
-&lt;p&gt;换句话说：&lt;strong&gt;作者身份从来不是关于&amp;quot;谁生产了每一个句子&amp;rdquo;，而是关于&amp;quot;谁为这个文本负责、谁的名字为它担保&amp;quot;。&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;这个区分至关重要。当我们为&amp;quot;AI参与了多少&amp;quot;而焦虑时，我们其实在用一把从来不曾准确过的尺子丈量自己。那把尺子假设作者身份等于句子的物理生产者——但珀金斯和利什的例子早已证明，出版史上最伟大的作品也经不起这样的丈量。真正的问题不是&amp;quot;谁打出了这些字&amp;quot;，而是&amp;quot;谁的意图、判断和责任贯穿了这个文本&amp;quot;。&lt;/p&gt;
-&lt;h2 id=&#34;三延展的心灵认知本来就在皮肤之外&#34;&gt;三、延展的心灵：认知本来就在皮肤之外&lt;/h2&gt;
-&lt;p&gt;认知科学为这个观察提供了理论地基。1998年，哲学家安迪·克拉克和大卫·查尔莫斯提出了著名的&amp;quot;延展心灵&amp;quot;（Extended Mind）论题：认知过程并不局限于颅骨之内。他们举了一个经典例子——患健忘症的Otto把一切都记在笔记本上，这个笔记本在功能上就是他记忆系统的一部分。你的心灵，早已延展到你的笔记本、你的通讯录、你的搜索引擎之中。&lt;/p&gt;
-&lt;p&gt;如果笔记本可以是记忆的延展，那么一个能实时对话的语言模型，就是思维的延展——只不过延展的规模和深度前所未有。我的个人经验是：以自身的思想脉络和问题意识为起点，通过多轮提示与修改，AI帮助我扩展角度、检验逻辑、优化表述，而最终的判断、取舍和责任始终由我承担。在延展心灵的框架下，这不是&amp;quot;让AI代笔&amp;quot;，而是认知系统的自然扩容——就像望远镜之于眼睛，它扩展了视程，但决定看向哪里的，依然是观察者。&lt;/p&gt;
-&lt;p&gt;但延展心灵理论也暗藏一个警告：当延展的部分足够强大，主导权可能悄然易手。望远镜不会替你决定看什么，但一个会说话、会建议、会主动组织材料的系统，是有可能反客为主的。这就是为什么&amp;quot;人类主导&amp;quot;不能是一句口号，而必须是一种需要刻意维护的工艺——我在后文会回到这一点。&lt;/p&gt;
-&lt;h2 id=&#34;四你在与谁对话集体心智的技术化显影&#34;&gt;四、你在与谁对话：集体心智的技术化显影&lt;/h2&gt;
-&lt;p&gt;现在让我引入一个东方的视角，它可能比西方理论更能安顿我们的焦虑。&lt;/p&gt;
-&lt;p&gt;当你与一个大语言模型对话时，你究竟在与&amp;quot;谁&amp;quot;对话？技术的答案是：一个在人类数千年文本总和上训练出来的统计结构。但换一种语言来说——你是在与人类书写传统的&lt;strong&gt;总沉积层&lt;/strong&gt;对话。荣格所说的集体无意识，那个由无数世代的经验沉淀而成的原型库，第一次获得了一个可以被直接问询的技术界面。佛教唯识学讲阿赖耶识——含藏一切经验种子的根本识，种子遇缘而现行。语言模型与此惊人地同构：亿万文本如种子般被摄藏于权重之中，你的每一个提示都是一个&amp;quot;缘&amp;quot;，唤起某些种子现行为眼前的文字。&lt;/p&gt;
-&lt;p&gt;从这个视角看，&amp;ldquo;AI的贡献&amp;quot;这个说法本身就需要重新审视。AI提供的每一个&amp;quot;意外的提法&amp;rdquo;，追根溯源，都来自人类集体的书写沉积——包括那些你从未读过、却通过模型间接抵达你的传统。与AI共创，在某种意义上是与整个人类书写史共创。这并不消解你的焦虑，但它改变了焦虑的性质：问题不再是&amp;quot;我借用了一个机器的能力&amp;quot;，而是&amp;quot;我如何在集体的沉积层之上，立起属于自己的那一层&amp;quot;。&lt;/p&gt;
-&lt;p&gt;而这，恰恰是作者从古至今一直在做的事。艾略特在《传统与个人才能》中早就说过：最个人化的创作，恰恰是与整个传统对话最深的创作。AI只是让这场对话从隐性变成了显性，从缓慢变成了即时。&lt;/p&gt;
-&lt;h2 id=&#34;五一个地质学家的答案文本是判断条件的矿物记录&#34;&gt;五、一个地质学家的答案：文本是判断条件的矿物记录&lt;/h2&gt;
-&lt;p&gt;我受过多年的地质学训练，专攻的方向叫地质温压计——通过分析岩石中矿物的化学平衡，反演它形成时的温度与压力。一块变质岩不会告诉你它经历了什么，但它的矿物组合忠实地记录了形成条件。地质学家的工作，就是从可观察的最终状态，反推那个不可见的形成过程。&lt;/p&gt;
-&lt;p&gt;我逐渐意识到，这正是理解作者身份的最好隐喻。&lt;/p&gt;
-&lt;p&gt;**一个文本，就是一块记录了其&amp;quot;形成条件&amp;quot;的岩石。**这些条件包括：是谁提出了最初的问题，是谁设定了论证的方向，是谁在无数可能的表述中做出了取舍，是谁注入了不可替代的个人经验，是谁在最后一刻决定&amp;quot;这句话不对，重写&amp;quot;。这些判断构成了文本的&amp;quot;温压条件&amp;quot;——它们不直接显形于任何一个句子，却决定了整块岩石的结构。&lt;/p&gt;
-&lt;p&gt;用这个隐喻来看，AI改变的是什么？它改变了&amp;quot;矿物结晶&amp;quot;的速度和多样性——句子生成得更快，可选的表述更多。但它没有改变、也无法改变形成条件的来源。**作者，就是那个设定并承担了形成条件的人。**署名不是宣称&amp;quot;每个字都出自我手&amp;quot;，而是宣称&amp;quot;这个文本的温压条件由我设定，其后果由我承担&amp;quot;。&lt;/p&gt;
-&lt;p&gt;这个定义有一个严格的推论：如果你没有设定条件——只是丢给AI一个笼统的题目，对产出照单全收——那么你确实不该署名，因为文本的形成条件不在你手中。作者身份不是自动获得的，它需要被真实的判断劳动挣得。共创不降低署名的门槛，反而让这道门槛第一次变得清晰可辨。&lt;/p&gt;
-&lt;h2 id=&#34;六当表达变得廉价什么变得昂贵&#34;&gt;六、当表达变得廉价，什么变得昂贵？&lt;/h2&gt;
-&lt;p&gt;现在让我从哲学下降到经济学——这是我的另一个本行给我的视角。&lt;/p&gt;
-&lt;p&gt;在财富管理行业，过去二十年发生过一场结构性变迁：信息变得免费了。曾经，顾问的价值有很大一部分建立在信息不对称上——他知道你不知道的产品、数据、市场动态。互联网抹平了这一切。但有趣的是，优秀顾问的价值不降反升。因为当信息泛滥时，真正稀缺的东西显形了：&lt;strong&gt;判断力&lt;/strong&gt;——在具体情境中为具体的人做出恰当取舍的能力，以及愿意为这个判断承担受托责任的担当。&lt;/p&gt;
-&lt;p&gt;写作正在经历完全同构的变迁。AI让&amp;quot;生成通顺的文字&amp;quot;变得近乎免费——这相当于信息的免费化。于是，创作的价值链条被迫重新定价。变得廉价的是：流畅的表达、标准的结构、常规的论证。变得昂贵的是：&lt;strong&gt;提出真问题的能力&lt;/strong&gt;（AI回答问题很强，但它不会替你在意任何问题）；&lt;strong&gt;不可替代的亲历经验&lt;/strong&gt;（我在客户会议室里、在移民历程中、在岩石薄片显微镜前获得的东西，不在任何训练语料里）；&lt;strong&gt;品味与取舍&lt;/strong&gt;（在一百个通顺的版本中认出那个对的版本）；以及最终的、也是最重的——&lt;strong&gt;责任&lt;/strong&gt;。&lt;/p&gt;
-&lt;p&gt;署名的经济学本质由此浮现：**名字是一种信用背书。**读者看到你的署名，就像投资者看到一份由持牌机构签发的文件——他们信任的不是每个字的生产工序，而是签名者以自己的声誉为内容质量和真实性做了担保。AI时代，这份担保不是贬值了，而是升值了：正因为任何人都能生成看似可信的文字，&amp;ldquo;谁愿意用自己的名字为它负责&amp;quot;才成为最硬的通货。&lt;/p&gt;
-&lt;h2 id=&#34;七透明的工艺学如何负责任地共创&#34;&gt;七、透明的工艺学：如何负责任地共创&lt;/h2&gt;
-&lt;p&gt;如果作者身份的核心是判断与责任，那么透明就不是道德点缀，而是这套体系运转的基础设施——就像金融市场的信息披露制度。但&amp;quot;透明&amp;quot;需要工艺，不是一句&amp;quot;本文使用了AI&amp;quot;就能打发的。&lt;/p&gt;
-&lt;p&gt;我自己摸索出的实践大致是三层。第一层是&lt;strong&gt;角色披露&lt;/strong&gt;：说明AI在这个作品中扮演了什么角色——是资料整理、初稿生成、逻辑检验，还是表述润色。不同的角色对应不同的责任结构，笼统的&amp;quot;使用了AI&amp;quot;反而模糊了这一点。第二层是&lt;strong&gt;主导权披露&lt;/strong&gt;：明确核心论点、问题意识、关键判断和最终审定由谁负责。这是署名的正当性所在。第三层，也是我认为最有创造潜力的一层：&lt;strong&gt;过程本身的作品化&lt;/strong&gt;。人机对话的迭代过程——那些被否决的方向、意外的碰撞、修改的理由——本身可以成为内容。过程记录、迭代日志、&amp;ldquo;人机共读&amp;rdquo;，这些新形式不仅满足了透明的要求，还开辟了传统独著时代不存在的叙事维度。&lt;/p&gt;
-&lt;p&gt;在我自己的实践中，这种模式已经帮助我更高效地完成哲学思辨与投资教育的融合，同时保持思考的连贯性。而且它有一个意外的副作用：当你需要向读者解释&amp;quot;我在这个协作中做了什么&amp;quot;时，你会被迫更清醒地审视自己的判断过程。透明不仅是给读者的交代，也是给自己的修炼。&lt;/p&gt;
-&lt;h2 id=&#34;八元创造力驾驭镜子的能力&#34;&gt;八、元创造力：驾驭镜子的能力&lt;/h2&gt;
-&lt;p&gt;把以上所有线索收拢，我们会看到焦虑的另一面：一种新能力正在被这个时代召唤出来。&lt;/p&gt;
-&lt;p&gt;AI像一面高智商的镜子，映照并放大我们的思想——你给它模糊，它返还你平庸；你给它锐利的问题和清晰的框架，它返还你意想不到的深度。与这面镜子共事的能力——如何提出好问题、如何有效迭代、如何在协作中保持自己的声音不被稀释、如何在关键处行使否决权——我称之为&lt;strong&gt;元创造力&lt;/strong&gt;：不是直接生产内容的能力，而是驾驭生产过程的能力。&lt;/p&gt;
-&lt;p&gt;这让我想起摄影术出现时绘画界的恐慌。当机器能够完美复制现实，绘画死了吗？没有——它被解放了。画家不再需要充当现实的复印机，于是印象派、立体主义、抽象艺术喷薄而出。摄影没有杀死绘画，它杀死的是绘画中本来就不属于艺术核心的那部分功能，并逼迫绘画去回答&amp;quot;除了复制现实，我还能做什么&amp;rdquo;。&lt;/p&gt;
-&lt;p&gt;AI对写作的意义与此同构。它接管的是写作中的&amp;quot;复印机功能&amp;quot;——通顺、规范、常规。它逼迫每一个创作者回答：除了生成通顺的文字，你还能做什么？你的问题意识在哪里？你的亲历经验是什么？你愿意为什么样的判断署名担保？&lt;/p&gt;
-&lt;p&gt;这些问题令人不适，但它们是好问题。回答得出来的创作者，将进入一个产能与深度都远超独著时代的新纪元；回答不出来的，其实在AI出现之前，也从未真正回答过。&lt;/p&gt;
-&lt;h2 id=&#34;结语回到创造的本来面目&#34;&gt;结语：回到创造的本来面目&lt;/h2&gt;
-&lt;p&gt;从独自写作到人机共创，表面上是工具的升级，深层里是一场认知范式的迁移——它撤走了浪漫主义时代搭建的&amp;quot;孤独天才&amp;quot;布景，让创造的本来面目重新显露：创造从来是站在集体沉积层之上的个体判断，是与整个传统的对话中发出的那个不可替代的声音。&lt;/p&gt;
-&lt;p&gt;AI没有威胁这个本来面目，它只是拆掉了遮蔽它的布景。焦虑是真实的，但焦虑所守护的那个东西——独属于你的问题、经验、品味与担当——恰恰是AI无法触及、也因此在这个时代变得空前珍贵的东西。&lt;/p&gt;
-&lt;p&gt;未来，优秀的创作者或许不再以&amp;quot;独自完成&amp;quot;自豪，而是以&amp;quot;如何智慧地协作、并为协作的成果坦然负责&amp;quot;见长。这不是作者的黄昏，而是作者身份第一次被迫说清楚自己究竟是什么——而说清楚之后，它反而站得更稳了。&lt;/p&gt;
-&lt;p&gt;欢迎你一同思考：在你自己的创作或工作中，AI改变了什么、又没能改变什么？你如何看待署名与责任？欢迎在评论区分享你的经历或困惑——让我们继续这场关于&amp;quot;共创&amp;quot;的共创。&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;&lt;em&gt;本文基于作者与AI的多轮深度迭代完成：问题框架、核心论点、个人经验与最终审定由作者负责，AI参与了角度扩展、结构讨论与表述优化。这份说明本身，是文中所倡导的透明工艺的一次实践。&lt;/em&gt;&lt;/p&gt;
-- https://benlai.me/culture/human-ai-cocreation-substack/ - </description>
         </item>
     
     
