@@ -6,9 +6,108 @@
     <description>Recent content on 本来</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Fri, 25 Dec 2026 23:46:00 -0500</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 15:01:58 -0500</lastBuildDate>
     
         <atom:link href="https://benlai.me/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    
+        <item>
+        <title>伪随机的代价：从安大略刮刮乐到 Coldcard 硬件钱包</title>
+        <link>https://benlai.me/culture/%E4%BC%AA%E9%9A%8F%E6%9C%BA%E7%9A%84%E4%BB%A3%E4%BB%B7/</link>
+        <pubDate>Sun, 02 Aug 2026 21:55:40 -0400</pubDate>
+        
+        <guid>https://benlai.me/culture/%E4%BC%AA%E9%9A%8F%E6%9C%BA%E7%9A%84%E4%BB%A3%E4%BB%B7/</guid>
+        <description>本来 https://benlai.me/culture/%E4%BC%AA%E9%9A%8F%E6%9C%BA%E7%9A%84%E4%BB%A3%E4%BB%B7/ -&lt;h1 id=&#34;伪随机的代价从安大略刮刮乐到-coldcard-硬件钱包&#34;&gt;伪随机的代价：从安大略刮刮乐到 Coldcard 硬件钱包&lt;/h1&gt;
+&lt;p&gt;&lt;img src=&#34;https://benlai.me/images/pseudo-random-cost-cover.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;h2 id=&#34;一这几天发生的coldcard比特币硬件钱包事件&#34;&gt;一、这几天发生的Coldcard比特币硬件钱包事件&lt;/h2&gt;
+&lt;p&gt;7月30日前后，比特币硬件钱包 Coldcard 出了一起严重的资金损失事件。&lt;/p&gt;
+&lt;p&gt;攻击者在约41分钟内清空了上千个地址。随后的多波扫荡使累计损失扩大到约1367枚比特币，涉及超过4585个地址，按当时价格接近8900万美元。攻击者从未接触过任何一台设备，也不需要用户联网或有操作失误。&lt;/p&gt;
+&lt;p&gt;问题出在固件。&lt;/p&gt;
+&lt;p&gt;Coldcard 的核心安全承诺，建立在第一次开机时生成的那组种子单词之上。这组单词的强度，取决于生成时使用的熵。正常情况下，设备应当调用芯片内置的硬件真随机数生成器（TRNG）——它测量电路热噪声、半导体量子隧穿、振荡器相位抖动这类物理现象，外部无法精确重现当时的物理状态。128位熵意味着穷举在计算上不可行。&lt;/p&gt;
+&lt;p&gt;但从2021年3月起（Mk3 的固件 4.0.1 开始），由于一处宏定义与配置判断上的失误，生成种子的代码实际调用的是软件伪随机数生成器。更关键的是，这个 PRNG 的初始状态来自可被推断的信息：芯片唯一 ID、设备启动时的计时器状态等。&lt;/p&gt;
+&lt;p&gt;有效熵因此坍缩：Mk3 约40位，后期型号约72位，而应有水平是128位。&lt;/p&gt;
+&lt;p&gt;40位意味着可能性空间从天文数字压缩到了普通计算集群可以在合理时间内完整枚举的规模。攻击者只需把所有弱种子算出来，推导出对应地址，再与公开的区块链数据做匹配，就能定位到哪些地址持有资金。&lt;/p&gt;
+&lt;p&gt;受影响范围包括 Mk2/Mk3 的固件 4.0.1 至 4.1.9，以及 Mk4/Mk5 和 Coldcard Q 在修复版本之前的固件。TAPSIGNER、OPENDIME、SATSCARD 不受影响。&lt;/p&gt;
+&lt;p&gt;Coinkite 已发布安全公告和修复固件（Mk2/Mk3: 4.2.0+，Mk4/Mk5: 5.6.0+，Q: 1.5.0Q+），并承认了问题。但有一点要强调：更新固件不能修复已经生成的旧种子。漏洞发生在生成的那一刻，弱种子一旦产生就永远是弱的。用户必须在修复后的固件上重新生成全新种子，建议小额测试后再迁移资金。&lt;/p&gt;
+&lt;p&gt;风险显著较低的只有两类情况：生成种子时额外使用了至少50次独立、私密的骰子补充熵；或者设置了强且唯一的 BIP-39 密码短语。&lt;/p&gt;
+&lt;h2 id=&#34;二联想起多年前安大略olg的刮刮乐事件&#34;&gt;二、联想起多年前安大略OLG的刮刮乐事件&lt;/h2&gt;
+&lt;p&gt;网上查了一下是2003年的事情了。Mohan Srivastava 是一名地质统计学家，MIT 和 Stanford 出身，当时在多伦多大学做矿产咨询。他的日常工作是分析矿床和油气储层数据——那些看起来杂乱无章的钻孔样本，背后往往受到沉积、构造、流体运移等地质过程的约束，存在可识别的频率与空间结构。他的职业习惯是：先假设数据并非完全随机，再去寻找约束条件和可观测的痕迹。&lt;/p&gt;
+&lt;p&gt;2003年6月，他在等待文件下载时翻出了抽屉里几张别人送的 OLG「井字棋」刮刮乐。随手刮开一张中了三加元后，他开始从专业角度审视这些票，并提出了一个问题：这些票是怎么批量生产出来的？&lt;/p&gt;
+&lt;p&gt;Srivastava发现，刮刮乐不可能是真正随机的。&lt;/p&gt;
+&lt;p&gt;彩票公司必须精确控制中奖票的数量和奖金总额，否则将面临无法承受的财务风险。因此印刷公司（Pollard Banknote）用计算机程序生成&amp;quot;看起来随机&amp;quot;的数字布局，实质上是严格约束下的受控输出。&lt;/p&gt;
+&lt;p&gt;而只要存在约束，就会留下痕迹。&lt;/p&gt;
+&lt;p&gt;Srivastava 发现的具体规律是：票面可见区域的数字出现频率——尤其是只出现一次的「singleton」——与乳胶下隐藏的中奖数字之间存在稳定的相关性。已暴露的样本点，泄露了未观测区域的信息。这在地质统计中几乎是标准思路。&lt;/p&gt;
+&lt;p&gt;他用这个方法测试，在不刮开的情况下判断一张票是否中奖，准确率约为85%至90%。&lt;/p&gt;
+&lt;p&gt;他没有选择大规模挑票获利，他把一包已分类好的票寄给 OLG 安全部门并附上说明。OLG 在两小时内验证了他正确预测了20张中的19张，第二天将这款游戏从全省撤下。&lt;/p&gt;
+&lt;p&gt;后来他还在科罗拉多州的同类游戏（约70%准确率）和2007年安大略的 Super Bingo（同样约70%）上发现了程度不同的可预测模式，并再次主动通报。Super Bingo 同样被撤下，不过 OLG 的官方口径是「预防性措施」，并称独立审计未能完全复现他的结果。&lt;/p&gt;
+&lt;p&gt;2011年 Wired 的长文让这件事进入公众视野。在后来的访谈中，他的表述很直接：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;There is nothing random about the lottery. In reality, everything about the game has been carefully designed to control payouts and entice the consumer.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;彩票提供的是随机的幻觉，目的是控制派彩、吸引玩家。他特别指出「诱饵式」（baited-hook）玩法的问题：那些需要玩家对照可见数字与隐藏数字的复杂设计，虽然增加了游戏趣味和&amp;quot;差一点就中&amp;quot;的感觉，却也最容易留下统计痕迹。&lt;/p&gt;
+&lt;h2 id=&#34;三两种随机性失效的路径&#34;&gt;三、两种随机性失效的路径&lt;/h2&gt;
+&lt;p&gt;把两起事件放在一起，可以看到随机性失效的两种典型路径。&lt;/p&gt;
+&lt;p&gt;第一种是设计上的主动妥协。 OLG 刮刮乐必须控制中奖总量，因此主动放弃了真正的随机，转而使用受约束的伪随机。这不是疏忽，而是目标冲突下的必然代价——可控性与不可预测性很难同时满足。留下可被频率分析捕捉的痕迹，是这一选择的直接后果。&lt;/p&gt;
+&lt;p&gt;第二种是实现上的意外失败。 Coldcard 本应追求最大熵，硬件真随机数生成器也是正确的技术选择，却因固件层面一处判断错误回退到弱伪随机。这是信任链在最关键环节的断裂。&lt;/p&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;&lt;/th&gt;
+          &lt;th&gt;OLG 刮刮乐（2003）&lt;/th&gt;
+          &lt;th&gt;Coldcard（2021–2026）&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;性质&lt;/td&gt;
+          &lt;td&gt;有意牺牲真随机&lt;/td&gt;
+          &lt;td&gt;无意的实现失败&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;动机&lt;/td&gt;
+          &lt;td&gt;必须控制赔率总额&lt;/td&gt;
+          &lt;td&gt;编译宏与配置判断错误&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;潜伏期&lt;/td&gt;
+          &lt;td&gt;设计之初即存在&lt;/td&gt;
+          &lt;td&gt;约五年未被发现&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;发现门槛&lt;/td&gt;
+          &lt;td&gt;肉眼计数即可&lt;/td&gt;
+          &lt;td&gt;逆向固件加算力枚举&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;发现者选择&lt;/td&gt;
+          &lt;td&gt;报告，未利用&lt;/td&gt;
+          &lt;td&gt;直接利用&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;结果&lt;/td&gt;
+          &lt;td&gt;游戏下架，行业改进设计&lt;/td&gt;
+          &lt;td&gt;约8900万美元损失&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;动机相反，终点一致：熵一旦变薄，安全承诺就在统计或算力面前失效。&lt;/p&gt;
+&lt;p&gt;值得一提的是，同一时期安大略还有另一起彩票丑闻，主角是多伦多大学统计系教授 Jeffrey Rosenthal。2006年 CBC (The Fifth Estate) 调查发现，1999至2006年间5700多个五万加元以上的大奖中，约200个落入零售商店员或店主手中。Rosenthal 的统计分析显示，即便按最宽松的假设，这一比例纯靠运气发生的概率也低到难以想象。事件最终导致 OLG 首席执行官被解职、多名零售商定罪入狱、超过2000万加元赔偿，并推动了兑奖审查制度改革（申诉专员报告《A Game of Trust》）。&lt;/p&gt;
+&lt;p&gt;三条路径可以并列：设计偏离真随机（Srivastava）、人的行为偏离随机（Rosenthal）、实现偏离真随机（Coldcard）。指向的结论相同 —— 一旦随机被削弱，系统就变得可观察、可利用。&lt;/p&gt;
+&lt;h2 id=&#34;四几点观察&#34;&gt;四、几点观察&lt;/h2&gt;
+&lt;p&gt;熵的质量是不可见的。 这是两起事件最重要的共同点。弱种子和强种子打印出来完全一样，受控布局和真随机布局在票面上也难以用肉眼区分。用户可以检查备份是否抄对、地址是否匹配，却无法直接验证生成过程是否真的使用了足够的物理随机。风险的隐蔽性，恰恰在于它不产生任何可感知的异常。&lt;/p&gt;
+&lt;p&gt;开源不等于已审计。 Coldcard 固件是开源的，这个错误仍然存在了五年。随机数生成、嵌入式配置这类底层且冷门的路径，往往是最少被逐行审读的地方。开源提供了审计的可能性，但不等于审计已经发生。&lt;/p&gt;
+&lt;p&gt;可控性与随机性存在结构性冲突。 只要系统需要&amp;quot;结果可控&amp;quot;或&amp;quot;实现简便&amp;quot;，真正的不可预测性往往是第一个被牺牲或简化的部分。这一点在自然界与工程系统中同样成立：真正的随机是昂贵且稀缺的。&lt;/p&gt;
+&lt;p&gt;自托管的安全性取决于整条实现链，而非&amp;quot;离线&amp;quot;这一属性本身。 空气隔离、开源固件、冷存储都建立在&amp;quot;种子足够随机&amp;quot;这个前提之上。前提失效时，其余防护会同时失去意义。分层持有、多签、骰子补熵、强密码短语——这些做法的共同本质，是降低对任何单一实现和单一熵源的信任依赖。&lt;/p&gt;
+&lt;h2 id=&#34;五结语&#34;&gt;五、结语&lt;/h2&gt;
+&lt;p&gt;从2003年的刮刮乐到2026年的 Coldcard，时间跨度超过二十年，技术场景完全不同，问题的结构却相当接近。&lt;/p&gt;
+&lt;p&gt;Srivastava 从矿床数据里带出来的直觉，适用范围其实远超彩票：真正完全随机的现象在现实中很少见；只要背后存在&amp;quot;必须满足某种约束&amp;quot;的设计目标，数据就几乎必然携带可被捕捉的信息。&lt;/p&gt;
+&lt;p&gt;对普通用户而言，实用的应对是有限但明确的：生成种子时引入自己可控的熵源；大额资金使用多签或分层保管；理解&amp;quot;更新固件不能修复旧种子&amp;quot;这类关键细节；对任何单一实现保持适度怀疑。&lt;/p&gt;
+&lt;p&gt;对行业而言，需要的是更严格的熵质量端到端验证、更透明的实现披露，以及针对冷门却致命路径（如随机数生成的回退逻辑）的持续第三方审计。&lt;/p&gt;
+&lt;p&gt;真正的教训不是&amp;quot;不要使用硬件钱包&amp;quot;，而是：不要假设随机足够好，而要承认它可能不够好，并为此设计冗余。&lt;/p&gt;
+&lt;p&gt;在一个越来越依赖算法与黑盒实现的世界里，这个提醒的适用范围，可能比它看起来更广。&lt;/p&gt;
+- https://benlai.me/culture/%E4%BC%AA%E9%9A%8F%E6%9C%BA%E7%9A%84%E4%BB%A3%E4%BB%B7/ - </description>
+        </item>
     
     
     
@@ -1211,81 +1310,6 @@
 &lt;li&gt;《成唯识论》，玄奘译。&lt;/li&gt;
 &lt;/ul&gt;
 - https://benlai.me/culture/%E6%9C%89%E5%81%8F%E5%90%91%E7%9A%84%E9%81%97%E5%BF%98/ - </description>
-        </item>
-    
-    
-    
-        <item>
-        <title>钱是记忆，钱是能量</title>
-        <link>https://benlai.me/culture/%E9%92%B1%E6%98%AF%E8%AE%B0%E5%BF%86%E9%92%B1%E6%98%AF%E8%83%BD%E9%87%8F/</link>
-        <pubDate>Thu, 09 Jul 2026 09:00:00 +0800</pubDate>
-        
-        <guid>https://benlai.me/culture/%E9%92%B1%E6%98%AF%E8%AE%B0%E5%BF%86%E9%92%B1%E6%98%AF%E8%83%BD%E9%87%8F/</guid>
-        <description>本来 https://benlai.me/culture/%E9%92%B1%E6%98%AF%E8%AE%B0%E5%BF%86%E9%92%B1%E6%98%AF%E8%83%BD%E9%87%8F/ -&lt;h1 id=&#34;钱是记忆钱是能量&#34;&gt;钱是记忆，钱是能量&lt;/h1&gt;
-&lt;blockquote&gt;
-&lt;p&gt;本来读书 · 货币哲学系列 · 第一篇
-（完稿）&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;我们都学过同一个故事。&lt;/p&gt;
-&lt;p&gt;很久以前，人们靠物物交换过活。渔夫想要鞋子，就得扛着鱼去找鞋匠；可鞋匠今天偏偏不想吃鱼，他想要斧头。于是渔夫只好先找到一个想吃鱼的铁匠，换来斧头，再回头去找鞋匠。这太麻烦了——用经济学的术语说，物物交换要求&amp;quot;需求的双重巧合&amp;quot;。于是聪明的人类发明了货币：先是贝壳和牲畜，后来是金银，再后来是纸币。货币是交换的媒介，顺带成了价值的尺度和储藏的手段。&lt;/p&gt;
-&lt;p&gt;这个故事从亚当·斯密讲到今天的经济学教科书，讲了两百多年，流畅、自洽、符合直觉。它只有一个问题：&lt;strong&gt;人类学家找遍了全世界，没有找到过一个这样运作的社会。&lt;/strong&gt;&lt;/p&gt;
-&lt;h2 id=&#34;一教科书里的裂缝&#34;&gt;一、教科书里的裂缝&lt;/h2&gt;
-&lt;p&gt;剑桥人类学家 Caroline Humphrey 在考察了民族志证据之后，下过一个干脆的结论：从来没有人描述过一个纯粹靠物物交换运作的经济的实例，更不用说从中演化出货币了——所有现存的民族志都表明，这样的东西从未存在过。物物交换确实存在，但它发生在陌生人之间、敌对部落之间，或货币体系崩溃后的废墟上——它是货币的&lt;strong&gt;残骸&lt;/strong&gt;，不是货币的&lt;strong&gt;摇篮&lt;/strong&gt;。&lt;/p&gt;
-&lt;p&gt;那么在货币之前，人们靠什么过活？人类学的答案是：靠记忆。&lt;/p&gt;
-&lt;p&gt;在一个几十人到几百人的社群里，你不需要跟邻居&amp;quot;结清&amp;quot;任何东西。今天他帮你修屋顶，改天你送他半只鹿；你女儿出嫁时全村出力，别家红白事你自然到场。没有人记账，因为&lt;strong&gt;每个人都在记账&lt;/strong&gt;——谁慷慨、谁小气、谁欠了人情、谁值得托付，这些信息储存在整个社群的集体记忆里，借闲谈、声誉与脸面实时更新。人情、面子、恩义——汉语在这个领域词汇的丰富程度，本身就是这套记忆经济曾经何等发达的证据。&lt;/p&gt;
-&lt;p&gt;大卫·格雷伯（David Graeber）在《债：第一个五千年》里把这条线索推到了文明的源头。我们能找到的最早的&amp;quot;经济文献&amp;quot;——美索不达米亚的楔形文字泥板——绝大多数不是别的，正是&lt;strong&gt;账目&lt;/strong&gt;：谁欠神庙多少大麦，谁欠酒馆老板娘多少啤酒，用白银计价，却几乎从不用白银支付。白银是记账单位，躺在神庙的库房里；流通的是信用，是刻在泥板上的债务关系。而人类最早的铸币，要到公元前七世纪才出现在吕底亚——比最早的这批泥板，晚了两千五百年上下。&lt;/p&gt;
-&lt;p&gt;顺序被颠倒了。不是先有以物易物、再有货币、最后发展出信用；而是&lt;strong&gt;先有信用和债务的记录，货币不过是后来登场的记录技术&lt;/strong&gt;。&lt;/p&gt;
-&lt;p&gt;作为一个曾经的地质工作者，我对这种颠倒有天然的亲切感。地质学的第一课就是：不要相信直觉给你排的时间顺序，去看地层本身。经济学的物物交换叙事是一个从&amp;quot;现在&amp;quot;倒推出来的思想实验——先假设人类天生就在市场里讨价还价，再倒推出货币的必要性。而泥板就是地层：&lt;strong&gt;地层说，一开始就是账本。&lt;/strong&gt;&lt;/p&gt;
-&lt;h2 id=&#34;二货币即记忆&#34;&gt;二、货币即记忆&lt;/h2&gt;
-&lt;p&gt;如果说格雷伯提供的是历史证据，那么经济学内部其实早有人给出了理论证明——只是这篇论文被大众叙事严重忽略了。&lt;/p&gt;
-&lt;p&gt;一九九八年，宏观经济学家 Narayana Kocherlakota 发表了一篇标题只有三个词的论文：&lt;em&gt;Money is Memory&lt;/em&gt;——货币即记忆。他用机制设计的方法证明了一件事：&lt;strong&gt;凡是货币能实现的资源配置，一个免费的、记录所有人交易历史的总账本都能实现&lt;/strong&gt;；反过来，账本能做到的一些事，货币反而做不到。用他的原话说，货币在技术上等价于一种原始形态的记忆。&lt;/p&gt;
-&lt;p&gt;这个证明的直觉并不难懂。想象一个社会拥有一个完美的公共账本：你为别人做过的每一件事、别人为你做过的每一件事，全部在案，人人可查。在这样的社会里，你根本不需要钱。你今天教了邻居的孩子数学，账本记下了；明天你去面包店，面包师查一眼账本，看到你是个对社会有贡献的人，把面包给你——他的给予也随即被记下，等待未来兑现。整个经济可以在没有一枚硬币的情况下顺畅运转。&lt;/p&gt;
-&lt;p&gt;货币的全部功能，就是&lt;strong&gt;替代&lt;/strong&gt;这个不存在的账本。当社群的规模超出了人脑相互记忆的半径——当你要跟一个一辈子只见一次、彼此的名字都不知道的人做交易——集体记忆失灵了，于是需要一个物理凭证来承载&amp;quot;这个人曾经付出过&amp;quot;这条信息。你口袋里的钞票，本质上是一张社会欠条：它证明你（或者把它转让给你的某个人）曾经向社会交付过商品或劳务，而社会还没有回报你。钱不是财富本身，钱是&lt;strong&gt;关于财富转移的记忆&lt;/strong&gt;，被压缩进一个可以转手的物件里。&lt;/p&gt;
-&lt;p&gt;钱不是&amp;quot;东西&amp;quot;。钱是记忆的假肢。&lt;/p&gt;
-&lt;p&gt;从这个角度回望，许多现象突然变得透明。为什么家人之间算钱伤感情？因为家庭内部的记忆是完好的，掏出货币等于宣布&amp;quot;我不信任、也不打算参与我们之间的相互记忆&amp;quot;——你把对方降级成了陌生人。为什么金融体系的核心机构叫&amp;quot;银行&amp;quot;，而它们的核心资产叫&amp;quot;账户&amp;quot;？为什么区块链干脆把底层技术命名为 ledger——账本？这个词本身就招供了：折腾了五千年，货币最前沿的形态，竟又变回了美索不达米亚的泥板——一个所有人共同见证的、不可篡改的公共记录。只不过泥板换成了哈希链。&lt;/p&gt;
-&lt;h2 id=&#34;三货币即能量&#34;&gt;三、货币即能量&lt;/h2&gt;
-&lt;p&gt;现在换一个完全不同的入口。&lt;/p&gt;
-&lt;p&gt;荣格最重要的学生和同事玛丽–路易斯·冯·弗兰兹（Marie-Louise von Franz），在她关于占卜与共时性的讲座（后来结集为 &lt;em&gt;On Divination and Synchronicity&lt;/em&gt;）中谈到过金钱。在她看来，金钱是&lt;strong&gt;心理能量的浓缩形态&lt;/strong&gt;——是力比多的结晶。&lt;/p&gt;
-&lt;p&gt;这里需要先澄清&amp;quot;力比多&amp;quot;这个词。在荣格的用法里，力比多不是弗洛伊德那个狭义的性驱力，而是广义的&lt;strong&gt;心理能量&lt;/strong&gt;：注意力、意愿、生命力、朝向世界的那股推动力本身。你把一个月的清晨和深夜投进一份工作，你把体力、专注、创造和忍耐交付出去——这些消耗掉的心理能量并没有凭空消失，它们以工资的形式凝固下来，变成你银行账户里的一串数字。那串数字，就是你已经支出的生命能量的&lt;strong&gt;化石&lt;/strong&gt;。&lt;/p&gt;
-&lt;p&gt;一旦接受这个视角，人与金钱之间那些说不清道不明的情结，就都有了着落。&lt;/p&gt;
-&lt;p&gt;为什么谈钱如此令人不适？现代人可以在饭桌上谈论政治、疾病甚至性，唯独问一句&amp;quot;你挣多少钱&amp;quot;是重罪。冯·弗兰兹式的回答是：因为钱承载了太多&lt;strong&gt;未被意识化的投射&lt;/strong&gt;。金钱是一块几乎完美的投射屏幕——它本身空无一物（一张纸、一串数字），于是每个人都把自己心里最沉的东西投在上面：安全感的匮乏、对父亲的证明、对衰老的恐惧、权力的幻想、自由的许诺。谈钱之所以危险，是因为谈钱就是在不设防的情况下谈论彼此的阴影。&lt;/p&gt;
-&lt;p&gt;为什么守财奴和挥霍者往往出自同一种家庭？因为那是同一种能量障碍的两个相反症状。吝啬是能量的&lt;strong&gt;淤积&lt;/strong&gt;——心理能量凝固成钱之后再也不敢让它流动，像水坝后面越蓄越高的死水；挥霍是能量的&lt;strong&gt;失禁&lt;/strong&gt;——毫无节制地放水，本质上是无力承载自己的能量，急于把它抛给世界。中医讲&amp;quot;不通则痛，不固则脱&amp;quot;，用在金钱心理上竟然严丝合缝。一个人跟钱的关系，就是他跟自己生命能量的关系的X光片。&lt;/p&gt;
-&lt;p&gt;冯·弗兰兹研究了一辈子炼金术。炼金术士们反复强调：我们要炼的金&amp;quot;不是凡俗的金&amp;quot;（&lt;em&gt;aurum non vulgi&lt;/em&gt;）——黄金只是象征，真正的目标是心理能量的转化，是把粗重的、铅一样的无意识内容炼成意识的光辉。而现代文明干的事情，是把炼金术&lt;strong&gt;倒过来做了&lt;/strong&gt;：我们把一切本该属于心理的价值——安全、尊严、自由、不朽——统统投射进字面意义上的金子里，指望账户数字的增长能自动完成灵魂的工作。炼金术士想把金属变成精神，我们把精神变回了金属。&lt;/p&gt;
-&lt;h2 id=&#34;四一个常数架起的桥&#34;&gt;四、一个常数架起的桥&lt;/h2&gt;
-&lt;p&gt;到这里，我们手上有了两个命题。经济学说：&lt;strong&gt;钱是记忆&lt;/strong&gt;。深度心理学说：&lt;strong&gt;钱是能量&lt;/strong&gt;。它们看起来来自两个互不相干的世界——一个关乎信息和账本，一个关乎心灵和欲望。&lt;/p&gt;
-&lt;p&gt;而物理学说：这两个命题，在最深处共用同一副骨架。&lt;/p&gt;
-&lt;p&gt;一九六一年，IBM 的物理学家 Rolf Landauer 证明了一个后来以他命名的原理：&lt;strong&gt;擦除一比特信息，必须向环境耗散不少于 kT·ln2 的能量&lt;/strong&gt;。这里的 k 是玻尔兹曼常数，T 是环境温度。信息不是飘在真空里的抽象幽灵——记忆的写入可以近乎免费，但记忆的&lt;strong&gt;擦除&lt;/strong&gt;必须付出能量的代价。信息和能量之间存在一个刚性的汇率，而挂牌的正是玻尔兹曼常数。&lt;/p&gt;
-&lt;p&gt;这个原理最漂亮的应用，是终结了物理学史上纠缠百年的&amp;quot;麦克斯韦妖&amp;quot;。一八六七年麦克斯韦设想过一个小妖：它守在盛有气体的容器中间的小门旁，观察每个分子的快慢，只放快分子去左边、慢分子去右边——不做功就让左热右冷，凭空降低了熵，热力学第二定律眼看要被一只妖精掀翻。物理学家们争论了一个世纪，最后由 Landauer 和 Charles Bennett 补上了最后一块拼图：妖要工作，就必须&lt;strong&gt;记住&lt;/strong&gt;每个分子的信息；它的记忆容量有限，迟早要擦除旧记录腾出地方；而擦除是要付能量账的——把这笔账算进去，熵一分不少。妖没有违反热二律，它只是&lt;strong&gt;赊账&lt;/strong&gt;——用自己的记忆赊了宇宙的账，而宇宙从不豁免债务。&lt;/p&gt;
-&lt;p&gt;请注意这个结构：一个靠&lt;strong&gt;信息不对称&lt;/strong&gt;获利的存在，它的每一笔获利都对应着一笔必须有人支付的能量债务。记住这个结构，第二篇文章里它会以另一副面孔回来。&lt;/p&gt;
-&lt;p&gt;现在把桥架起来。Kocherlakota 说货币是社会的记忆；冯·弗兰兹说货币是凝固的心理能量；Landauer 说记忆与能量以玻尔兹曼常数为汇率刚性兑换。所以&amp;quot;钱是记忆&amp;quot;和&amp;quot;钱是能量&amp;quot;不是两个各自成立的隐喻，而是同一个实在的两个侧面——如同波与粒子，如同质量与能量。经济学家从信息端摸到了象腿，心理学家从能量端摸到了象耳，而这头象只有一头。&lt;/p&gt;
-&lt;p&gt;必须诚实地标注这座桥的承重：这是&lt;strong&gt;结构的同源&lt;/strong&gt;，不是学科的吞并。Landauer 谈的是计算的物理极限，它的&amp;quot;擦除&amp;quot;没有偏好、不认对象；而社会的记忆多了一个物理学里不存在的变量——权力。所以这个平行意在&lt;strong&gt;揭示&lt;/strong&gt;，不在&lt;strong&gt;证明&lt;/strong&gt;。但它揭示出的最要紧的一点，恰恰就是那处不对称：“物理的擦除不认对象，人间的擦除认”。请记住这句话。&lt;/p&gt;
-&lt;p&gt;我在此前的文章《同一个公式：从玻尔兹曼到阿赖耶识》里追踪过玻尔兹曼分布的一次次现身：统计力学、预测市场的定价规则、大语言模型的 softmax 层。这一次它又出现了——出现在货币的本体论正中央，做信息与能量之间的兑换商。同一个常数，一路当值。&lt;/p&gt;
-&lt;h2 id=&#34;五社会藏识&#34;&gt;五、社会藏识&lt;/h2&gt;
-&lt;p&gt;最后，让我把这枚硬币放到它最古老的镜子面前。&lt;/p&gt;
-&lt;p&gt;唯识学讲八识。前六识是眼耳鼻舌身意，第七识恒执自我，而第八识——阿赖耶识，藏识——是整个系统的底层：它含藏一切&amp;quot;种子&amp;quot;。你的每一个身、口、意的造作，都会在藏识中熏习下一颗种子，摄藏不失；因缘成熟时，种子&amp;quot;现行&amp;quot;，显发为你的际遇和你所感知的世界；现行又反过来熏成新的种子。种子生现行，现行熏种子，无始以来，刹那相续。&lt;/p&gt;
-&lt;p&gt;用现代的语言翻译：&lt;strong&gt;阿赖耶识是一个记录一切行为痕迹、并据此决定未来显现的总账本&lt;/strong&gt;。业力，是宇宙的复式记账——每一笔造作都同时记下借方与贷方，没有一笔遗漏，没有一笔错账。&lt;/p&gt;
-&lt;p&gt;现在把这个定义和 Kocherlakota 的定义并排放着看：货币，功能上等价于一个记录所有人交易历史、并据此决定未来资源配置的社会总账本。&lt;/p&gt;
-&lt;p&gt;结构是同一个。货币体系，就是人类文明在自己身外建造的一个&lt;strong&gt;社会藏识&lt;/strong&gt;：五千年前它是神庙里的泥板，后来是金匠的凭条、银行的总账、央行的资产负债表，今天是链上的哈希。每一次你挣钱，都是向这个外化的藏识熏入一颗种子——一份&amp;quot;社会欠我&amp;quot;的记录；每一次你花钱，都是种子现行——记忆兑现为面包、房子和别人的时间。财富是善业的余额，债务是待偿的异熟。人类没有能力直接读写彼此的藏识，于是发明了一个所有人共用的、外置的。&lt;/p&gt;
-&lt;p&gt;有必要先做一个唯识家会要求的标注。在传统义理中，阿赖耶识是就每一个有情各自而言的——人人各有其藏识，经典里并没有一个悬在众生头顶的&amp;quot;集体总账&amp;quot;；共业感依报，靠的是各自藏识中种子的相应共变，而不是一个中央账房。所以&amp;quot;社会藏识&amp;quot;是一次自觉的创造性引申：我借它照亮结构，不是宣称经典早已把货币说尽。&lt;/p&gt;
-&lt;p&gt;但是——凡是认真的类比，都要在破裂处才见真章。这个同构有一道裂缝，而整个系列的下一篇，就从这道裂缝里长出来。&lt;/p&gt;
-&lt;p&gt;阿赖耶识这个账本，有一种近乎冷酷的公正：业力的记账不认身份。经上说&amp;quot;假使百千劫，所作业不亡&amp;quot;——没有任何众生能站在因果的上游，让别人替自己受报，或者把自己的账划给别人。藏识没有管理员，没有特殊通道，异熟果报，自作自受。&lt;/p&gt;
-&lt;p&gt;而人类外化出来的这个社会藏识，&lt;strong&gt;有管理员&lt;/strong&gt;。&lt;/p&gt;
-&lt;p&gt;有人能往账本里凭空写入新的余额。有人离写入的入口更近，有人更远。有人的记录会被稀释，有人的债务会被悄悄豁免。这个账本不但会褪色，而且褪色是有方向的——&lt;strong&gt;有人握着橡皮擦&lt;/strong&gt;。&lt;/p&gt;
-&lt;p&gt;橡皮擦握在谁手里，朝哪个方向擦，擦掉的记忆去了哪里——这是下一篇的主题：《有偏向的遗忘》。&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;&lt;em&gt;本文为&amp;quot;本来读书&amp;quot;货币哲学系列第一篇。系列文章为思想随笔，讨论货币与制度的哲学与历史，不构成任何投资建议。&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;参考文献&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;David Graeber, &lt;em&gt;Debt: The First 5000 Years&lt;/em&gt;, Melville House, 2011.&lt;/li&gt;
-&lt;li&gt;Caroline Humphrey, &amp;ldquo;Barter and Economic Disintegration&amp;rdquo;, &lt;em&gt;Man&lt;/em&gt; (New Series), Vol. 20, 1985.&lt;/li&gt;
-&lt;li&gt;Narayana Kocherlakota, &amp;ldquo;Money is Memory&amp;rdquo;, &lt;em&gt;Journal of Economic Theory&lt;/em&gt;, 1998.&lt;/li&gt;
-&lt;li&gt;Marie-Louise von Franz, &lt;em&gt;On Divination and Synchronicity: The Psychology of Meaningful Chance&lt;/em&gt;, Inner City Books, 1980.&lt;/li&gt;
-&lt;li&gt;Marie-Louise von Franz, &lt;em&gt;Projection and Re-Collection in Jungian Psychology&lt;/em&gt;, Open Court, 1980.&lt;/li&gt;
-&lt;li&gt;Rolf Landauer, &amp;ldquo;Irreversibility and Heat Generation in the Computing Process&amp;rdquo;, &lt;em&gt;IBM Journal of Research and Development&lt;/em&gt;, 1961.&lt;/li&gt;
-&lt;li&gt;Charles Bennett, &amp;ldquo;The Thermodynamics of Computation—a Review&amp;rdquo;, &lt;em&gt;International Journal of Theoretical Physics&lt;/em&gt;, 1982.&lt;/li&gt;
-&lt;li&gt;《成唯识论》，玄奘译。&lt;/li&gt;
-&lt;/ul&gt;
-- https://benlai.me/culture/%E9%92%B1%E6%98%AF%E8%AE%B0%E5%BF%86%E9%92%B1%E6%98%AF%E8%83%BD%E9%87%8F/ - </description>
         </item>
     
     
