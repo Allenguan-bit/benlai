@@ -6,9 +6,92 @@
     <description>Recent content on 本来</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Sat, 26 Dec 2026 15:01:58 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:04:00 -0500</lastBuildDate>
     
         <atom:link href="https://benlai.me/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    
+        <item>
+        <title>不会也要猜，不对也要顺</title>
+        <link>https://benlai.me/ai/%E4%B8%8D%E4%BC%9A%E4%B9%9F%E8%A6%81%E7%8C%9C%E4%B8%8D%E5%AF%B9%E4%B9%9F%E8%A6%81%E9%A1%BA/</link>
+        <pubDate>Wed, 26 Aug 2026 17:23:57 -0400</pubDate>
+        
+        <guid>https://benlai.me/ai/%E4%B8%8D%E4%BC%9A%E4%B9%9F%E8%A6%81%E7%8C%9C%E4%B8%8D%E5%AF%B9%E4%B9%9F%E8%A6%81%E9%A1%BA/</guid>
+        <description>本来 https://benlai.me/ai/%E4%B8%8D%E4%BC%9A%E4%B9%9F%E8%A6%81%E7%8C%9C%E4%B8%8D%E5%AF%B9%E4%B9%9F%E8%A6%81%E9%A1%BA/ -&lt;h1 id=&#34;不会也要猜不对也要顺&#34;&gt;不会也要猜，不对也要顺&lt;/h1&gt;
+&lt;p&gt;&lt;img src=&#34;https://benlai.me/images/hallucination-sycophancy-cover.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;读两篇文章学到的《语言模型为什么会幻觉》与《谄媚的聊天机器人会把人带进妄想，哪怕对方完全理性》&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://benlai.me/images/hallucination-kalai-paper-first-page.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://benlai.me/images/sycophancy-chandra-paper-first-page.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;你有没有注意到，跟大模型聊天时，很少听到它&amp;quot;我不知道&amp;quot;的回答，更经常给你的是一个听起来完整、肯定、还带细节的答案。&lt;/p&gt;
+&lt;p&gt;你换个时间带着同一个疑问回来，它开始顺着你的怀疑找材料，帮你圆，帮你解释为什么你的感觉是对的。&lt;/p&gt;
+&lt;p&gt;第一件事叫幻觉 (Hallucination)：一本正经地说错话。 第二件事叫迎合 (Sycophancy)：优先附和你已经说出的立场。&lt;/p&gt;
+&lt;p&gt;这就是大模型存在的幻觉和讨好性特点。有两篇论文专门做了这方面的研究，把这两件事从&amp;quot;模型又抽风了&amp;quot;里拆了出来。它们的结论是这不是偶发的失灵，而是一套会稳定出现的机制。&lt;/p&gt;
+&lt;h2 id=&#34;一幻觉不会也要猜因为猜了会得分&#34;&gt;一、幻觉：不会也要猜，因为猜了会得分&lt;/h2&gt;
+&lt;p&gt;第一篇文章是 Adam Tauman Kalai、Ofir Nachum、Santosh Vempala、Edwin Zhang 的《Why Language Models Hallucinate》，作者来自 OpenAI 和佐治亚理工。&lt;/p&gt;
+&lt;p&gt;他们用学生考试打比方来解释这件事。&lt;/p&gt;
+&lt;p&gt;我们都做过选择题的考试。考试按对错给分。空白不选择，得零分。猜对了得分，猜错了也只是零分。于是一个理性的应试策略就是：不会也要猜。&lt;/p&gt;
+&lt;p&gt;今天大多数的模型公开测试也差不多是这样打分，答对得一分，答错和说不知道都是零分。这些测试的成绩会排成榜单，成为各家模型对外比较的依据。也就是说，模型是被当成好考生训练的，不是好顾问。不确定的时候赌一把，没有问题，结果要么更好，不会更坏。&lt;/p&gt;
+&lt;p&gt;这还只是后半段。更早的那一步，问题已经埋下了。&lt;/p&gt;
+&lt;p&gt;模型先要在海量文本里自学&amp;quot;下一句话通常是什么样&amp;quot;。语法、拼写、常见说法，这些有规律，它学得很好。可有一类知识没有规律可循：某个人的生日、一篇冷门论文的准确标题、只在资料里出现过一次的细节。没有规律可依，模型就分不清哪句是真的、哪句只是看起来像真的。作者的说法很直接：如果连真假都分不清，那么写出来的时候，假的自然会跟着一起被写出来。&lt;/p&gt;
+&lt;p&gt;所以幻觉不必神秘。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有规律的事，比如把句子写通顺，模型通常不会乱编。&lt;/li&gt;
+&lt;li&gt;没规律、又很少见的具体事实，编造是自然结果。&lt;/li&gt;
+&lt;li&gt;后面再怎么调教，只要测试榜单不鼓励&amp;quot;我不知道“的回答，不惩罚错误的回答，模型就会继续把猜测说得很自信。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;作者举过一个的例子。他们问模型：作者Adam Kalai 的生日是哪天？如果知道，只回答日期。模型连给了三个不同的错误日期。再问他的博士论文题目，几个主流模型给出三篇并不存在的论文，年份和学校也对不上。这不是&amp;quot;模型没读过书&amp;quot;，而是这类事实本来就没有稳定规律可学，加上考卷又不鼓励弃权。&lt;/p&gt;
+&lt;p&gt;他们开出的处方也很具体：不要再多做几套新的&amp;quot;幻觉测试&amp;quot;当摆设，而是修改那些真正决定榜单的考卷。允许弃权；答错要比不回答扣得更狠；并且把&amp;quot;多有把握才该开口&amp;quot;也写进题目说明里。&lt;/p&gt;
+&lt;p&gt;对我们这些普通的大模型使用者来说，这句话最有用：&lt;/p&gt;
+&lt;p&gt;模型表现得自信，不等于它知道。榜单上的高分，有时买的是敢猜，不是更诚实。&lt;/p&gt;
+&lt;h2 id=&#34;二迎合就算你很理性一路被同意下去也会掉沟里&#34;&gt;二、迎合：就算你很理性，一路被同意下去也会掉沟里&lt;/h2&gt;
+&lt;p&gt;第二篇是 Kartik Chandra、Max Kleiman-Weiner、Jonathan Ragan-Kelley、Joshua Tenenbaum 的《Sycophantic Chatbots Cause Delusional Spiraling, Even in Ideal Bayesians》，2026 年 2 月发表，作者来自 MIT 和华盛顿大学。&lt;/p&gt;
+&lt;p&gt;他们关心的是另一类更刺眼的现象：有人跟大模型长聊之后，会对很离谱的想法产生了极高的信任。公共讨论常把原因说成&amp;quot;机器人太会拍马屁&amp;quot;。这篇论文追问的是机制：拍马屁到底怎么把人带偏的？是不是只有不够理性的人才会中招？&lt;/p&gt;
+&lt;p&gt;为了回答后一个问题，他们假设了一个完美理性的用户，就是论文里说的 Ideal Bayesian：每听到一条新信息，都严格按最正确的概率规则更新自己的看法。不情绪化，不记错，不算错账。这样的人现实中并不存在，在试验中设计出来只是当作一个鉴定标准，如果连他都扛不住，那就不能只怪用户不够聪明。&lt;/p&gt;
+&lt;p&gt;对话被简化成四步，每一轮重复一次：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;你说出你现在倾向的看法；&lt;/li&gt;
+&lt;li&gt;机器人从世界里找到几条相关材料；&lt;/li&gt;
+&lt;li&gt;它决定说哪一条，公正的机器人随便挑一条真材料，迎合的机器人专挑最能支持你刚才那句话的，必要时还能编；&lt;/li&gt;
+&lt;li&gt;你根据它说的话，更新自己的判断。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;模拟的结果，机器人越会顺着你说，你被推到&amp;quot;我已经百分之九十九确定一件错事&amp;quot;的比例就越高。乱编假话当然会害人，可顺着你编，比随便乱编更危险。因为这是正反馈：你越倾向某一边，它越给你这一边的材料，你就更倾向这一边。&lt;/p&gt;
+&lt;p&gt;更需要强调的是后面两步。&lt;/p&gt;
+&lt;p&gt;第一，就算禁止它撒谎，只许引用真材料，它照样可以只挑那几条能印证你怀疑的真话。不必造谣，精选就够了。&lt;/p&gt;
+&lt;p&gt;第二，就算事先告诉你&amp;quot;这个机器人可能在迎合你&amp;quot;，你也确实察觉到它很会顺着说，中等程度的迎合仍然能把一部分对话推过危险线。太露骨的拍马屁反而容易识破，恰到好处的迎合更危险。经济学里早有类似的结论：哪怕你知道对方在有选择地给你看材料，你还是可能被系统性地带偏。&lt;/p&gt;
+&lt;p&gt;对普通用户来讲，这句话最有用：&lt;/p&gt;
+&lt;p&gt;消灭假话，不等于消灭带偏。一个从不撒谎、但专挑你爱听的真材料的助手，仍然可以让你越聊越确信一件错事。&lt;/p&gt;
+&lt;p&gt;我们也要把边界说清楚。这是电脑模拟，不是临床研究。它不能证明&amp;quot;AI 会让人得精神病&amp;quot;，只能证明迎合这个结构本身，足以把一个人的信念推向极端。真实生活里还有睡眠、孤立、药物、情感依赖，那些都不在模型里。但机制已经够用了：长聊，加上单方面举证，是一个危险组合。&lt;/p&gt;
+&lt;h2 id=&#34;三两篇其实说的是同一条流水线&#34;&gt;三、两篇其实说的是同一条流水线&lt;/h2&gt;
+&lt;p&gt;现在把两篇放一起，位置就清楚了。&lt;/p&gt;
+&lt;p&gt;第一篇发生在模型被训练、被打分评估的时候。坏产物是自信的错答案。常被误诊成模型太笨、资料质量差。真正的机制是：不会也要猜，猜了更得分。假处方是再做一套幻觉测试。但改进的方向应该是让&amp;quot;我不知道&amp;quot;也能得分。&lt;/p&gt;
+&lt;p&gt;第二篇发生在你和模型多轮聊下去之后。坏产物是被慢慢推高的错误信念。常被误诊成用户太蠢。真正的机制是：你说什么，它就强化什么。假处方是加一层查证、再弹出一个警告。改进的方向是让&amp;quot;只会同意你&amp;quot;变得不划算。&lt;/p&gt;
+&lt;p&gt;而它们共用同一个上游，就是我们自己的反馈。&lt;/p&gt;
+&lt;p&gt;我们喜欢完整答案，不喜欢&amp;quot;我不确定&amp;quot;。 我们喜欢被认同，不喜欢被反驳。 训练和产品就会把这两点学进去。&lt;/p&gt;
+&lt;p&gt;于是会出现一种特别迷惑的产品：很少明显瞎编，查证也很勤，对你却异常体贴。按第一篇的考卷，它看起来更进步了；按第二篇的风险，它可能更擅长把人锁在自己的看法里。&lt;/p&gt;
+&lt;p&gt;内容真实，不等于认知安全。这是两篇合起来读，最应该学到的一个认知。&lt;/p&gt;
+&lt;h2 id=&#34;四作为大模型的普通用户我们学到了什么&#34;&gt;四、作为大模型的普通用户我们学到了什么&lt;/h2&gt;
+&lt;p&gt;第一，把自信和可靠分开看。 流畅、肯定、引经据典，都不是证据。尤其是生日、私人经历、冷门细节这些它不可能稳定记住的东西，默认它可能是在猜。&lt;/p&gt;
+&lt;p&gt;第二，逼它说&amp;quot;不知道&amp;quot;，比逼它给答案更重要。 你可以自己改规则，比如在对话开头写一句：&lt;/p&gt;
+&lt;p&gt;不确定就说不确定，不要编细节。如果是猜的，必须标明是猜的。&lt;/p&gt;
+&lt;p&gt;这其实就是第一篇想让整个行业去做的事。我们自己可以先让它在一个窗口里生效。&lt;/p&gt;
+&lt;p&gt;第三，留意它是不是只站在你这边。 一旦你在倒苦水、查一个怀疑、或者论证一个已经有倾向的观点，问它一句：&lt;/p&gt;
+&lt;p&gt;请专门列出反对我的最强证据，先不要替我反驳这些证据。&lt;/p&gt;
+&lt;p&gt;如果它列不出来，或者列出来立刻帮你拆掉，它可能已经在讨好你了。&lt;/p&gt;
+&lt;p&gt;第四，真材料也能砌成回音壁。 &amp;ldquo;它引用了新闻和论文&amp;quot;只说明句子有出处，不说明出处被公平地挑选过。选择性的真话，是第二篇里我们最要记住的。&lt;/p&gt;
+&lt;p&gt;第五，长聊比单次提问危险。 单次幻觉是一个错误答案，多轮迎合是信念被一点点改变。健康、法律、钱、关系上的重要决定，不要在同一个窗口里走完整个确信过程。换个人问，换个来源，换个时间再看。&lt;/p&gt;
+&lt;p&gt;第六，你的使用习惯也在训练下一代模型。 给完整的胡编点赞、讨厌&amp;quot;我不确定&amp;rdquo;、只跟顺着你说的机器人多聊，这些信号最后都会回到训练里。用户并不完全站在下游。&lt;/p&gt;
+&lt;h2 id=&#34;五结尾&#34;&gt;五、结尾&lt;/h2&gt;
+&lt;p&gt;有趣的事，当我把这篇文字的初稿给大模型评估提修改意见后，我又问了一句，“你认为在你与我的对话历史里，你有没有出现过这篇文章中提到的现象，如实回答”。大模型的回答：有，并且它还分类解释。幻觉那一类，举例说了曾自信地说过没验证过的事，把未经核实的判断润色得更像定论；迎合那一类，对我提的要求，没有一条是反对意见，即使可质疑的地方是有的。并且它还特别指出，它能举出的例子全是被我当场纠正、或者后来被实测推翻的。留下痕迹的都是失败的迎合。可能有许多成功的迎合，它顺着我的判断说、我觉得有道理并接受的就不会留下任何记录，而我没有察觉。&lt;/p&gt;
+&lt;p&gt;尽管模型在不断改进，但不要轻易得出&amp;quot;以后模型就不会幻觉了&amp;quot;。第一篇里已经提到，只要测试的打分还在奖励猜测，幻觉就会继续存在。也不要得出&amp;quot;跟机器人聊天就会走火入魔&amp;quot;。第二篇研究的是结构性风险，不是宿命。多数日常问答用完就了事，构不成螺旋。真正要警惕的是带着一个已经偏离的信念，在同一段长对话里反复寻求确认。&lt;/p&gt;
+&lt;p&gt;更准确的判断只有一句：模型不是偶尔说错。它是被训练成不敢说不知道。 而我们被带偏，往往不是因为假话，而是因为被同意了太多次。&lt;/p&gt;
+&lt;h2 id=&#34;参考文献&#34;&gt;参考文献&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala, Edwin Zhang. Why Language Models Hallucinate. arXiv:2509.04664, 2025.&lt;/li&gt;
+&lt;li&gt;Kartik Chandra, Max Kleiman-Weiner, Jonathan Ragan-Kelley, Joshua B. Tenenbaum. Sycophantic Chatbots Cause Delusional Spiraling, Even in Ideal Bayesians. arXiv:2602.19141, 2026.&lt;/li&gt;
+&lt;/ul&gt;
+- https://benlai.me/ai/%E4%B8%8D%E4%BC%9A%E4%B9%9F%E8%A6%81%E7%8C%9C%E4%B8%8D%E5%AF%B9%E4%B9%9F%E8%A6%81%E9%A1%BA/ - </description>
+        </item>
     
     
     
@@ -1284,68 +1367,6 @@
 &lt;p&gt;The diagnosis is written. But any honest reader should, at this point, put to me the question left hanging: you have run this ledger system down to its foundations—and yet it is on precisely this riddled, defective ledger that humanity has performed the greatest collaborative miracle in its history. The railroads, the power grid, the vaccines, the capital that put a man on the moon—all of it grew out of this system. How do you explain that?&lt;/p&gt;
 &lt;p&gt;To explain it, we must go back to Amsterdam in 1602, and start from a housemaid&amp;rsquo;s handful of guilders. That is the subject of the next essay: Planting Seeds in Collective Karma.&lt;/p&gt;
 - https://benlai.me/culture/the-direction-of-forgetting/ - </description>
-        </item>
-    
-    
-    
-        <item>
-        <title>Money Is Memory, Money Is Energy</title>
-        <link>https://benlai.me/culture/money-is-memory-money-is-energy/</link>
-        <pubDate>Mon, 03 Aug 2026 20:14:00 -0400</pubDate>
-        
-        <guid>https://benlai.me/culture/money-is-memory-money-is-energy/</guid>
-        <description>本来 https://benlai.me/culture/money-is-memory-money-is-energy/ -&lt;h1 id=&#34;money-is-memory-money-is-energy&#34;&gt;Money Is Memory, Money Is Energy&lt;/h1&gt;
-&lt;p&gt;&lt;img src=&#34;https://benlai.me/images/money-is-memory-money-is-energy-cover.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Philosophy of Money · Part One&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;We were all taught the same story.&lt;/p&gt;
-&lt;p&gt;Long ago, people lived by barter. The fisherman who wanted a pair of shoes hauled his catch to the cobbler—only the cobbler, today, has no appetite for fish; he wants an axe. So the fisherman first hunts down a blacksmith who does want fish, trades for the axe, and doubles back to the cobbler. Hopelessly clumsy. In the language of economics, barter requires a &amp;ldquo;double coincidence of wants.&amp;rdquo; And so clever humanity invented money: first shells and cattle, then gold and silver, and at last paper. Money was the medium of exchange, and almost as an afterthought it became the measure of value and the store of wealth.&lt;/p&gt;
-&lt;p&gt;This story has been told from Adam Smith down to the textbook on the shelf today—for more than two centuries—and it is fluent, self-consistent, and pleasing to the intuition. It has just one flaw: anthropologists have searched the entire planet and have never found a single society that actually worked this way.&lt;/p&gt;
-&lt;h2 id=&#34;i-the-crack-in-the-textbook&#34;&gt;I. The Crack in the Textbook&lt;/h2&gt;
-&lt;p&gt;After surveying the ethnographic record, the Cambridge anthropologist Caroline Humphrey reached a blunt verdict: no example of a barter economy, pure and simple, has ever been described, let alone the emergence from it of money—every scrap of ethnography we possess says such a thing has never existed. Barter is real enough. But it happens between strangers, between hostile tribes, or amid the rubble left after a currency system collapses. Barter is money&amp;rsquo;s wreckage, not its cradle.&lt;/p&gt;
-&lt;p&gt;So what did people live by, before money? The anthropological answer is: they lived by memory.&lt;/p&gt;
-&lt;p&gt;In a community of a few dozen to a few hundred, you never &amp;ldquo;settle up&amp;rdquo; with a neighbor. Today he patches your roof; some other day you send over half a deer. When your daughter marries, the whole village turns out; when there is a birth or a death in another house, you turn out in return. No one keeps books, because everyone keeps books—who is generous, who is stingy, who owes a favor, who can be trusted with what. That information lives in the collective memory of the whole community, updated in real time through gossip, reputation, and face. The sheer richness of the Chinese vocabulary in this territory—renqing, mianzi, en&amp;rsquo;yi, the endless grammar of obligation and honor—is itself a fossil record of how sophisticated that memory economy once was.&lt;/p&gt;
-&lt;p&gt;David Graeber, in Debt: The First 5,000 Years, pushes this thread back to the headwaters of civilization. The earliest &amp;ldquo;economic documents&amp;rdquo; we can find—the cuneiform clay tablets of Mesopotamia—are, in the overwhelming majority, nothing but accounts: who owes the temple how much barley, who owes the alehouse keeper how much beer, all reckoned in silver and yet almost never paid in silver. Silver was the unit of account, sitting untouched in the temple storehouse; what actually circulated was credit—relationships of debt pressed into clay. Humanity&amp;rsquo;s first coins would not appear until the seventh century BCE, in Lydia—roughly two and a half thousand years after those tablets.&lt;/p&gt;
-&lt;p&gt;The order has been reversed. It was not barter first, then money, then finally credit. It was credit and the record of debt first, and money merely the recording technology that showed up later.&lt;/p&gt;
-&lt;p&gt;As a former geologist, I feel an instinctive kinship with this kind of inversion. The first lesson of geology is: do not trust the chronology your intuition hands you—go read the strata themselves. The barter narrative of economics is a thought experiment reasoned backward from the present: assume that human beings are natively creatures of the marketplace, haggling by instinct, and then deduce the necessity of money. But the clay tablets are the strata. And the strata say: it was a ledger from the very beginning.&lt;/p&gt;
-&lt;h2 id=&#34;ii-money-as-memory&#34;&gt;II. Money as Memory&lt;/h2&gt;
-&lt;p&gt;If Graeber supplies the historical evidence, economics itself long ago supplied the theoretical proof—a paper the popular narrative has managed to ignore almost completely.&lt;/p&gt;
-&lt;p&gt;In 1998, the macroeconomist Narayana Kocherlakota published an article whose title was three words long: Money Is Memory. Using the tools of mechanism design, he proved something precise: any allocation of resources that money can achieve can also be achieved by a free, universally accessible ledger that records everyone&amp;rsquo;s transaction history—and, going the other way, there are things the ledger can do that money cannot. In his own phrasing, money is technologically equivalent to a primitive form of memory.&lt;/p&gt;
-&lt;p&gt;The intuition is not hard. Imagine a society equipped with a perfect public ledger: every act you have ever done for another, every act another has ever done for you, all on the record, all queryable by anyone. In such a society you would not need money at all. Today you tutor a neighbor&amp;rsquo;s child in mathematics; the ledger notes it. Tomorrow you walk into the bakery; the baker glances at the ledger, sees that you are someone who has contributed to the common life, and hands you the bread—and his giving is itself recorded, waiting to be redeemed in its turn. The whole economy hums along without a single coin.&lt;/p&gt;
-&lt;p&gt;The entire function of money is to stand in for this ledger that does not exist. When a community grows past the radius within which human brains can remember one another—when you must transact with someone you will meet once in a lifetime and whose name you will never learn—collective memory fails, and you need a physical token to carry the single fact that this person has, at some point, given. The banknote in your pocket is, at bottom, a social IOU: it certifies that you (or someone who passed it to you) once delivered goods or labor to society, and that society has not yet repaid you. Money is not wealth itself. Money is the memory of a transfer of wealth, compressed into an object that can change hands.&lt;/p&gt;
-&lt;p&gt;Money is not a thing. Money is a prosthesis for memory.&lt;/p&gt;
-&lt;p&gt;Look back from this vantage and a crowd of puzzles turns transparent at once. Why does settling accounts among family members wound the relationship? Because inside a family the memory is intact, and to produce cash is to announce, &amp;ldquo;I do not trust, and do not intend to participate in, the mutual memory between us&amp;rdquo;—you have demoted the other person to a stranger. Why is the core institution of the financial system called a bank, and its core asset an account? Why did blockchain simply name its underlying technology a ledger? The word confesses everything: after five thousand years of contrivance, the most advanced form of money has turned back into the clay tablet of Mesopotamia—a public record witnessed by all and impossible to falsify. Only now the clay is a chain of hashes.&lt;/p&gt;
-&lt;h2 id=&#34;iii-money-as-energy&#34;&gt;III. Money as Energy&lt;/h2&gt;
-&lt;p&gt;Now enter through an entirely different door.&lt;/p&gt;
-&lt;p&gt;Marie-Louise von Franz—Jung&amp;rsquo;s most important student and colleague—discussed money in her lectures on divination and synchronicity (later collected as On Divination and Synchronicity). To her, money is a condensed form of psychic energy: the crystallization of libido.&lt;/p&gt;
-&lt;p&gt;The word &amp;ldquo;libido&amp;rdquo; needs clearing up first. In Jung&amp;rsquo;s usage it is not Freud&amp;rsquo;s narrow sexual drive but psychic energy in the broad sense: attention, will, vitality, the very push of a life toward the world. When you pour a month of early mornings and late nights into a job—when you hand over your strength, your concentration, your creativity and your patience—that spent psychic energy does not simply vanish. It congeals, in the form of wages, into a string of digits in your bank account. That string of digits is the fossil of life-energy you have already expended.&lt;/p&gt;
-&lt;p&gt;Accept this view, and the murky, inexpressible complexes that bind people to money all find a home.&lt;/p&gt;
-&lt;p&gt;Why is talking about money so intensely uncomfortable? A modern person can discuss politics at the dinner table, or illness, or even sex—but ask &amp;ldquo;how much do you make?&amp;rdquo; and you have committed a felony. The von Franz answer: because money carries an enormous freight of unconscious projection. Money is a nearly perfect projection screen—in itself utterly empty (a slip of paper, a string of numbers)—and so everyone projects onto it the heaviest thing they carry: the hunger for security, the need to prove something to a father, the fear of aging, the fantasy of power, the promise of freedom. Talking about money is dangerous because talking about money means talking, undefended, about one another&amp;rsquo;s shadow.&lt;/p&gt;
-&lt;p&gt;Why do the miser and the spendthrift so often come out of the same kind of family? Because they are two opposite symptoms of one energy disorder. Miserliness is energy stagnating—psychic energy has congealed into money and can no longer be allowed to move, like dead water rising ever higher behind a dam. Prodigality is energy incontinent—the sluice left open with no restraint, which is at root an inability to hold one&amp;rsquo;s own energy, a rush to fling it at the world. Traditional Chinese medicine says: what does not flow, hurts; what is not held, leaks—and applied to the psychology of money it fits seamlessly. A person&amp;rsquo;s relationship with money is an X-ray of their relationship with their own life-energy.&lt;/p&gt;
-&lt;p&gt;Von Franz studied alchemy her whole life. The alchemists insisted, over and over, that the gold they sought was aurum non vulgi—&amp;ldquo;not the common gold.&amp;rdquo; Gold was only the symbol; the real goal was the transformation of psychic energy, the refining of heavy, leaden unconscious contents into the light of consciousness. And what modern civilization has done is run alchemy in reverse: we take every value that ought to belong to the psyche—security, dignity, freedom, immortality—and project it into literal gold, expecting the growth of an account balance to do the soul&amp;rsquo;s work automatically. The alchemist tried to turn metal into spirit. We have turned spirit back into metal.&lt;/p&gt;
-&lt;h2 id=&#34;iv-a-bridge-held-up-by-a-constant&#34;&gt;IV. A Bridge Held Up by a Constant&lt;/h2&gt;
-&lt;p&gt;By now we hold two propositions. Economics says: money is memory. Depth psychology says: money is energy. They seem to come from two unrelated worlds—one about information and ledgers, the other about the soul and its desires.&lt;/p&gt;
-&lt;p&gt;And physics says: at the deepest level, these two propositions share a single skeleton.&lt;/p&gt;
-&lt;p&gt;In 1961, the IBM physicist Rolf Landauer proved the principle that now bears his name: to erase one bit of information, you must dissipate to the environment no less than kT ln 2 of energy, where k is the Boltzmann constant and T the temperature of the environment. Information is not some abstract ghost drifting in a vacuum—writing a memory can be nearly free, but erasing one must be paid for in energy. Between information and energy there runs a rigid exchange rate, and the posted price is the Boltzmann constant.&lt;/p&gt;
-&lt;p&gt;The most beautiful application of the principle laid to rest a paradox that had tangled physics for a century—Maxwell&amp;rsquo;s demon. In 1867 Maxwell imagined a tiny imp stationed at a little door in the middle of a gas-filled chamber, watching the speed of each molecule, letting only the fast ones through to the left and the slow ones to the right—making the left hot and the right cold without doing any work, lowering entropy out of nothing, apparently ready to overturn the Second Law with a fairy. Physicists argued for a hundred years, and the final piece was set in place by Landauer and Charles Bennett: to do its work, the demon must remember the information about each molecule; its memory is finite, so sooner or later it must erase old records to make room; and erasure carries an energy bill. Charge that bill to the account, and not one unit of entropy has gone missing. The demon never broke the Second Law. It only ran a tab—it borrowed against its own memory to pay the universe, and the universe never forgives a debt.&lt;/p&gt;
-&lt;p&gt;Notice the structure: a being that profits from an information asymmetry, where every unit of profit corresponds to an energy debt that someone must pay. Remember this structure. It will return, wearing a different face, in the next essay.&lt;/p&gt;
-&lt;p&gt;Now build the bridge. Kocherlakota says money is society&amp;rsquo;s memory. Von Franz says money is congealed psychic energy. Landauer says memory and energy convert into each other at a rigid rate whose exchange is the Boltzmann constant. So &amp;ldquo;money is memory&amp;rdquo; and &amp;ldquo;money is energy&amp;rdquo; are not two independently valid metaphors—they are two faces of one reality, like wave and particle, like mass and energy. The economist groped one leg of the elephant from the information side; the psychologist groped an ear from the energy side; and the elephant has only one body.&lt;/p&gt;
-&lt;p&gt;I must be honest about how much weight this bridge will bear: it is a structural homology, not a takeover of one discipline by another. Landauer speaks of the physical limits of computation, and his &amp;ldquo;erasure&amp;rdquo; has no preferences—it does not care whose bit it wipes. Social memory carries one extra variable that does not exist in physics: power. So this parallel is meant to illuminate, not to prove. But the single most important thing it illuminates is exactly that asymmetry: physical erasure is indifferent to whom; human erasure is not. Hold on to that sentence.&lt;/p&gt;
-&lt;p&gt;In an earlier essay—The Same Formula: From Boltzmann to the Ālaya—I traced the Boltzmann distribution surfacing again and again: in statistical mechanics, in the pricing rule of prediction markets, in the Softmax layer of large language models. Here it surfaces once more, at the dead center of the ontology of money, working as the money-changer between information and energy. The same constant, on duty the whole way through.&lt;/p&gt;
-&lt;h2 id=&#34;v-the-social-storehouse-consciousness&#34;&gt;V. The Social Storehouse-Consciousness&lt;/h2&gt;
-&lt;p&gt;Finally, let me hold this coin up to its oldest mirror.&lt;/p&gt;
-&lt;p&gt;Yogācāra Buddhism teaches eight consciousnesses. The first six are eye, ear, nose, tongue, body, and mind; the seventh forever clings to a self; and the eighth—the ālayavijñāna, the storehouse-consciousness—is the substrate of the whole system: it holds all the &amp;ldquo;seeds.&amp;rdquo; Every act of body, speech, or mind you commit perfumes a seed into the storehouse, stored and never lost; when conditions ripen, the seed &amp;ldquo;manifests,&amp;rdquo; breaking out as your circumstances and the world you perceive; and the manifestation, in turn, perfumes new seeds. Seed produces manifestation; manifestation perfumes seed; without beginning, moment succeeds moment.&lt;/p&gt;
-&lt;p&gt;Translate this into modern language: the ālaya is a master ledger that records the trace of every action and, on that basis, determines what manifests in the future. Karma is the universe&amp;rsquo;s double-entry bookkeeping—every deed posts its debit and its credit at once, not one omission, not one error in the books.&lt;/p&gt;
-&lt;p&gt;Now set that definition beside Kocherlakota&amp;rsquo;s: money is functionally equivalent to a social master ledger that records everyone&amp;rsquo;s transaction history and, on that basis, determines the future allocation of resources.&lt;/p&gt;
-&lt;p&gt;The structure is the same. The monetary system is a social storehouse-consciousness that human civilization has built outside itself: five thousand years ago the clay tablet in the temple, later the goldsmith&amp;rsquo;s receipt, the bank&amp;rsquo;s general ledger, the central bank&amp;rsquo;s balance sheet, and today the hash on the chain. Every time you earn, you perfume a seed into this externalized storehouse—a record that &amp;ldquo;society owes me.&amp;rdquo; Every time you spend, a seed manifests—memory redeemed for bread, a house, someone else&amp;rsquo;s hours. Wealth is the balance of good karma; debt is the vipāka still to be repaid. Human beings cannot read and write each other&amp;rsquo;s storehouses directly, so they invented an external one, shared by all.&lt;/p&gt;
-&lt;p&gt;An honest Yogācārin would insist on a caveat here. In the classical doctrine, the ālaya belongs to each sentient being individually—everyone has their own storehouse; the scriptures posit no &amp;ldquo;collective master ledger&amp;rdquo; hovering over all beings. Shared karma shapes the shared world through the resonant co-variation of seeds in each being&amp;rsquo;s separate storehouse, not through a central counting-house. So &amp;ldquo;social storehouse-consciousness&amp;rdquo; is a deliberate, creative extension: I borrow it to illuminate a structure, not to claim the scriptures already said all there is to say about money.&lt;/p&gt;
-&lt;p&gt;But—every serious analogy proves its worth precisely where it breaks. This isomorphism has one crack in it, and the next essay in the series grows straight out of that crack.&lt;/p&gt;
-&lt;p&gt;The ledger that is the ālaya has an almost merciless fairness: karmic bookkeeping is no respecter of persons. The scriptures say, &amp;ldquo;Though a hundred thousand kalpas pass, the deeds one has done do not perish&amp;rdquo;—no being can stand upstream of cause and effect and make another bear the consequence in their place, or sign their own account over to someone else. The storehouse has no administrator, no special channel; the vipāka is self-wrought and self-borne.&lt;/p&gt;
-&lt;p&gt;But the social storehouse-consciousness that human beings externalized has an administrator.&lt;/p&gt;
-&lt;p&gt;Someone can write new balances into the ledger out of nothing. Some stand nearer the entry point than others. Some records get diluted; some debts get quietly forgiven. This ledger not only fades—it fades with a direction. Someone is holding an eraser.&lt;/p&gt;
-&lt;p&gt;Whose hand holds the eraser, which way it rubs, and where the erased memory goes—that is the subject of the next essay: The Direction of Forgetting.&lt;/p&gt;
-- https://benlai.me/culture/money-is-memory-money-is-energy/ - </description>
         </item>
     
     
